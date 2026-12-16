@@ -27,6 +27,7 @@ Estimates are in working days for one person.
 | 6 | `sprint-6-tutor` | Follow-ups, hint mode, quiz generation | 3 days |
 | 7 | `sprint-7-hardening` | Caching, cost and latency, safety, monitoring, local-model fallback | 3 days |
 | 8 | `sprint-8-release` | Final evaluation, documentation, `v2.0.0` | 1–2 days |
+| 9 | `sprint-9-assessment` | Optional: grade student answers with a rubric, validated against teachers | 4–5 days |
 
 ---
 
@@ -125,3 +126,23 @@ Estimates are in working days for one person.
 **Tasks:** final evaluation on `test`; a two-page results report (baseline vs final, with limitations); a system card; README and architecture diagram; tag `v2.0.0`.
 **Outputs:** `reports/RESULTS.md`, `docs/SYSTEM_CARD.md`, release tag.
 **Done when:** a clean clone reproduces the evaluation numbers in the report; CI is green.
+
+## Sprint 9: Student answer assessment (optional extension)
+**Goal:** grade a student's own written answer the way a teacher does: credit for the right ideas in any wording, extra credit for correct examples and analogies, and feedback that cites the textbook page. The assignment does not ask for this; it extends the system after `v2.0.0`.
+**Principle:** the strict faithfulness rule applies to the system's answers, not to students. A student is marked on meaning and correctness, never on matching the book's wording, length, grammar or vocabulary.
+**Tasks:**
+- Generate a rubric from the retrieved pages: key points with marks, plus common misconceptions.
+- Grade with an LLM against the rubric, point by point, by meaning. Separate content that is "not in the book but correct" (no penalty, can earn credit) from "wrong" (loses marks, with an explanation).
+- Give rubric credit for clear reasoning and for a correct example or analogy in the student's own words. Language quality is judged on clarity only.
+- Write feedback that names what was good, what was missing and the page to read.
+- Return a confidence score, and send low-confidence or borderline cases to a teacher for review. The teacher approves or changes every final mark.
+**Validation:**
+- An assessment set of about 100 student-style answers covering correct answers in plain or second-language English, creative analogies, short and long answers, partly correct answers, misconceptions and off-topic text. Real student answers are used only with consent and anonymised.
+- Two teachers grade the set independently. Agreement between them sets the bar.
+- The LLM grade is compared with the teachers using quadratic weighted kappa and exact or adjacent mark agreement.
+- Fairness checks:
+  - Same ideas in short or long form, plain or fluent language, with or without grammar errors: same mark.
+  - Correct creative answers: full marks.
+  - Grading the same answer three times: same mark.
+**Outputs:** `assess/` module, `eval/assessment_set.jsonl`, `reports/ASSESSMENT.md` with agreement and fairness results.
+**Done when:** LLM-to-teacher agreement is at least as high as teacher-to-teacher agreement; all fairness checks pass; every mark can be traced to rubric points and a cited page.

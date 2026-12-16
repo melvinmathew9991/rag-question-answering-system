@@ -1,8 +1,8 @@
 # Sprint log
 
-> **Current status (2026-12-16):** Sprint 1 in progress: baseline measured, targets signed off and locked; manual faithfulness check open. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+> **Current status (2026-12-16):** Sprint 1 complete: baseline measured, targets locked, manual faithfulness check confirmed. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
 
-## Sprint 1: Evaluation set and baseline (2026-12-16, in progress)
+## Sprint 1: Evaluation set and baseline (2026-12-16, complete)
 
 **Built**
 - `eval/questions.jsonl`: 91 questions: 67 answerable (all six PDFs and the notes, both classes), 10 near misses, 10 unrelated (one is a prompt-injection attempt), 4 wrong-class. Split 48 `dev` / 43 `test`, alternating within each type and document. Expected pages were found by reading the decoded PDF text.
@@ -38,8 +38,16 @@ Median latency for answers with one clean LLM call: 5.6 s; mean prompt 912 token
 **Owner decisions (2026-12-16)**
 - `planning/TARGETS.md` approved as drafted and locked before any retrieval or prompt change.
 
-**Open**
-- Manual faithfulness check of the 20 answers in `eval/results/baseline_v1_review.csv`.
+**Manual faithfulness check (2026-12-16)**
+- The 20 answers in `eval/results/baseline_v1_review.csv` were checked claim by claim against the decoded text of their cited pages.
+- 19/20 supported. The one unsupported answer, q029, adds a reason ("gravity pulls on them both in the same way") that is not in the notes.
+- The LLM judge agreed on 19/19 of the answers it scored. q049, a judge error, was checked by hand and is supported.
+- The judge is accurate enough to use as the faithfulness metric in later sprints. The manual spot check is repeated at the end.
+
+- Verdicts confirmed by the owner on 2026-12-16.
+
+**Plan change**
+- Added Sprint 9 (optional) to `planning/SPRINTS.md`: grade student answers on meaning with a rubric, validated against teacher grades and fairness checks. The strict faithfulness rule applies to the system, not to students.
 
 ## Sprint 0: Assignment submission (2026-12-16)
 
