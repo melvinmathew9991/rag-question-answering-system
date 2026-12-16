@@ -28,11 +28,10 @@ The embedding model downloads once, on the first run.
 | `requirements.txt` | Package versions used |
 | `.env.example` | Template for the API key file |
 | `get_dataset.py` | Downloads the six NCERT chapters into `data/` and checks each one |
-| `check_and_zip.py` | Cleans and checks the run notebook, then builds the submission ZIP |
 | `planning/SPRINTS.md` | Sprint plan for extending the project |
 | `docs/SPRINT_LOG.md` | What each sprint built, measured and changed |
 
-Generated and private files are not committed: `.env` (your key), `.venv/`, `chroma_db/` (rebuilt on every run) and the ZIP.
+Generated and private files are not committed: `.env` (your key), `.venv/`, `chroma_db/` (rebuilt on every run) and any ZIP files.
 
 ## Data sources
 
