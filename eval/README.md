@@ -22,6 +22,14 @@ One answering model and one judge model per run: `--provider`/`--model` choose t
 
 Results go to `eval/results/<name>.json` (settings, git commit, summary per split, results per document and every question) and `<name>_review.csv` (20 answers for a manual faithfulness check).
 
+| Result | What it is |
+|---|---|
+| `baseline_v1.json`, `baseline_v1_review.csv` | Sprint 1 baseline (v1 notebook, Gemini), with the manual check filled in |
+| `baseline_v1_attempt1_ratelimited.json` | First baseline attempt, kept as evidence of rate-limit errors |
+| `dev_llama318b.json`, `dev_qwen257binstruct.json` | Sprint 2: local models answering `dev`, judged by Gemini |
+| `rejudge_baseline_*.json` | Sprint 2: baseline answers judged again by a local model |
+| `local_models_dev.md` | Sprint 2 write-up and verdict on local models |
+
 ## The question set: `questions.jsonl`
 
 One JSON object per line:
@@ -66,5 +74,7 @@ The split alternates within each group of type and document, so both halves cove
 ## Known limits of this evaluation
 
 - 91 questions: a difference of one or two questions in a small group (e.g. 4 wrong-class questions) is not meaningful.
-- The faithfulness judge is the same model that writes the answers, so it may be lenient with its own style. The review CSV is for a manual check of 20 answers.
+- The faithfulness judge is Gemini, the same model that writes the answers, so it may be lenient with its own style. The review CSV is for a manual check of 20 answers. Since Sprint 2, `--rejudge` adds `llama3.1:8b` as an independent second judge, which agreed with the manual check on 20/20 answers.
+- Chroma's index is approximate: after a rebuild, the top 10 for a question can differ slightly from an exact search. In Sprint 2 this affected at most one question (q043). Sprint 3 switches to exact search.
+- A full run with a judge makes about 150 Gemini calls. On the free tier, two or three full runs can use up the daily quota.
 - Page-level labels: retrieving the right page does not guarantee the chunk contains the exact sentence.

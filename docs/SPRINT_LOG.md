@@ -1,8 +1,8 @@
 # Sprint log
 
-> **Current status (2026-12-16):** Sprint 2 in progress: package, tests, CI, parity and local-model evaluation done; full Gemini run waits for the daily quota to reset. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+> **Current status (end of day, 2026-12-17):** Sprint 2 nearly complete. The package, tests, CI, parity check and local-model evaluation are done and pushed to `sprint-2-package`. The full Gemini run waits for the daily quota to reset; then the Sprint 2 pull request is opened. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
 
-## Sprint 2: Package, tests and CI (2026-12-16, in progress)
+## Sprint 2: Package, tests and CI (2026-12-16 to 2026-12-17, in progress)
 
 **Built**
 - `src/rag_qa/`: the notebook's pipeline as a package. It has seven modules: `config`, `ingest`, `chunking`, `store`, `retrieve`, `generate` and `pipeline`. `RAGPipeline.ask_question()` returns the same response as the notebook.
@@ -58,6 +58,20 @@
 **Deviation**
 - The plan said the notebook would import the package. Instead the submitted notebook is left unchanged, so the assignment deliverable stays self-contained and `v1.0-submission` stays the version submitted.
 - The parity check is the evidence that the two match.
+
+**Commits on `sprint-2-package`**
+- `8e2fee5`: package, provider interface, tests, CI and parity check. CI passed on Python 3.11 and 3.12.
+- `200e7ec`: local-model evaluation and second-judge check.
+
+**Next session: to close Sprint 2**
+1. After the Gemini quota resets (midnight Pacific time), run:
+   `python eval/run_eval.py --name package_gemini --min-interval 8`
+2. Compare with `baseline_v1.json`:
+   - Retrieval numbers should match. The exception is q043, which can vary with the approximate index.
+   - LLM numbers should match within noise.
+   - Add the result here.
+3. Open the Sprint 2 pull request, and merge it once the owner approves.
+4. Then Sprint 3. Exact search goes first.
 
 ## Sprint 1: Evaluation set and baseline (2026-12-16, complete)
 

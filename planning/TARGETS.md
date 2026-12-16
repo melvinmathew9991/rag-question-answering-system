@@ -46,4 +46,11 @@ Baseline: `eval/results/baseline_v1.json` (v1 notebook as submitted, Gemini 3.5 
 
 ## Deviations
 
-None yet.
+None. No target has changed.
+
+## Measurement notes (Sprint 2)
+
+These don't change any target or how it is scored. They explain how numbers should be read from now on.
+- **Approximate index.** Chroma's HNSW index can return a slightly different top 10 after a rebuild. In the parity runs this affected at most one question (q043). Sprint 3 switches to exact search; until then, a one-question change on q043 is noise.
+- **Second judge.** From Sprint 3, faithfulness is also reported with `llama3.1:8b` as an independent judge. It agreed with the manual check on 20/20 answers. The target is still scored with the Gemini judge, as in the baseline.
+- **Quota.** The free tier's daily Gemini quota can run out during a full run with a judge. Results are only recorded from runs without quota errors.

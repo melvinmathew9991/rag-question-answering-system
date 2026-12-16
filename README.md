@@ -48,6 +48,14 @@ print(pipeline.ask_question("What is the law of conservation of momentum?", 11, 
 | `python eval/check_parity.py` | Package vs notebook on all labelled questions (offline, fake LLM) |
 | `python eval/run_eval.py --name <run>` | Full evaluation; see `eval/README.md` |
 
+## Project status
+
+The assignment notebook is complete and tagged `v1.0-submission`. Work since then follows `planning/SPRINTS.md`:
+- **Sprint 1 (done):** an evaluation set of 91 labelled questions, a measured baseline and locked targets.
+- **Sprint 2 (nearly done):** the `rag_qa` package, 65 offline tests and CI, plus a local-model option that was evaluated (`eval/results/local_models_dev.md`).
+
+Progress is recorded in `docs/SPRINT_LOG.md`.
+
 ## Contents
 
 | Item | Purpose |

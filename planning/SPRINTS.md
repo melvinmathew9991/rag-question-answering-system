@@ -2,7 +2,7 @@
 
 From an assignment notebook (v1.0) to a tutoring service that is measured, tested and usable (v2.0).
 
-> **Status (2026-12-16):** Sprint 0 done and tagged `v1.0-submission`. Sprint 1 done. Sprint 2 in progress. Live record: `docs/SPRINT_LOG.md`.
+> **Status (2026-12-17):** Sprint 0 done and tagged `v1.0-submission`. Sprint 1 done (PR #2). Sprint 2 nearly done: only the full Gemini confirmation run remains, waiting for the daily quota. Live record: `docs/SPRINT_LOG.md`.
 
 ## Working rules
 
@@ -58,7 +58,7 @@ Estimates are in working days for one person.
 - `pyproject.toml`, `ruff`, `pytest`, `Makefile`, matching the other projects.
 - Tests that need no network: readers and edge cases (empty, damaged, duplicate, updated), chunking limits and overlap, metadata filters, response structure, refusal paths with a fake LLM, and a notebook scan for API keys, local user paths, cell errors and run order (rebuilt from the removed `check_and_zip.py`, see tag `v1.0-submission`).
 - GitHub Actions workflow (lint and tests on a CPU runner).
-- The notebook imports the package instead of defining everything itself.
+- The notebook imports the package instead of defining everything itself. *(Changed in Sprint 2: the submitted notebook stays self-contained, and `eval/check_parity.py` proves the package matches it. See the sprint log.)*
 - **LLM provider interface** in `rag_qa.generate`: one function signature, two implementations. Gemini (the default) and a local model through Ollama, using the same system rules and the same JSON schema (`answerable`, `answer`, `used_context`) via Ollama's structured output. The provider and model name come from config.
 - `eval/run_eval.py` gains `--provider` and `--judge-provider`, and records both in the results.
 - **Evaluate local models on `dev`** (Gemini still answers in the official baseline): `llama3.1:8b` (already installed) and `qwen2.5:7b-instruct`, each as the answering model. Compare refusal accuracy, answer rate, faithfulness and latency with Gemini in `eval/results/local_models_dev.md`.
@@ -67,7 +67,7 @@ Estimates are in working days for one person.
 **Done when:** CI is green; rerunning the Sprint 1 evaluation with Gemini gives the **same numbers** as the baseline (the refactor changed nothing); the local-model comparison is written up with a clear verdict on whether a local model is good enough to be a fallback.
 
 ## Sprint 3: Retrieval upgrade
-**Tasks:** each change is a separate commit, evaluated on `dev` alone, then combined:
+**Tasks:** each change is a separate commit, evaluated on `dev` alone, then combined. Faithfulness is reported by both judges: Gemini, and `llama3.1:8b` as the second judge (Sprint 2). Answers the judges disagree on are checked by hand.
 - First, exact search: replace Chroma's approximate (HNSW) lookup with exact cosine search over the filtered chunks, so results no longer vary between index rebuilds (Sprint 2 finding, q043). Re-measure the baseline with it.
 - Reranking: retrieve 20, rescore with a cross-encoder (e.g. `BAAI/bge-reranker-base`), keep 5.
 - Hybrid search: BM25 keyword scores merged with vector scores (reciprocal rank fusion).
@@ -115,7 +115,7 @@ Estimates are in working days for one person.
 - Safety tests: instructions hidden inside uploaded documents (prompt injection), off-topic and unsafe requests.
 - Rate limiting and basic authentication on the API.
 - Optional: Qdrant server instead of embedded Chroma, behind the same interface.
-- **Local-model fallback**, only if Sprint 2 found a local model good enough:
+- **Local-model fallback**, only if Sprint 2 found a local model good enough. Sprint 2 found that `llama3.1:8b` qualifies as an emergency fallback only: 12/12 correct refusals and faithfulness 0.88 on `dev`. `qwen2.5:7b-instruct` does not qualify. See `eval/results/local_models_dev.md`.
   - Switch to the local model only when Gemini is unavailable after its retries (rate limit, quota exhausted, outage, timeout). A Gemini reply that the question is not answerable is a real answer and is never sent to the local model for a second try.
   - Every answer records which model produced it (in the logs and API response metadata), and the fallback rate is monitored.
   - Clear retry policy: the baseline showed v1's waits of 10 s and 30 s were not enough under free-tier limits (7 of 91 questions failed in the first baseline run).
