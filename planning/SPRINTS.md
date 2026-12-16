@@ -2,7 +2,7 @@
 
 From an assignment notebook (v1.0) to a tutoring service that is measured, tested and usable (v2.0).
 
-> **Status (2026-12-16):** Sprint 0 done and tagged `v1.0-submission`. Sprints 1–8 not started. Live record: `docs/SPRINT_LOG.md`.
+> **Status (2026-12-16):** Sprint 0 done and tagged `v1.0-submission`. Sprint 1 done. Sprint 2 in progress. Live record: `docs/SPRINT_LOG.md`.
 
 ## Working rules
 
@@ -68,6 +68,7 @@ Estimates are in working days for one person.
 
 ## Sprint 3: Retrieval upgrade
 **Tasks:** each change is a separate commit, evaluated on `dev` alone, then combined:
+- First, exact search: replace Chroma's approximate (HNSW) lookup with exact cosine search over the filtered chunks, so results no longer vary between index rebuilds (Sprint 2 finding, q043). Re-measure the baseline with it.
 - Reranking: retrieve 20, rescore with a cross-encoder (e.g. `BAAI/bge-reranker-base`), keep 5.
 - Hybrid search: BM25 keyword scores merged with vector scores (reciprocal rank fusion).
 - Neighbouring chunks: add the chunk before and after each hit, so ideas that cross a page arrive whole.

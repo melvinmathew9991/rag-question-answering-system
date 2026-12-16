@@ -1,6 +1,43 @@
 # Sprint log
 
-> **Current status (2026-12-16):** Sprint 1 complete: baseline measured, targets locked, manual faithfulness check confirmed. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+> **Current status (2026-12-16):** Sprint 2 in progress: package, tests, CI and parity done; local-model evaluation running. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+
+## Sprint 2: Package, tests and CI (2026-12-16, in progress)
+
+**Built**
+- `src/rag_qa/`: the notebook's pipeline as a package. It has seven modules: `config`, `ingest`, `chunking`, `store`, `retrieve`, `generate` and `pipeline`. `RAGPipeline.ask_question()` returns the same response as the notebook.
+- LLM provider interface in `rag_qa.generate`:
+  - One interface, `complete_json(system, prompt, schema)`, with Gemini (the default) and Ollama (local) behind it.
+  - Both use the same rules and JSON schema, and the same retry policy. Rate limits, busy services, network problems and invalid JSON are retried; other errors fail at once.
+  - Every call's tokens and time are logged.
+  - Configuration comes from `RAG_QA_PROVIDER`, `RAG_QA_MODEL` and `OLLAMA_HOST`.
+- `pyproject.toml`, `Makefile`, `ruff` and `pytest`, set up like the other projects.
+- `tests/`: 65 offline tests that need no network, API key or embedding model. They cover:
+  - readers and file problems (empty, damaged, scanned, unsupported, DOCX tables)
+  - chunk size, overlap and page boundaries
+  - duplicates, updates and rollback after a storage error
+  - metadata filters
+  - response structure and every refusal and error path, using a scripted LLM
+  - retry rules for both providers
+  - notebook checks (run order, errors, final tests) and a scan of committed files for API keys and local user paths. These replace `check_and_zip.py`.
+- `.github/workflows/ci.yml`: lint and tests on Python 3.11 and 3.12, using CPU-only PyTorch.
+- `eval/check_parity.py`: builds the notebook pipeline and the package side by side, with the same scripted fake LLM, so it runs offline and uses no quota. It compares the stored chunks and vectors, the threshold, the top-10 retrieval, prompts and responses for all 91 questions.
+- `eval/run_eval.py` now runs the package:
+  - `--provider` and `--model` choose the answering model; `--judge-provider` and `--judge-model` choose the judge.
+  - Both are recorded in each result.
+  - `--rejudge` grades stored answers with a second judge and reports agreement.
+
+**Parity (refactor check)**
+- Three runs. Each time all 448 chunks, every stored vector and every question vector were bit-identical, the threshold was the same (0.66), and every prompt and response matched.
+- **Finding: Chroma's HNSW index is approximate.**
+  - In two of the three runs, one build (the notebook once, the package once) returned a top 10 for q043 that differs from an exact brute-force search over the same vectors.
+  - The other 90 questions matched exact search in every build.
+  - So retrieval in v1 can vary slightly between index rebuilds, and q043, a borderline false refusal in the baseline, is the question affected.
+  - Exact search is cheap at this size (448 chunks). Moved to Sprint 3, because it changes retrieval.
+
+**Deviation**
+- The plan said the notebook would import the package. Instead the submitted notebook is left unchanged, so the assignment deliverable stays self-contained and `v1.0-submission` stays the version submitted.
+- The parity check is the evidence that the two match.
 
 ## Sprint 1: Evaluation set and baseline (2026-12-16, complete)
 
