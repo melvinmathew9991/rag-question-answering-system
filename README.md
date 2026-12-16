@@ -27,6 +27,11 @@ The embedding model downloads once, on the first run.
 | `data/` | Five Class 11 Physics chapters and one Class 8 Science chapter (NCERT), plus revision notes in DOCX |
 | `requirements.txt` | Package versions used |
 | `.env.example` | Template for the API key file |
+| `get_dataset.py` | Downloads the six NCERT chapters into `data/` and checks each one |
+| `planning/SPRINTS.md` | Sprint plan for extending the project |
+| `docs/SPRINT_LOG.md` | What each sprint built, measured and changed |
+
+Generated and private files are not committed: `.env` (your key), `.venv/`, `chroma_db/` (rebuilt on every run) and any ZIP files.
 
 ## Data sources
 

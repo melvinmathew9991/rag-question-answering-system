@@ -11,7 +11,7 @@ From an assignment notebook (v1.0) to a tutoring service that is measured, teste
 3. **Change one thing at a time.** Each retrieval change is evaluated on its own before it is combined with others, so a regression can be traced to its cause.
 4. **Never tune on the test questions.** Questions are split into `dev` (for tuning thresholds and settings) and `test` (scored once per sprint).
 5. **`v1.0-submission` is never changed.** It is the submitted version and stays reproducible.
-6. **No secrets or personal paths in commits or outputs.** `check_and_zip.py`'s checks become a test in Sprint 2.
+6. **No secrets or personal paths in commits or outputs.** Sprint 2 adds this as an automated test (the earlier `check_and_zip.py` script was removed; its logic is kept at tag `v1.0-submission`).
 
 Estimates are in working days for one person.
 
@@ -54,7 +54,7 @@ Estimates are in working days for one person.
 **Tasks:**
 - Move the code into `src/rag_qa/`: `config`, `ingest`, `chunking`, `store`, `retrieve`, `generate`, `pipeline`.
 - `pyproject.toml`, `ruff`, `pytest`, `Makefile`, matching the other projects.
-- Tests that need no network: readers and edge cases (empty, damaged, duplicate, updated), chunking limits and overlap, metadata filters, response structure, refusal paths with a fake LLM, and the secret/path scan from `check_and_zip.py`.
+- Tests that need no network: readers and edge cases (empty, damaged, duplicate, updated), chunking limits and overlap, metadata filters, response structure, refusal paths with a fake LLM, and a notebook scan for API keys, local user paths, cell errors and run order (rebuilt from the removed `check_and_zip.py`, see tag `v1.0-submission`).
 - GitHub Actions workflow (lint and tests on a CPU runner).
 - The notebook imports the package instead of defining everything itself.
 **Outputs:** package, test suite, CI workflow, slimmer notebook.

@@ -7,7 +7,7 @@
 **Built**
 - `RAG_QA_System_Melvin_Mathew.ipynb`: ingestion (PDF, DOCX, TXT), sentence-aware chunking that never crosses a page, BGE-small embeddings, Chroma with metadata filters, Gemini 3.5 Flash-Lite with structured JSON output, `ask_question()`, explanations for every task.
 - `get_dataset.py`: downloads the six NCERT chapters; retries and resumes after dropped connections.
-- `check_and_zip.py`: checks the notebook (run order, errors, API keys, local paths, test summary) and builds the submission ZIP.
+- `check_and_zip.py`: checks the notebook (run order, errors, API keys, local paths, test summary) and builds the submission ZIP. *Removed later on 2026-12-16 at the owner's request; the checks return as tests in Sprint 2.*
 - Virtual environment (`.venv`, Python 3.11.9), pinned `requirements.txt`, `.env.example`, `.gitignore`, `.gitattributes`, git repository.
 
 **Results (full run, 2026-12-16)**
