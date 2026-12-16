@@ -1,0 +1,73 @@
+"""Settings for the whole pipeline, and the documents that make up the dataset."""
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, replace
+from pathlib import Path
+
+
+@dataclass(frozen=True)
+class Config:
+    """Settings used by the whole pipeline. Defaults match the v1 notebook."""
+
+    data_dir: Path = Path("data")
+    chroma_dir: Path = Path("chroma_db")
+    collection_name: str = "study_materials"
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+    query_instruction: str = "Represent this sentence for searching relevant passages: "
+    chunk_size: int = 1000     # characters
+    chunk_overlap: int = 150   # characters
+    top_k: int = 5
+    # Tuned in notebook section 3.3: lowest answerable score minus a 0.02 margin.
+    score_threshold: float = 0.66
+    # Answering model. provider is "gemini" (default) or "ollama" (local).
+    llm_provider: str = "gemini"
+    llm_model: str = "gemini-3.5-flash-lite"
+    ollama_host: str = "http://localhost:11434"
+    retry_waits: tuple[int, ...] = (10, 30)   # seconds to wait before each retry
+
+    def with_overrides(self, **changes) -> Config:
+        """Return a copy with some settings changed, ignoring values that are None."""
+        return replace(self, **{k: v for k, v in changes.items() if v is not None})
+
+
+DEFAULT_MODELS = {"gemini": "gemini-3.5-flash-lite", "ollama": "llama3.1:8b"}
+
+
+def config_from_env(**overrides) -> Config:
+    """Build a Config from RAG_QA_* environment variables, then apply overrides."""
+    provider = overrides.pop("llm_provider", None) or os.getenv("RAG_QA_PROVIDER") or "gemini"
+    model = overrides.pop("llm_model", None) or os.getenv("RAG_QA_MODEL") or DEFAULT_MODELS.get(provider, "")
+    host = overrides.pop("ollama_host", None) or os.getenv("OLLAMA_HOST") or Config.ollama_host
+    return Config(llm_provider=provider, llm_model=model, ollama_host=host).with_overrides(**overrides)
+
+
+def get_api_key() -> str:
+    """Return the Gemini API key, or raise a clear error if it is missing."""
+    key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not key or key == "your_key_here":
+        raise RuntimeError("GEMINI_API_KEY not found. Add it to the .env file in the project root.")
+    return key
+
+
+@dataclass(frozen=True)
+class DocMeta:
+    """Details a person supplies when uploading a document."""
+
+    filename: str
+    class_id: int
+    subject: str
+    chapter: str
+    held_back: bool = False   # True = added later, in the notebook's new-upload test
+
+
+DATASET = [
+    DocMeta("physics_11_ch04_laws_of_motion.pdf", 11, "physics", "Laws of Motion"),
+    DocMeta("physics_11_ch05_work_energy_power.pdf", 11, "physics", "Work, Energy and Power"),
+    DocMeta("physics_11_ch07_gravitation.pdf", 11, "physics", "Gravitation"),
+    DocMeta("physics_11_ch09_fluids.pdf", 11, "physics", "Mechanical Properties of Fluids"),
+    DocMeta("physics_11_ch10_thermal.pdf", 11, "physics", "Thermal Properties of Matter",
+            held_back=True),
+    DocMeta("science_08_pressure.pdf", 8, "science", "Pressure, Winds, Storms, and Cyclones"),
+    DocMeta("physics_11_notes.docx", 11, "physics", "Revision notes"),
+]

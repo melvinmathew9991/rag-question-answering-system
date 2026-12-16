@@ -8,13 +8,27 @@ From the project root, with the virtual environment active and `.env` in place:
 
 ```
 python eval/validate_labels.py                       # check the labels first
-python eval/run_eval.py --name baseline_v1           # full run, about 15-20 minutes
+python eval/check_parity.py                          # package matches the v1 notebook (offline)
+python eval/run_eval.py --name package_gemini        # full run with Gemini, about 20 minutes
 python eval/run_eval.py --name quick --split dev --limit 10 --no-judge   # quick check
+python eval/run_eval.py --name dev_llama31_8b --split dev --provider ollama --model llama3.1:8b
+python eval/run_eval.py --name rejudge_llama31_8b --rejudge eval/results/baseline_v1.json \
+    --judge-provider ollama --judge-model llama3.1:8b   # second, independent judge
 ```
 
-`run_eval.py` loads the pipeline from the notebook's own code cells (imports up to `ask_question()`), so it measures the system exactly as submitted. It indexes all seven data files, including the chapter the notebook holds back for its upload demo. Gemini calls are spaced out (`--min-interval`, default 4.5 s) to stay inside the free tier; that waiting time is excluded from latency.
+`run_eval.py` uses the `rag_qa` package. `check_parity.py` shows that the package gives the same stored chunks, retrieval results, prompts and responses as the submitted notebook, so results are comparable with the v1 baseline. (The Sprint 1 baseline itself was produced by loading the notebook's code cells; that version of the script is in commit `8083728`.) The script indexes all seven data files, including the chapter the notebook holds back for its upload demo.
+
+One answering model and one judge model per run: `--provider`/`--model` choose the answering model and `--judge-provider`/`--judge-model` the judge (default Gemini), and both are recorded in the results. Gemini calls are spaced out (`--min-interval`, default 4.5 s for Gemini and 0 for Ollama) to stay inside the free tier; that waiting time is excluded from latency. `--rejudge` judges the answers in an earlier results file again with a different judge and reports how often the two judges agree.
 
 Results go to `eval/results/<name>.json` (settings, git commit, summary per split, results per document and every question) and `<name>_review.csv` (20 answers for a manual faithfulness check).
+
+| Result | What it is |
+|---|---|
+| `baseline_v1.json`, `baseline_v1_review.csv` | Sprint 1 baseline (v1 notebook, Gemini), with the manual check filled in |
+| `baseline_v1_attempt1_ratelimited.json` | First baseline attempt, kept as evidence of rate-limit errors |
+| `dev_llama318b.json`, `dev_qwen257binstruct.json` | Sprint 2: local models answering `dev`, judged by Gemini |
+| `rejudge_baseline_*.json` | Sprint 2: baseline answers judged again by a local model |
+| `local_models_dev.md` | Sprint 2 write-up and verdict on local models |
 
 ## The question set: `questions.jsonl`
 
@@ -60,5 +74,7 @@ The split alternates within each group of type and document, so both halves cove
 ## Known limits of this evaluation
 
 - 91 questions: a difference of one or two questions in a small group (e.g. 4 wrong-class questions) is not meaningful.
-- The faithfulness judge is the same model that writes the answers, so it may be lenient with its own style. The review CSV is for a manual check of 20 answers.
+- The faithfulness judge is Gemini, the same model that writes the answers, so it may be lenient with its own style. The review CSV is for a manual check of 20 answers. Since Sprint 2, `--rejudge` adds `llama3.1:8b` as an independent second judge, which agreed with the manual check on 20/20 answers.
+- Chroma's index is approximate: after a rebuild, the top 10 for a question can differ slightly from an exact search. In Sprint 2 this affected at most one question (q043). Sprint 3 switches to exact search.
+- A full run with a judge makes about 150 Gemini calls. On the free tier, two or three full runs can use up the daily quota.
 - Page-level labels: retrieving the right page does not guarantee the chunk contains the exact sentence.

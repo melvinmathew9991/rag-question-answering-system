@@ -1,6 +1,77 @@
 # Sprint log
 
-> **Current status (2026-12-16):** Sprint 1 complete: baseline measured, targets locked, manual faithfulness check confirmed. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+> **Current status (end of day, 2026-12-17):** Sprint 2 nearly complete. The package, tests, CI, parity check and local-model evaluation are done and pushed to `sprint-2-package`. The full Gemini run waits for the daily quota to reset; then the Sprint 2 pull request is opened. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+
+## Sprint 2: Package, tests and CI (2026-12-16 to 2026-12-17, in progress)
+
+**Built**
+- `src/rag_qa/`: the notebook's pipeline as a package. It has seven modules: `config`, `ingest`, `chunking`, `store`, `retrieve`, `generate` and `pipeline`. `RAGPipeline.ask_question()` returns the same response as the notebook.
+- LLM provider interface in `rag_qa.generate`:
+  - One interface, `complete_json(system, prompt, schema)`, with Gemini (the default) and Ollama (local) behind it.
+  - Both use the same rules and JSON schema, and the same retry policy. Rate limits, busy services, network problems and invalid JSON are retried; other errors fail at once.
+  - Every call's tokens and time are logged.
+  - Configuration comes from `RAG_QA_PROVIDER`, `RAG_QA_MODEL` and `OLLAMA_HOST`.
+- `pyproject.toml`, `Makefile`, `ruff` and `pytest`, set up like the other projects.
+- `tests/`: 65 offline tests that need no network, API key or embedding model. They cover:
+  - readers and file problems (empty, damaged, scanned, unsupported, DOCX tables)
+  - chunk size, overlap and page boundaries
+  - duplicates, updates and rollback after a storage error
+  - metadata filters
+  - response structure and every refusal and error path, using a scripted LLM
+  - retry rules for both providers
+  - notebook checks (run order, errors, final tests) and a scan of committed files for API keys and local user paths. These replace `check_and_zip.py`.
+- `.github/workflows/ci.yml`: lint and tests on Python 3.11 and 3.12, using CPU-only PyTorch.
+- `eval/check_parity.py`: builds the notebook pipeline and the package side by side, with the same scripted fake LLM, so it runs offline and uses no quota. It compares the stored chunks and vectors, the threshold, the top-10 retrieval, prompts and responses for all 91 questions.
+- `eval/run_eval.py` now runs the package:
+  - `--provider` and `--model` choose the answering model; `--judge-provider` and `--judge-model` choose the judge.
+  - Both are recorded in each result.
+  - `--rejudge` grades stored answers with a second judge and reports agreement.
+
+**Parity (refactor check)**
+- Three runs. Each time all 448 chunks, every stored vector and every question vector were bit-identical, the threshold was the same (0.66), and every prompt and response matched.
+- **Finding: Chroma's HNSW index is approximate.**
+  - In two of the three runs, one build (the notebook once, the package once) returned a top 10 for q043 that differs from an exact brute-force search over the same vectors.
+  - The other 90 questions matched exact search in every build.
+  - So retrieval in v1 can vary slightly between index rebuilds, and q043, a borderline false refusal in the baseline, is the question affected.
+  - Exact search is cheap at this size (448 chunks). Moved to Sprint 3, because it changes retrieval.
+
+**Local models (`eval/results/local_models_dev.md`)**
+- On the 48 `dev` questions, judged by Gemini:
+  - llama3.1:8b had 12/12 correct refusals and an answer rate of 0.94, with faithfulness 0.88 and a median of 4.2 s.
+  - qwen2.5:7b-instruct also had 12/12 refusals and 0.94 answered, with faithfulness 0.79.
+  - Gemini (baseline) had faithfulness 0.97.
+- Verdict:
+  - llama3.1:8b is fit to be an emergency fallback (Sprint 7), but not the default model, because 0.88 is below the 0.95 target.
+  - qwen2.5 is not recommended.
+- Second judge on the 56 baseline answers:
+  - llama3.1:8b agrees with the Gemini judge on 46/54 and with the manual check on 20/20.
+  - qwen2.5 agrees with the manual check on only 12/20.
+- From Sprint 3, llama3.1:8b is used as a second judge, and answers the two judges disagree on are checked by hand.
+
+**Gemini quota (2026-12-17)**
+- The full Gemini run through the package hit the free tier's daily quota at question 7: every call returned 429 RESOURCE_EXHAUSTED.
+- The run was stopped and nothing was saved. It is repeated after the quota resets.
+- The quota went on the Sprint 1 runs and on Gemini judging the two local-model runs.
+- This is the failure the Sprint 7 fallback is meant to cover.
+- Parity already shows the package reproduces the notebook exactly, with an offline fake LLM, so the Gemini run is a confirmation and not the proof.
+
+**Deviation**
+- The plan said the notebook would import the package. Instead the submitted notebook is left unchanged, so the assignment deliverable stays self-contained and `v1.0-submission` stays the version submitted.
+- The parity check is the evidence that the two match.
+
+**Commits on `sprint-2-package`**
+- `8e2fee5`: package, provider interface, tests, CI and parity check. CI passed on Python 3.11 and 3.12.
+- `200e7ec`: local-model evaluation and second-judge check.
+
+**Next session: to close Sprint 2**
+1. After the Gemini quota resets (midnight Pacific time), run:
+   `python eval/run_eval.py --name package_gemini --min-interval 8`
+2. Compare with `baseline_v1.json`:
+   - Retrieval numbers should match. The exception is q043, which can vary with the approximate index.
+   - LLM numbers should match within noise.
+   - Add the result here.
+3. Open the Sprint 2 pull request, and merge it once the owner approves.
+4. Then Sprint 3. Exact search goes first.
 
 ## Sprint 1: Evaluation set and baseline (2026-12-16, complete)
 

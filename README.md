@@ -19,16 +19,57 @@ Answers students' questions from their study materials, with the document and pa
 
 The embedding model downloads once, on the first run.
 
+## Use it as a Python package
+
+The notebook is the submitted assignment and is self-contained. The same pipeline is also available as the `rag_qa` package in `src/`; `eval/check_parity.py` confirms that it behaves exactly like the notebook.
+
+```
+pip install -e ".[dev]"
+```
+
+```python
+from dotenv import load_dotenv
+from rag_qa import RAGPipeline, config_from_env
+
+load_dotenv()
+pipeline = RAGPipeline(config_from_env(), reset=True)
+pipeline.ingest_dataset()
+print(pipeline.ask_question("What is the law of conservation of momentum?", 11, "physics"))
+```
+
+**Local model.** To answer with a local model through [Ollama](https://ollama.com) instead of Gemini, run `ollama pull llama3.1:8b`, then set `RAG_QA_PROVIDER=ollama` (and optionally `RAG_QA_MODEL`), or pass `config_from_env(llm_provider="ollama", llm_model="llama3.1:8b")`. No API key is needed.
+
+**Tests and evaluation.**
+
+| Command | What it does |
+|---|---|
+| `pytest` | Offline tests: readers, chunking, storage, filters, refusal paths, providers, notebook and secrets checks |
+| `ruff check .` | Lint |
+| `python eval/check_parity.py` | Package vs notebook on all labelled questions (offline, fake LLM) |
+| `python eval/run_eval.py --name <run>` | Full evaluation; see `eval/README.md` |
+
+## Project status
+
+The assignment notebook is complete and tagged `v1.0-submission`. Work since then follows `planning/SPRINTS.md`:
+- **Sprint 1 (done):** an evaluation set of 91 labelled questions, a measured baseline and locked targets.
+- **Sprint 2 (nearly done):** the `rag_qa` package, 65 offline tests and CI, plus a local-model option that was evaluated (`eval/results/local_models_dev.md`).
+
+Progress is recorded in `docs/SPRINT_LOG.md`.
+
 ## Contents
 
 | Item | Purpose |
 |---|---|
 | `RAG_QA_System_Melvin_Mathew.ipynb` | Full implementation, tests and explanations |
+| `src/rag_qa/` | The pipeline as a package: `config`, `ingest`, `chunking`, `store`, `retrieve`, `generate`, `pipeline` |
+| `tests/` | Offline test suite, run by GitHub Actions on every push |
+| `eval/` | Labelled questions, evaluation and parity scripts, results |
+| `pyproject.toml`, `Makefile` | Package definition, lint and test settings |
 | `data/` | Five Class 11 Physics chapters and one Class 8 Science chapter (NCERT), plus revision notes in DOCX |
 | `requirements.txt` | Package versions used |
 | `.env.example` | Template for the API key file |
 | `get_dataset.py` | Downloads the six NCERT chapters into `data/` and checks each one |
-| `planning/SPRINTS.md` | Sprint plan for extending the project |
+| `planning/SPRINTS.md`, `planning/TARGETS.md` | Sprint plan, and the locked quality targets |
 | `docs/SPRINT_LOG.md` | What each sprint built, measured and changed |
 
 Generated and private files are not committed: `.env` (your key), `.venv/`, `chroma_db/` (rebuilt on every run) and any ZIP files.

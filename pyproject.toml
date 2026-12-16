@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-qa"
+version = "1.1.0"
+description = "RAG question answering over NCERT study materials, with citations and refusals"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pymupdf==2.2",
+  "python-docx==1.2.0",
+  "sentence-transformers==6.3.0",
+  "transformers==5.27.1",
+  "chromadb==1.5.9",
+  "google-genai==3.10.0",
+  "python-dotenv==1.2.4",
+  "numpy==2.4.6",
+  "pydantic==2.14.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["slow: needs the real embedding model and data files"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "eval"]
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
