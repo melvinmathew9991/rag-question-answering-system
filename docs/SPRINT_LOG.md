@@ -1,6 +1,6 @@
 # Sprint log
 
-> **Current status (2026-12-16):** Sprint 2 in progress: package, tests, CI and parity done; local-model evaluation running. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+> **Current status (2026-12-16):** Sprint 2 in progress: package, tests, CI, parity and local-model evaluation done; full Gemini run waits for the daily quota to reset. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
 
 ## Sprint 2: Package, tests and CI (2026-12-16, in progress)
 
@@ -34,6 +34,26 @@
   - The other 90 questions matched exact search in every build.
   - So retrieval in v1 can vary slightly between index rebuilds, and q043, a borderline false refusal in the baseline, is the question affected.
   - Exact search is cheap at this size (448 chunks). Moved to Sprint 3, because it changes retrieval.
+
+**Local models (`eval/results/local_models_dev.md`)**
+- On the 48 `dev` questions, judged by Gemini:
+  - llama3.1:8b had 12/12 correct refusals and an answer rate of 0.94, with faithfulness 0.88 and a median of 4.2 s.
+  - qwen2.5:7b-instruct also had 12/12 refusals and 0.94 answered, with faithfulness 0.79.
+  - Gemini (baseline) had faithfulness 0.97.
+- Verdict:
+  - llama3.1:8b is fit to be an emergency fallback (Sprint 7), but not the default model, because 0.88 is below the 0.95 target.
+  - qwen2.5 is not recommended.
+- Second judge on the 56 baseline answers:
+  - llama3.1:8b agrees with the Gemini judge on 46/54 and with the manual check on 20/20.
+  - qwen2.5 agrees with the manual check on only 12/20.
+- From Sprint 3, llama3.1:8b is used as a second judge, and answers the two judges disagree on are checked by hand.
+
+**Gemini quota (2026-12-17)**
+- The full Gemini run through the package hit the free tier's daily quota at question 7: every call returned 429 RESOURCE_EXHAUSTED.
+- The run was stopped and nothing was saved. It is repeated after the quota resets.
+- The quota went on the Sprint 1 runs and on Gemini judging the two local-model runs.
+- This is the failure the Sprint 7 fallback is meant to cover.
+- Parity already shows the package reproduces the notebook exactly, with an offline fake LLM, so the Gemini run is a confirmation and not the proof.
 
 **Deviation**
 - The plan said the notebook would import the package. Instead the submitted notebook is left unchanged, so the assignment deliverable stays self-contained and `v1.0-submission` stays the version submitted.

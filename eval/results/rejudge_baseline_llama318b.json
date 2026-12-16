@@ -1,0 +1,586 @@
+{
+ "name": "rejudge_baseline_llama318b",
+ "created": "2026-12-16T18:26:51+00:00",
+ "git": {
+  "commit": "8e2fee5",
+  "branch": "sprint-2-package",
+  "uncommitted_changes": true
+ },
+ "rejudged": "eval/results/baseline_v1.json",
+ "settings": {
+  "llm_provider": null,
+  "llm_model": null,
+  "judge_provider": "ollama",
+  "judge_model": "llama3.1:8b",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "chunk_size": 1000,
+  "chunk_overlap": 150,
+  "top_k": 5,
+  "score_threshold": 0.66,
+  "chunks_indexed": 448,
+  "split": "all",
+  "limit": null,
+  "judge": true
+ },
+ "comparison": {
+  "first_judge": "gemini-3.5-flash-lite",
+  "answers": 56,
+  "scored_by_both": 54,
+  "agreement": 0.852,
+  "first_judge_faithfulness": 0.944,
+  "second_judge_faithfulness": 0.875,
+  "second_judge_errors": 0,
+  "disagreements": [
+   {
+    "id": "q022",
+    "answer": "Kepler's law of periods shows the relation between a satellite's orbital period and its distance from the Earth. It is written as T squared equals k times the quantity RE plus h cubed. Here, T is the period, RE is the radius of the Earth, h is the height, and k is a constant.",
+    "first_judge": true,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "Kepler's law of periods shows the relation between a satellite's orbital period and its distance from the Earth",
+     "It is written as T squared equals k times the quantity RE plus h cubed"
+    ],
+    "error": null
+   },
+   {
+    "id": "q032",
+    "answer": "Pascal's law states that pressure in a fluid at rest is the same at all points at the same height. Also, any change in pressure applied to an enclosed fluid is sent without shrinking to every point of the fluid and the walls of the container.",
+    "first_judge": true,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "any change in pressure applied to an enclosed fluid is sent without shrinking",
+     "to every point of the fluid and the walls of the container"
+    ],
+    "error": null
+   },
+   {
+    "id": "q034",
+    "answer": "A mercury barometer is made with a long glass tube closed at one end and filled with mercury. This tube is inverted into a trough of mercury. The atmospheric pressure balances the weight of the mercury column inside the tube, allowing us to measure it.",
+    "first_judge": false,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q052",
+    "answer": "Food cooks faster in a pressure cooker because the pressure inside is increased. This higher pressure increases the boiling point of water, which helps the food cook quicker.",
+    "first_judge": true,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "Food cooks faster",
+     "Higher pressure increases boiling point of water"
+    ],
+    "error": null
+   },
+   {
+    "id": "q056",
+    "answer": "Pressure is defined as the force acting per unit area. It can be written as Pressure equals Force divided by Area. When the area is smaller, the resulting pressure is higher.",
+    "first_judge": true,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "Pressure is defined as the force acting per unit area",
+     "It can be written as Pressure equals Force divided by Area"
+    ],
+    "error": null
+   },
+   {
+    "id": "q058",
+    "answer": "The base of a dam is made much broader than the top to safely support the heavy structure. This broad shape helps it easily withstand the very large horizontal water pressure that builds up near the bottom.",
+    "first_judge": true,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "The base of a dam is made much broader than the top to safely support the heavy structure.",
+     "This broad shape helps it easily withstand the very large horizontal water pressure that builds up near the bottom."
+    ],
+    "error": null
+   },
+   {
+    "id": "q059",
+    "answer": "The pressure exerted by the air around us is called atmospheric pressure. It is caused by the heavy air column surrounding the earth.",
+    "first_judge": false,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q065",
+    "answer": "Action and reaction forces do not cancel each other out because they always act on different bodies. Since they are on separate bodies, they cannot cancel one another.",
+    "first_judge": true,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "do not cancel each other out"
+    ],
+    "error": null
+   }
+  ],
+  "answers_compared": [
+   {
+    "id": "q001",
+    "answer": "Galileo studied the motion of objects on an inclined plane and noticed something interesting. He saw that objects moving down an inclined plane speed up, or accelerate. On the other hand, objects moving up an inclined plane slow down, or retard.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q003",
+    "answer": "Newton's second law states that the rate of change of momentum of a body is directly proportional to the applied force. This change takes place in the exact direction in which the force acts.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q004",
+    "answer": "A cricketer pulls his hands back to allow a longer time for the ball to stop. This reduces the rate of change of momentum, which means a smaller force is needed to catch the ball and it will not hurt.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q005",
+    "answer": "Impulse is the product of force and time duration. It is equal to the change in momentum of a body. This idea is helpful when a large force acts for a very short time.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q006",
+    "answer": "Newton's third law says that forces always occur in pairs. To every action, there is always an equal and opposite reaction. This means the force on body A by body B is equal and opposite to the force on body B by body A.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q009",
+    "answer": "Lubricants are a way of reducing kinetic friction in a machine. Ball bearings reduce friction because the rolling friction between them and the surfaces in contact is very small.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q010",
+    "answer": "When a car takes a circular turn on a horizontal road, the force of friction provides the centripetal force. This frictional force acts along the surface of the road between the road and the car tires.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q012",
+    "answer": "In physics, work is defined as the product of the displacement and the component of the force along that displacement. It is related to the force and the displacement over which it acts.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q013",
+    "answer": "Kinetic energy is the energy an object has because of its motion. We can calculate it as half the mass times the square of the speed. Its symbol is K.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q014",
+    "answer": "The work-energy theorem states that the change in kinetic energy of a particle is equal to the total work done on it by the net force. In short, the final kinetic energy minus the initial kinetic energy equals the work done.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q015",
+    "answer": "A force is conservative if it can be derived from a scalar potential energy quantity. Also, the work done by a conservative force depends only on its starting and ending points.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q016",
+    "answer": "The principle of conservation of mechanical energy says that the total mechanical energy of a body or system stays constant. This happens when the only forces doing work on it are conservative forces.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q017",
+    "answer": "The constant k in the spring force law is called the spring constant. Its unit is N m-1. A spring is called stiff if k is large and soft if k is small.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q018",
+    "answer": "Power is defined as the time rate at which work is done or energy is transferred. In the International System of Units, its unit is called a watt, which is written as W. One watt is equal to one joule per second.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q019",
+    "answer": "One kilowatt hour is equal to 3.6 times 10 to the power of 6 joules. This is calculated by multiplying 10 to the 3rd watts by 3600 seconds.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q020",
+    "answer": "Yes, linear momentum is always conserved in all collisions. The initial momentum of the system is equal to the final momentum. This is true whether the collision is elastic or inelastic.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q021",
+    "answer": "Kepler's law of areas states that the line joining any planet to the Sun sweeps out equal areas in equal intervals of time. This shows that planets move slower when they are farther from the Sun and faster when they are nearer.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q022",
+    "answer": "Kepler's law of periods shows the relation between a satellite's orbital period and its distance from the Earth. It is written as T squared equals k times the quantity RE plus h cubed. Here, T is the period, RE is the radius of the Earth, h is the height, and k is a constant.",
+    "first_judge": true,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "Kepler's law of periods shows the relation between a satellite's orbital period and its distance from the Earth",
+     "It is written as T squared equals k times the quantity RE plus h cubed"
+    ],
+    "error": null
+   },
+   {
+    "id": "q024",
+    "answer": "The value of the gravitational constant G was first determined experimentally by an English scientist named Henry Cavendish in 1798. He used a special apparatus to measure the forces and calculate the constant.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q025",
+    "answer": "The acceleration due to gravity decreases as you go to a height above the surface of the earth. For small heights, it decreases by a factor of 1 minus 2h over the earth's radius.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q027",
+    "answer": "The gravitational potential energy associated with two particles of masses m1 and m2 separated by a distance r is given by -Gm1m2 / r. We get this if we choose the potential energy to be zero as the distance goes to infinity.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q028",
+    "answer": "The escape speed from the Earth is about 11.2 kilometers per second. This is the minimum speed needed for an object to escape the earth's gravity and reach infinity.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q029",
+    "answer": "An astronaut in orbit feels weightless because both the astronaut and the spacecraft are falling around the Earth together. This happens because gravity pulls on them both in the same way as they orbit.",
+    "first_judge": false,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "gravity pulls on them both in the same way as they orbit"
+    ],
+    "error": null
+   },
+   {
+    "id": "q030",
+    "answer": "Earth satellites are objects that revolve around the earth. Their motion is very similar to the motion of planets around the Sun. Their orbits around the earth can be circular or elliptic.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q031",
+    "answer": "The SI unit of pressure is the pascal, which is named in honour of Blaise Pascal. It is the same as N m-2.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q032",
+    "answer": "Pascal's law states that pressure in a fluid at rest is the same at all points at the same height. Also, any change in pressure applied to an enclosed fluid is sent without shrinking to every point of the fluid and the walls of the container.",
+    "first_judge": true,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "any change in pressure applied to an enclosed fluid is sent without shrinking",
+     "to every point of the fluid and the walls of the container"
+    ],
+    "error": null
+   },
+   {
+    "id": "q033",
+    "answer": "Gauge pressure is the difference between the actual pressure and the atmospheric pressure. It is also equal to the excess pressure at a certain depth inside a liquid. Many devices like tyre pressure gauges measure this pressure.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q034",
+    "answer": "A mercury barometer is made with a long glass tube closed at one end and filled with mercury. This tube is inverted into a trough of mercury. The atmospheric pressure balances the weight of the mercury column inside the tube, allowing us to measure it.",
+    "first_judge": false,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q035",
+    "answer": "Hydraulic machines use a small piston to apply force on a liquid. This pressure is transmitted equally throughout the liquid to a larger piston with a bigger area. Because of the larger area, the pressure creates a much bigger upward force to lift heavy loads.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q036",
+    "answer": "In a streamline flow, each fluid particle follows a smooth path, and these paths do not cross each other. The path taken by a particle under a steady flow is called a streamline. It is a curve where the tangent at any point shows the direction of the fluid velocity at that point.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q037",
+    "answer": "The equation of continuity tells us about the conservation of mass when incompressible fluids flow. It shows that the product of the cross-sectional area and the fluid velocity, Av, remains constant throughout a pipe.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q039",
+    "answer": "Dynamic lift is the force that acts on a body, like an airplane wing, a hydrofoil, or a spinning ball, because of its motion through a fluid. It helps provide an upward force on objects moving through the air.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q040",
+    "answer": "A sphere, like a raindrop, descends with a constant velocity known as terminal velocity. This velocity depends on the square of the radius of the sphere and inversely on the viscosity of the medium.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q041",
+    "answer": "The surface of a liquid near another medium is curved. The angle between the tangent to the liquid surface at the point of contact and the solid surface inside the liquid is called the angle of contact. It is denoted by q.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q042",
+    "answer": "Water rises up in a narrow tube because of surface tension. This happens due to the pressure difference across the curved liquid-air interface.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q044",
+    "answer": "Heat is a form of energy that is transferred between two systems or a system and its surroundings because of a temperature difference between them. The SI unit of heat energy transferred is the joule.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q046",
+    "answer": "On the Fahrenheit temperature scale, the ice point is 32 degrees F and the steam point is 212 degrees F. These are the temperatures where pure water freezes and boils under standard pressure.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q047",
+    "answer": "The coefficient of linear expansion is denoted as alpha1. It is a characteristic of the material of a rod, showing how much it expands when the temperature changes. Normally, metals have relatively high values of this coefficient.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q049",
+    "answer": "Specific heat capacity is the amount of heat per unit mass that a substance absorbs or gives off to change its temperature by one unit. It tells us how much the temperature of a substance changes when it takes in or loses heat without changing its phase. This property depends on the type of substance and its temperature.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q050",
+    "answer": "The latent heat of fusion is the heat per unit mass needed to change a substance from a solid into a liquid at the same temperature and pressure. It is also referred to as the heat of fusion. For example, for water, it is the heat required to melt ice into water at 0 degrees Celsius.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q051",
+    "answer": "The three modes of heat transfer are conduction, convection, and radiation. These are different ways that heat moves from one place to another.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q052",
+    "answer": "Food cooks faster in a pressure cooker because the pressure inside is increased. This higher pressure increases the boiling point of water, which helps the food cook quicker.",
+    "first_judge": true,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "Food cooks faster",
+     "Higher pressure increases boiling point of water"
+    ],
+    "error": null
+   },
+   {
+    "id": "q053",
+    "answer": "Thermal conductivity is the constant of proportionality represented by the letter K. A higher value of K means the material will conduct heat more rapidly. Good thermal conductors like metals have large thermal conductivities, while good insulators have small ones.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q054",
+    "answer": "Air near the warm ground is heated by conduction and expands, becoming less dense than the cooler air around it. This warm air rises, and other air moves in to fill the space. This movement creates a sea breeze near a large body of water.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q055",
+    "answer": "Newton's law of cooling says that the rate of cooling of a body is proportional to the excess temperature of the body over the surroundings. This means the rate of loss of heat depends on the temperature difference between the body and its surroundings.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q056",
+    "answer": "Pressure is defined as the force acting per unit area. It can be written as Pressure equals Force divided by Area. When the area is smaller, the resulting pressure is higher.",
+    "first_judge": true,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "Pressure is defined as the force acting per unit area",
+     "It can be written as Pressure equals Force divided by Area"
+    ],
+    "error": null
+   },
+   {
+    "id": "q057",
+    "answer": "A bag with broad straps spreads the weight over a larger area of your shoulders. This helps to reduce the pressure exerted by the bag. Because of this, it feels much more comfortable to carry.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q058",
+    "answer": "The base of a dam is made much broader than the top to safely support the heavy structure. This broad shape helps it easily withstand the very large horizontal water pressure that builds up near the bottom.",
+    "first_judge": true,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "The base of a dam is made much broader than the top to safely support the heavy structure.",
+     "This broad shape helps it easily withstand the very large horizontal water pressure that builds up near the bottom."
+    ],
+    "error": null
+   },
+   {
+    "id": "q059",
+    "answer": "The pressure exerted by the air around us is called atmospheric pressure. It is caused by the heavy air column surrounding the earth.",
+    "first_judge": false,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q060",
+    "answer": "When high-speed winds blow over houses, they create a low-pressure area above the roofs, making the pressure lower than the air pressure inside. If the roofs are weak and this pressure difference is large, they can be blown away.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q061",
+    "answer": "Lightning happens when a very large build-up of electric charges makes the air break down. These opposite charges can collide within a cloud, between clouds, or between clouds and the ground. This sudden flow of charges produces a bright flash of light.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q062",
+    "answer": "A cyclone is a spinning system of clouds, winds, and rain. It is created when a very low-pressure area forms with high-speed winds revolving around it. The centre of this system is called the eye of the cyclone.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q063",
+    "answer": "The eye of the cyclone is the region of lowest pressure at its centre. In this area, the wind is calm, while the surrounding region experiences strong winds and heavy rainfall.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q064",
+    "answer": "To protect yourself, you should stay updated on weather reports, periodic alerts, and warnings from the weather department. If you live in a cyclone-prone area, keep an emergency kit ready with essential items. When a cyclone happens, quickly move to a nearby designated cyclone shelter.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q065",
+    "answer": "Action and reaction forces do not cancel each other out because they always act on different bodies. Since they are on separate bodies, they cannot cancel one another.",
+    "first_judge": true,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "do not cancel each other out"
+    ],
+    "error": null
+   },
+   {
+    "id": "q067",
+    "answer": "Viscosity is the internal friction between the layers of a moving fluid. Thin liquids are less viscous than thick liquids. Its coefficient is the ratio of shearing stress to the strain rate.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   }
+  ]
+ }
+}
