@@ -12,6 +12,7 @@ From an assignment notebook (v1.0) to a tutoring service that is measured, teste
 4. **Never tune on the test questions.** Questions are split into `dev` (for tuning thresholds and settings) and `test` (scored once per sprint).
 5. **`v1.0-submission` is never changed.** It is the submitted version and stays reproducible.
 6. **No secrets or personal paths in commits or outputs.** Sprint 2 adds this as an automated test (the earlier `check_and_zip.py` script was removed; its logic is kept at tag `v1.0-submission`).
+7. **One model per evaluation run.** Each run names its answering model (and judge model) and records it in the results. A run never mixes models, so a fallback is switched off while evaluating. Official baseline and `test` scores use Gemini; a local model may be used for quick `dev` experiments.
 
 Estimates are in working days for one person.
 
@@ -19,13 +20,14 @@ Estimates are in working days for one person.
 |---|---|---|---|
 | 0 | (`main`) | Assignment submission | Done |
 | 1 | `sprint-1-evaluation` | Labelled questions, metrics, v1 baseline, targets | 2 days |
-| 2 | `sprint-2-package` | Notebook code into a tested Python package with CI | 2 days |
+| 2 | `sprint-2-package` | Tested Python package with CI; LLM provider interface; local models compared | 3 days |
 | 3 | `sprint-3-retrieval` | Reranking, hybrid search, neighbouring chunks | 2–3 days |
 | 4 | `sprint-4-ingestion` | Section-aware chunking, formulas, full Class 11 Physics | 3 days |
 | 5 | `sprint-5-api-ui` | FastAPI service and Streamlit interface | 2–3 days |
 | 6 | `sprint-6-tutor` | Follow-ups, hint mode, quiz generation | 3 days |
-| 7 | `sprint-7-hardening` | Caching, cost and latency, safety, monitoring | 2–3 days |
+| 7 | `sprint-7-hardening` | Caching, cost and latency, safety, monitoring, local-model fallback | 3 days |
 | 8 | `sprint-8-release` | Final evaluation, documentation, `v2.0.0` | 1–2 days |
+| 9 | `sprint-9-assessment` | Optional: grade student answers with a rubric, validated against teachers | 4–5 days |
 
 ---
 
@@ -57,8 +59,12 @@ Estimates are in working days for one person.
 - Tests that need no network: readers and edge cases (empty, damaged, duplicate, updated), chunking limits and overlap, metadata filters, response structure, refusal paths with a fake LLM, and a notebook scan for API keys, local user paths, cell errors and run order (rebuilt from the removed `check_and_zip.py`, see tag `v1.0-submission`).
 - GitHub Actions workflow (lint and tests on a CPU runner).
 - The notebook imports the package instead of defining everything itself.
-**Outputs:** package, test suite, CI workflow, slimmer notebook.
-**Done when:** CI is green; rerunning the Sprint 1 evaluation gives the **same numbers** as the baseline (the refactor changed nothing).
+- **LLM provider interface** in `rag_qa.generate`: one function signature, two implementations. Gemini (the default) and a local model through Ollama, using the same system rules and the same JSON schema (`answerable`, `answer`, `used_context`) via Ollama's structured output. The provider and model name come from config.
+- `eval/run_eval.py` gains `--provider` and `--judge-provider`, and records both in the results.
+- **Evaluate local models on `dev`** (Gemini still answers in the official baseline): `llama3.1:8b` (already installed) and `qwen2.5:7b-instruct`, each as the answering model. Compare refusal accuracy, answer rate, faithfulness and latency with Gemini in `eval/results/local_models_dev.md`.
+- **Independent judge:** rerun the baseline's faithfulness check with a local model as judge, so answers are no longer graded only by the model that wrote them. Report agreement between the two judges.
+**Outputs:** package, test suite, CI workflow, slimmer notebook, provider interface, local-model comparison on `dev`.
+**Done when:** CI is green; rerunning the Sprint 1 evaluation with Gemini gives the **same numbers** as the baseline (the refactor changed nothing); the local-model comparison is written up with a clear verdict on whether a local model is good enough to be a fallback.
 
 ## Sprint 3: Retrieval upgrade
 **Tasks:** each change is a separate commit, evaluated on `dev` alone, then combined:
@@ -72,6 +78,7 @@ Estimates are in working days for one person.
 
 ## Sprint 4: Ingestion quality and scale
 **Tasks:**
+- Decode private-use font characters (U+F020–F07E shifted back to ASCII) during PDF extraction. Found in Sprint 1: 7 of 17 Gravitation pages (1, 3, 4, 8, 13, 14, 16) are indexed as unreadable text, so Kepler's law of periods and the universal law of gravitation cannot be found. First task of the sprint, evaluated on its own.
 - Section-aware chunking: split on NCERT headings (9.2, 9.2.1…) and store the section title in metadata.
 - Equations: try a layout-aware parser (e.g. Marker) on the worst pages; keep it only if faithfulness improves.
 - Figure and table captions stored as their own chunks.
@@ -107,10 +114,35 @@ Estimates are in working days for one person.
 - Safety tests: instructions hidden inside uploaded documents (prompt injection), off-topic and unsafe requests.
 - Rate limiting and basic authentication on the API.
 - Optional: Qdrant server instead of embedded Chroma, behind the same interface.
-**Outputs:** monitoring logs, gap report, safety test suite.
-**Done when:** safety tests pass; median latency and cost per question are reported and within the targets.
+- **Local-model fallback**, only if Sprint 2 found a local model good enough:
+  - Switch to the local model only when Gemini is unavailable after its retries (rate limit, quota exhausted, outage, timeout). A Gemini reply that the question is not answerable is a real answer and is never sent to the local model for a second try.
+  - Every answer records which model produced it (in the logs and API response metadata), and the fallback rate is monitored.
+  - Clear retry policy: the baseline showed v1's waits of 10 s and 30 s were not enough under free-tier limits (7 of 91 questions failed in the first baseline run).
+  - Tests: simulated Gemini failures (429, 503, timeout) route to the local model; a Gemini refusal does not; the response structure is unchanged.
+**Outputs:** monitoring logs, gap report, safety test suite, fallback with tests.
+**Done when:** safety tests pass; median latency and cost per question are reported and within the targets; with Gemini switched off, the system still answers from the local model, and on `dev` the local model's correct-refusal rate meets the Sprint 1 target (otherwise the fallback stays off and the system reports "service unavailable" instead).
 
 ## Sprint 8: Release
 **Tasks:** final evaluation on `test`; a two-page results report (baseline vs final, with limitations); a system card; README and architecture diagram; tag `v2.0.0`.
 **Outputs:** `reports/RESULTS.md`, `docs/SYSTEM_CARD.md`, release tag.
 **Done when:** a clean clone reproduces the evaluation numbers in the report; CI is green.
+
+## Sprint 9: Student answer assessment (optional extension)
+**Goal:** grade a student's own written answer the way a teacher does: credit for the right ideas in any wording, extra credit for correct examples and analogies, and feedback that cites the textbook page. The assignment does not ask for this; it extends the system after `v2.0.0`.
+**Principle:** the strict faithfulness rule applies to the system's answers, not to students. A student is marked on meaning and correctness, never on matching the book's wording, length, grammar or vocabulary.
+**Tasks:**
+- Generate a rubric from the retrieved pages: key points with marks, plus common misconceptions.
+- Grade with an LLM against the rubric, point by point, by meaning. Separate content that is "not in the book but correct" (no penalty, can earn credit) from "wrong" (loses marks, with an explanation).
+- Give rubric credit for clear reasoning and for a correct example or analogy in the student's own words. Language quality is judged on clarity only.
+- Write feedback that names what was good, what was missing and the page to read.
+- Return a confidence score, and send low-confidence or borderline cases to a teacher for review. The teacher approves or changes every final mark.
+**Validation:**
+- An assessment set of about 100 student-style answers covering correct answers in plain or second-language English, creative analogies, short and long answers, partly correct answers, misconceptions and off-topic text. Real student answers are used only with consent and anonymised.
+- Two teachers grade the set independently. Agreement between them sets the bar.
+- The LLM grade is compared with the teachers using quadratic weighted kappa and exact or adjacent mark agreement.
+- Fairness checks:
+  - Same ideas in short or long form, plain or fluent language, with or without grammar errors: same mark.
+  - Correct creative answers: full marks.
+  - Grading the same answer three times: same mark.
+**Outputs:** `assess/` module, `eval/assessment_set.jsonl`, `reports/ASSESSMENT.md` with agreement and fairness results.
+**Done when:** LLM-to-teacher agreement is at least as high as teacher-to-teacher agreement; all fairness checks pass; every mark can be traced to rubric points and a cited page.
