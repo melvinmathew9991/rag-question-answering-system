@@ -1,4 +1,4 @@
-"""Final check of the finished notebook, then build the ZIP to submit. Run after Restart and Run All, and Save."""
+"""Clean and check the finished notebook, then build the ZIP to submit. Run after Restart and Run All, and Save."""
 import json
 import re
 import zipfile
@@ -20,6 +20,19 @@ def read_key() -> str:
     env = Path(".env")
     match = re.search(r"GEMINI_API_KEY\s*=\s*['\"]?([^'\"\s]+)", env.read_text(encoding="utf-8")) if env.exists() else None
     return match.group(1) if match else ""
+
+
+def strip_run_metadata() -> int:
+    """Remove per-cell run timestamps (added by nbconvert) so a re-run does not change every cell in git."""
+    notebook = json.loads(NOTEBOOK.read_text(encoding="utf-8"))
+    stripped = 0
+    for cell in notebook["cells"]:
+        if cell.get("metadata", {}).pop("execution", None) is not None:
+            stripped += 1
+    if stripped:
+        text = json.dumps(notebook, indent=1, ensure_ascii=False) + "\n"
+        NOTEBOOK.write_text(text, encoding="utf-8", newline="\n")
+    return stripped
 
 
 def find_problems() -> list[str]:
@@ -49,6 +62,9 @@ def find_problems() -> list[str]:
 
 
 def main() -> None:
+    stripped = strip_run_metadata()
+    if stripped:
+        print(f"Removed run timestamps from {stripped} cells")
     problems = find_problems()
     if problems:
         print("ZIP not created. Fix these first:")
