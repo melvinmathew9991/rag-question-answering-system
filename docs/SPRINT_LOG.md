@@ -1,6 +1,6 @@
 # Sprint log
 
-> **Current status (2026-12-17):** Sprint 2 complete (Gemini confirmation run passed). Sprint 3 in progress on `sprint-3-reranking`: exact search merged (PR #5); reranking and hybrid search built and measured, both off by default; neighbouring chunks next. The local-model fallback (PR #4) is merged. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+> **Current status (2026-12-17):** Sprint 2 complete (Gemini confirmation run passed). Sprint 3 in progress on `sprint-3-reranking`: exact search merged (PR #5); reranking, hybrid search and neighbouring chunks built and measured, all off by default. Sprint 5 POC (FastAPI + Streamlit) brought forward for tonight's submission. The local-model fallback (PR #4) is merged. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
 
 ## Sprint 2 closed: Gemini confirmation run (2026-12-17)
 
@@ -26,6 +26,20 @@ The last open step of Sprint 2: all 91 questions through the package with Gemini
 - **Verdict:** the package reproduces the v1 notebook with real Gemini answers. Sprint 2 is complete. Results confirmed by the owner on 2026-12-17.
 
 ## Sprint 3: Retrieval upgrade (started 2026-12-17, in progress)
+
+### Change 4: neighbouring chunks (built, off by default)
+
+**Built**
+- `add_neighbours()`: the top `neighbour_hits` hits bring the end of the chunk before and the start of the chunk after, in document order across page breaks, each cut to `neighbour_chars` (400) at a word boundary. Neighbours are separate context pieces with their own page, so citations stay correct; chunks already present are not repeated.
+- `VectorStore.neighbour_rows()`, kept with the snapshot. `RAGPipeline.context()` returns exactly what the LLM sees; the faithfulness judge in `run_eval.py` now uses it.
+- `run_eval.py --neighbours N`; retrieval-only runs report context recall and context size. 8 tests; one caught `cut_text` dropping a whole word when the cut fell exactly between two words (fixed).
+
+**Results on `dev`**
+- Context recall 35/36 with 0, 2 or 5 neighbour hits: the only miss (q023) is unreadable text. Context grows by 24% (2 hits) or 63% (5 hits, about 1,500 prompt tokens, over the 1,400 limit).
+- Gemini, 2 hits, against today's run without neighbours: answer rate 0.92 both, false refusals 3 both (q023, q043, q048), citation accuracy 0.94 → 0.97, **faithfulness 1.00 → 0.91** (q021, q029, q067 judged unsupported), mean prompt tokens 1,021 → 1,242.
+- **Decision:** off by default. The faithfulness drop was not investigated (time); recorded for later.
+
+**Also in this commit:** `VectorStore.documents()` and `delete_document()`, used by the Sprint 5 API.
 
 ### Change 3: hybrid search (built, off by default)
 

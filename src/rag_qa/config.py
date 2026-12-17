@@ -31,6 +31,11 @@ class Config:
     hybrid_search: bool = False
     hybrid_pool: int = 20   # chunks taken from each ranking before fusion
     rrf_k: int = 60         # the usual constant in 1 / (rrf_k + rank)
+    # Neighbouring chunks (Sprint 3): the top neighbour_hits hits also bring the end of the
+    # chunk before and the start of the chunk after (in document order, across page breaks),
+    # each cut to neighbour_chars characters. 0 = off. Needs exact_search.
+    neighbour_hits: int = 0
+    neighbour_chars: int = 400
     # Tuned in notebook section 3.3: lowest answerable score minus a 0.02 margin.
     score_threshold: float = 0.66
     # Answering model. provider is "gemini" (default) or "ollama" (local).

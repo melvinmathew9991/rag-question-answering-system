@@ -25,6 +25,8 @@ class Hit:
     score: float                        # cosine similarity to the question
     rerank_score: float | None = None   # set when a reranker has rescored the hit
     fusion_score: float | None = None   # set by hybrid search (reciprocal rank fusion)
+    key: str = ""                       # the chunk's stored id
+    neighbour: bool = False             # True: part of a chunk next to a retrieved hit
 
 
 def build_filter(class_id: int | None, subject: str | None, document: str | None) -> dict | None:
@@ -122,7 +124,8 @@ def drop_near_copies(candidates: list[tuple[str, dict, float]],
     for text, meta, score in candidates:
         if not is_near_copy(text, hits):
             hits.append(Hit(text, meta["document"], meta["page"], meta["chapter"], score,
-                            fusion_score=fused[chunk_key(meta)] if fused else None))
+                            fusion_score=fused[chunk_key(meta)] if fused else None,
+                            key=chunk_key(meta)))
     return hits
 
 
@@ -155,6 +158,52 @@ def search(store: VectorStore, question: str, class_id: int | None = None,
                                          [chunk_key(m) for _, m, _ in keyword]], config.rrf_k))
     hits = drop_near_copies([by_key[key] for key in fused], fused)
     return vector_hits[:k], hits[:k]
+
+
+def cut_text(text: str, chars: int, keep_end: bool) -> str:
+    """At most `chars` characters from the start or the end of text, cut at a space."""
+    if len(text) <= chars:
+        return text
+    if keep_end:
+        part = text[-chars:]
+        if text[-chars - 1] == " ":   # the cut falls exactly between two words
+            return "..." + part
+        space = part.find(" ")
+        return "..." + (part[space + 1:] if 0 <= space < chars // 2 else part)
+    part = text[:chars]
+    if text[chars] == " ":
+        return part + "..."
+    space = part.rfind(" ")
+    return (part[:space] if space > chars // 2 else part) + "..."
+
+
+def add_neighbours(store: VectorStore, hits: list[Hit], question: str, n_hits: int,
+                   chars: int) -> list[Hit]:
+    """Put the end of the chunk before and the start of the chunk after each of the first
+    n_hits hits around it, in reading order. Chunks already present are not repeated.
+    Neighbours get their own page (for citations) and their own cosine score."""
+    if n_hits <= 0 or not hits:
+        return hits
+    snap = store.snapshot()
+    rows = store.neighbour_rows()
+    q = np.asarray(store.embedder.embed_query(question), dtype=np.float32)
+    q = q / (np.linalg.norm(q) or 1.0)
+    present = {hit.key for hit in hits}
+    out: list[Hit] = []
+
+    def neighbour(row: int | None, keep_end: bool) -> Hit | None:
+        if row is None or snap.ids[row] in present:
+            return None
+        present.add(snap.ids[row])
+        meta = snap.metadatas[row]
+        return Hit(cut_text(snap.texts[row], chars, keep_end), meta["document"], meta["page"],
+                   meta["chapter"], float(snap.vectors[row] @ q), key=snap.ids[row],
+                   neighbour=True)
+
+    for n, hit in enumerate(hits):
+        before, after = rows.get(hit.key, (None, None)) if n < n_hits else (None, None)
+        out += [h for h in (neighbour(before, True), hit, neighbour(after, False)) if h]
+    return out
 
 
 def retrieve(store: VectorStore, question: str, class_id: int | None = None,
