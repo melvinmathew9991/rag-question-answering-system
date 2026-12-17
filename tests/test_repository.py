@@ -11,7 +11,7 @@ import pytest
 
 from .conftest import ROOT
 
-NOTEBOOK = ROOT / "RAG_QA_System_Melvin_Mathew.ipynb"
+NOTEBOOK = ROOT / "rag_qa_system.ipynb"
 KEY_PATTERNS = [
     r"AIza[0-9A-Za-z_\-]{30,}",        # older Google API key format
     r"AQ\.[0-9A-Za-z_\-\.]{30,}",      # newer Google AI Studio key format
