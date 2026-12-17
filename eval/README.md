@@ -14,11 +14,14 @@ python eval/run_eval.py --name quick --split dev --limit 10 --no-judge   # quick
 python eval/run_eval.py --name dev_llama31_8b --split dev --provider ollama --model llama3.1:8b
 python eval/run_eval.py --name rejudge_llama31_8b --rejudge eval/results/baseline_v1.json \
     --judge-provider ollama --judge-model llama3.1:8b   # second, independent judge
+python eval/run_eval.py --name retrieval_exact --retrieval-only   # no LLM calls, no quota
 ```
 
 `run_eval.py` uses the `rag_qa` package. `check_parity.py` shows that the package gives the same stored chunks, retrieval results, prompts and responses as the submitted notebook, so results are comparable with the v1 baseline. (The Sprint 1 baseline itself was produced by loading the notebook's code cells; that version of the script is in commit `8083728`.) The script indexes all seven data files, including the chapter the notebook holds back for its upload demo.
 
 One answering model and one judge model per run: `--provider`/`--model` choose the answering model and `--judge-provider`/`--judge-model` the judge (default Gemini), and both are recorded in the results. Gemini calls are spaced out (`--min-interval`, default 4.5 s for Gemini and 0 for Ollama) to stay inside the free tier; that waiting time is excluded from latency. `--rejudge` judges the answers in an earlier results file again with a different judge and reports how often the two judges agree.
+
+Retrieval uses exact search by default since Sprint 3; `--approximate` switches back to Chroma's approximate index (v1). `--retrieval-only` makes no LLM calls: it records the top 10 and the score gate for every question, and reports recall, MRR, the share of answerable questions that pass the threshold and the share of the others it blocks. The fallback model is always off in evaluation runs.
 
 Results go to `eval/results/<name>.json` (settings, git commit, summary per split, results per document and every question) and `<name>_review.csv` (20 answers for a manual faithfulness check).
 
@@ -29,6 +32,7 @@ Results go to `eval/results/<name>.json` (settings, git commit, summary per spli
 | `dev_llama318b.json`, `dev_qwen257binstruct.json` | Sprint 2: local models answering `dev`, judged by Gemini |
 | `rejudge_baseline_*.json` | Sprint 2: baseline answers judged again by a local model |
 | `local_models_dev.md` | Sprint 2 write-up and verdict on local models |
+| `retrieval_exact.json`, `retrieval_hnsw.json` | Sprint 3: retrieval only, exact search and v1's approximate index |
 
 ## The question set: `questions.jsonl`
 
