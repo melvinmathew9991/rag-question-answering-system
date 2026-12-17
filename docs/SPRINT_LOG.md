@@ -2,6 +2,29 @@
 
 > **Current status (2026-12-17):** Sprint 3 in progress on `sprint-3-reranking`: exact search merged (PR #5), reranking built and measured (off by default), hybrid search next. Sprint 2 (PR #3) and the local-model fallback (PR #4) are merged. The full Gemini run through the package, Sprint 2's last step, waits for the daily quota to reset. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
 
+## Sprint 2 closed: Gemini confirmation run (2026-12-17)
+
+The last open step of Sprint 2: all 91 questions through the package with Gemini, after the daily quota reset (`eval/results/package_gemini.json`, run on `main` at `09c5fce`, exact search, no uncommitted changes).
+
+| Metric (all 91) | Baseline (v1 notebook) | Package |
+|---|---|---|
+| Retrieval recall@5 / MRR@10 | 0.93 / 0.80 | 0.93 / 0.80 |
+| Answer rate | 0.84 | 0.91 |
+| Service errors | 6 | 0 |
+| False refusals | 5 | 6 |
+| Citation accuracy | 51/56 (0.91) | 55/61 (0.90) |
+| Faithfulness (Gemini judge) | 51/54 (0.94) | 60/61 (0.98) |
+| Correct refusals | 24/24 | 24/24 |
+
+- **Retrieval identical:** every question has the same rank and top 5 as the baseline, q043 included.
+- The 6 baseline service errors (rate limits) were all answered. 5 questions still needed a retry; the retry policy recovered every one.
+- q051 went from answered to refused (answer at rank 4; the baseline answer cited the wrong page). Model variation on a borderline case.
+- Citations: 4 of the 6 wrong citations were wrong in the baseline too. The new ones, q033 and q050 (`dev`), cite another page although the right page was in the context.
+- Faithfulness: only q034 is unsupported, as in the baseline; q059 passed the judge this time.
+- Latency (median 1.8 s against 13.1 s) is not comparable: the baseline included rate-limit retry waits on a busy quota. Its median for answers with one clean call was 5.6 s.
+- Mean prompt tokens 912 → 998, because the 6 baseline errors (0 tokens) are now answered.
+- **Verdict:** the package reproduces the v1 notebook with real Gemini answers. Sprint 2 is complete. Results confirmed by the owner on 2026-12-17.
+
 ## Sprint 3: Retrieval upgrade (started 2026-12-17, in progress)
 
 ### Change 2: reranking (built, off by default)
