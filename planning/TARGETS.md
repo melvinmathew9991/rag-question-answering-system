@@ -46,7 +46,11 @@ Baseline: `eval/results/baseline_v1.json` (v1 notebook as submitted, Gemini 3.5 
 
 ## Deviations
 
-None. No target has changed.
+No target value has changed. One change to the measurement:
+
+- **Answer-page labels rechecked (2026-12-17, after the final run).** The labels missed pages that also contain the answer, mostly chapter summaries, so correct citations were scored as wrong. All 67 answerable questions were rechecked by one rule; 39 pages were added in 30 questions and none removed. Method, every addition and the limits: `eval/label_recheck.md`.
+- **Effect:** the baseline rises as well (citation accuracy on `test` 20/25 → 24/25), so this is not an improvement in the system. The targets were set against the original labels and are easier to reach with the new ones, so both scores are reported.
+- **Not blind:** the recheck was done after the results were known.
 
 ## Where the targets stand (2026-12-17, at submission)
 
@@ -54,6 +58,7 @@ Measured on `test` by the Sprint 2 confirmation run (`eval/results/package_gemin
 
 - **Met:** faithfulness 27/28 (0.96, target ≥ 0.95; manual check not yet repeated); correct refusals 12/12 on `test` and 24/24 overall; mean prompt tokens 972 (≤ 1,400); service errors 0/91 (≤ 1%).
 - **Not met:** retrieval recall@5 27/31 (0.87, target ≥ 0.94; misses q013, q059 at rank 7, q022 unreadable text, q066); MRR@10 0.80 (≥ 0.85); answer rate 28/31 (0.90, ≥ 0.95); false refusals 3 (q026, q051, q066; target ≤ 1); citation accuracy 24/28 (0.86, ≥ 0.92); citation precision 0.79 (≥ 0.85).
+- **With the rechecked labels** (same answers, see "Deviations"): recall@5 29/31 (0.935: at most 2 misses, but just under 0.94 before rounding), MRR@10 0.83 (still not met), citation accuracy 27/28 (0.96, met), citation precision 0.89 (met). Answer rate and false refusals do not depend on the labels and are still not met.
 - **Not comparable yet:** latency. The run's median was 1.6 s on `test` with a fresh quota, against 5.6 s for clean calls in the baseline; Sprint 7 measures it under like-for-like conditions.
 - **On `dev` only (indicative):** reranking with `bge-reranker-v2-m3` lifts MRR from 0.81 to 0.87–0.90 but costs 4–10 s per question on CPU; hybrid search and neighbouring chunks did not help. All three are off. The remaining levers are the Sprint 4 text decoding (q022, q023), threshold recalibration (q043, q066) and the reranker if a GPU is available.
 

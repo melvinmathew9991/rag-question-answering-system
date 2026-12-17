@@ -62,6 +62,8 @@ One JSON object per line:
 
 The split alternates within each group of type and document, so both halves cover every document. No question repeats one the v1 notebook used to choose its chunk size or score threshold. Labelled pages were found by reading the decoded PDF text, so a page counts as an answer location even if an extractor fails to read it.
 
+**Labels rechecked on 2026-12-17:** 39 answer pages were added (`label_recheck.md`). The files in `results/` were scored with the original labels, so their retrieval and citation scores cannot be compared directly with new runs.
+
 ## Metrics
 
 | Metric | Definition |

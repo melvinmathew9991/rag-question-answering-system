@@ -2,6 +2,24 @@
 
 > **Current status (2026-12-17):** Ready for submission. Sprints 0 to 2 are complete. Sprint 3 is partly done: exact search is on by default; reranking, hybrid search and neighbouring chunks are built and measured, all off by default; exercise labelling, threshold recalibration and the `test` evaluation remain. Sprint 5 was brought forward as a proof of concept (FastAPI and Streamlit, PR #7). The local-model fallback (PR #4) is built, off by default. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
 
+## Answer-page label recheck (2026-12-17)
+
+**Why:** several citations scored as wrong pointed to pages that do contain the answer.
+
+**Done**
+- All 67 answerable questions rechecked by one rule: a page counts only if its own text answers the question. 39 pages added in 30 questions, none removed (`eval/questions.jsonl`).
+- Every addition compared with the printed page. A local model, not told which pages were added, accepted 25/39 of them, 64/89 of the original labels and 41/201 of the rejected pages. It is too unreliable to settle single pages.
+- Stored answers scored again with the new labels; no model was run.
+
+| `test`, package with Gemini | Original labels | Rechecked labels | Target |
+|---|---|---|---|
+| Recall@5 | 27/31 (0.87) | 29/31 (0.94) | ≥ 0.94 (at most 2 misses) |
+| MRR@10 | 0.80 | 0.83 | ≥ 0.85 |
+| Citation accuracy | 24/28 (0.86) | 27/28 (0.96) | ≥ 0.92 |
+| Citation precision | 0.79 | 0.89 | ≥ 0.85 |
+
+**Read with care:** the system did not change, the baseline rises too, and the recheck was not blind. Details: `eval/label_recheck.md`; recorded as a deviation in `planning/TARGETS.md`.
+
 ## Submission review (2026-12-17)
 
 A check of the whole project before submission: the assignment brief, the code, the documents and the headline numbers quoted in them.
