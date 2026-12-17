@@ -95,6 +95,7 @@ Estimates are in working days for one person.
 - Streamlit page: choose class and subject, ask, see the answer with sources; clicking a source shows that PDF page.
 - Teacher upload page.
 - Dockerfile and `docker compose up` instructions.
+- **Rule: Chroma stays embedded.** The API uses `chromadb.PersistentClient` inside its own process. No Chroma server (`chroma run`, a Chroma container, `HttpClient`) is run or exposed, because `chromadb` 1.5.9 and every earlier version from 0.4.17 have unpatched server vulnerabilities: code injection and missing tenant checks (GHSA-f4j7-r4q5-qw2c, GHSA-36p7-vc44-83pf, GHSA-xph7-9rjv-w5fr, GHSA-2wm9-hf6c-p5cr; Dependabot alerts dismissed on 2026-12-17 as not used). Update `chromadb` once a fixed version is released.
 **Outputs:** API, UI, container.
 **Done when:** a clean machine runs the system from the README in under 10 minutes; API tests pass in CI.
 

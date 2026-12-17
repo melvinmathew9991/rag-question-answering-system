@@ -21,6 +21,11 @@ class Config:
     # True: exact cosine search over every chunk that passes the filters (Sprint 3), so results
     # never vary between index rebuilds. False: Chroma's approximate HNSW index, as in v1.
     exact_search: bool = True
+    # Reranking (Sprint 3): a cross-encoder rescores the best rerank_candidates vector hits and
+    # top_k are kept. Empty = off. The refusal threshold still uses the best vector score.
+    reranker_model: str = ""
+    rerank_candidates: int = 20
+    rerank_max_length: int = 512   # tokens of question + chunk the reranker reads
     # Tuned in notebook section 3.3: lowest answerable score minus a 0.02 margin.
     score_threshold: float = 0.66
     # Answering model. provider is "gemini" (default) or "ollama" (local).

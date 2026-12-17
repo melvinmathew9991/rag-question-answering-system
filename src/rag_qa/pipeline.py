@@ -12,6 +12,7 @@ from rag_qa.generate import (
     generate_answer,
     make_answer_provider,
 )
+from rag_qa.rerank import CrossEncoderReranker, Reranker, rerank
 from rag_qa.retrieve import Hit, retrieve
 from rag_qa.store import BGEEmbedder, Embedder, IngestResult, VectorStore
 
@@ -51,6 +52,7 @@ class RAGPipeline:
     def __init__(self, config: Config, store: VectorStore | None = None,
                  provider: BaseProvider | FallbackProvider | None = None,
                  embedder: Embedder | None = None,
+                 reranker: Reranker | None = None,
                  reset: bool = False):
         self.config = config
         if store is None:
@@ -58,6 +60,10 @@ class RAGPipeline:
             store = VectorStore(config, embedder, reset=reset)
         self.store: VectorStore = store
         self.provider = provider or make_answer_provider(config)
+        if reranker is None and config.reranker_model:
+            reranker = CrossEncoderReranker(config.reranker_model,
+                                            max_length=config.rerank_max_length)
+        self.reranker = reranker
         self.answered_by: str | None = None
 
     def ingest(self, path: Path, meta: DocMeta) -> IngestResult:
@@ -69,19 +75,33 @@ class RAGPipeline:
         metas += [m for m in DATASET if m.held_back and include_held_back]
         return [self.ingest(self.config.data_dir / meta.filename, meta) for meta in metas]
 
+    def search(self, question: str, class_id: int | None = None, subject: str | None = None,
+               document: str | None = None,
+               k: int | None = None) -> tuple[list[Hit], list[Hit]]:
+        """Return (vector candidates, final hits). Without a reranker they are the same list."""
+        k = k or self.config.top_k
+        if self.reranker is None:
+            hits = retrieve(self.store, question, class_id, subject, document, k)
+            return hits, hits
+        candidates = retrieve(self.store, question, class_id, subject, document,
+                              max(k, self.config.rerank_candidates))
+        return candidates, rerank(self.reranker, question, candidates, k)
+
     def retrieve(self, question: str, class_id: int | None = None, subject: str | None = None,
                  document: str | None = None, k: int | None = None) -> list[Hit]:
-        return retrieve(self.store, question, class_id, subject, document, k)
+        """The k chunks given to the LLM, best first."""
+        return self.search(question, class_id, subject, document, k)[1]
 
     def answer_from_materials(self, question: str, class_id: int,
                               subject: str) -> tuple[str, list[dict]]:
         """Return an answer and its sources, or raise OutOfScopeError."""
-        hits = self.retrieve(question, class_id=class_id, subject=subject)
+        candidates, hits = self.search(question, class_id=class_id, subject=subject)
         if not hits:
             raise OutOfScopeError("No study material for this class and subject")
         threshold = self.config.score_threshold
-        if hits[0].score < threshold:
-            raise OutOfScopeError(f"Best score {hits[0].score:.2f} is below {threshold}")
+        best = candidates[0].score   # best vector score, whatever the reranker's order
+        if best < threshold:
+            raise OutOfScopeError(f"Best score {best:.2f} is below {threshold}")
 
         first_call = len(self.provider.calls)
         reply = generate_answer(self.provider, build_prompt(question, hits, class_id, subject))
