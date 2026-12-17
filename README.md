@@ -39,6 +39,8 @@ print(pipeline.ask_question("What is the law of conservation of momentum?", 11, 
 
 **Local model.** To answer with a local model through [Ollama](https://ollama.com) instead of Gemini, run `ollama pull llama3.1:8b`, then set `RAG_QA_PROVIDER=ollama` (and optionally `RAG_QA_MODEL`), or pass `config_from_env(llm_provider="ollama", llm_model="llama3.1:8b")`. No API key is needed.
 
+**Fallback when Gemini is unavailable.** Set `RAG_QA_FALLBACK=ollama` (optionally `RAG_QA_FALLBACK_MODEL`, default `llama3.1:8b`). When Gemini still fails after its retries (rate limit, spent daily quota, outage, network problem), the question is answered by the local model, and Gemini is skipped for the next 5 minutes. A Gemini reply that the question cannot be answered is final and is never retried locally. `pipeline.answered_by` names the model behind each answer, and a warning is logged on every switch. The fallback is off by default and always off in `eval/run_eval.py`: `llama3.1:8b` refuses correctly (12/12 on `dev`) but its faithfulness, 0.88, is below the 0.95 target, so it is for emergencies only.
+
 **Tests and evaluation.**
 
 | Command | What it does |

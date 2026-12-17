@@ -25,6 +25,11 @@ class Config:
     llm_model: str = "gemini-3.5-flash-lite"
     ollama_host: str = "http://localhost:11434"
     retry_waits: tuple[int, ...] = (10, 30)   # seconds to wait before each retry
+    # Emergency fallback: used only when the answering model is unavailable after its retries.
+    # Off by default. "ollama" turns it on with fallback_model (llama3.1:8b by default).
+    fallback_provider: str | None = None
+    fallback_model: str = ""
+    fallback_cooldown: float = 300.0   # seconds to go straight to the fallback after a failure
 
     def with_overrides(self, **changes) -> Config:
         """Return a copy with some settings changed, ignoring values that are None."""
@@ -39,7 +44,17 @@ def config_from_env(**overrides) -> Config:
     provider = overrides.pop("llm_provider", None) or os.getenv("RAG_QA_PROVIDER") or "gemini"
     model = overrides.pop("llm_model", None) or os.getenv("RAG_QA_MODEL") or DEFAULT_MODELS.get(provider, "")
     host = overrides.pop("ollama_host", None) or os.getenv("OLLAMA_HOST") or Config.ollama_host
-    return Config(llm_provider=provider, llm_model=model, ollama_host=host).with_overrides(**overrides)
+    # An explicit fallback_provider="" turns the fallback off whatever the environment says.
+    fallback = overrides.pop("fallback_provider", None)
+    if fallback is None:
+        fallback = os.getenv("RAG_QA_FALLBACK", "")
+    fallback = fallback.strip().lower()
+    fallback = None if fallback in ("", "none", "off") else fallback
+    fallback_model = (overrides.pop("fallback_model", None) or os.getenv("RAG_QA_FALLBACK_MODEL")
+                      or DEFAULT_MODELS.get(fallback or "", ""))
+    return Config(llm_provider=provider, llm_model=model, ollama_host=host,
+                  fallback_provider=fallback, fallback_model=fallback_model
+                  ).with_overrides(**overrides)
 
 
 def get_api_key() -> str:

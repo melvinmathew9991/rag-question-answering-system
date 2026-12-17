@@ -3,19 +3,25 @@
 Every provider takes the same system rules, the same prompt and the same JSON schema, and
 returns a validated pydantic object. Busy or rate-limited services are retried; anything that
 still fails becomes an LLMServiceError, which the pipeline reports as an "error" status.
+
+FallbackProvider (optional, off by default) answers with a second, local model when the main
+model is unavailable after its retries. A refusal from the main model is a real answer and is
+never sent to the fallback.
 """
 from __future__ import annotations
 
 import json
+import logging
 import time
 import urllib.error
 import urllib.request
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Protocol, TypeVar
 
 from pydantic import BaseModel
 
-from rag_qa.config import Config, get_api_key
+from rag_qa.config import DEFAULT_MODELS, Config, get_api_key
 from rag_qa.retrieve import Hit
 
 SYSTEM_RULES = """You are a patient tutor for school students.
@@ -47,7 +53,13 @@ class RetryableError(Exception):
     """A failure worth retrying: rate limit, busy service, network problem or invalid JSON."""
 
 
+class LLMUnavailableError(LLMServiceError):
+    """The service did not give a usable reply after every retry (rate limit, quota, outage,
+    network problem or invalid JSON). The only error that triggers the fallback."""
+
+
 T = TypeVar("T", bound=BaseModel)
+log = logging.getLogger("rag_qa")
 
 
 def build_prompt(question: str, hits: list[Hit], class_id: int, subject: str) -> str:
@@ -68,6 +80,12 @@ class Usage:
     output_tokens: int = 0
     seconds: float = 0.0
     detail: str = ""
+    provider: str = ""
+    model: str = ""
+
+    @property
+    def label(self) -> str:
+        return f"{self.provider}:{self.model}"
 
 
 class LLMProvider(Protocol):
@@ -105,12 +123,13 @@ class BaseProvider:
             except RetryableError as error:
                 usage.ok, usage.detail = False, str(error)
                 if wait is None:
-                    raise LLMServiceError(f"{self.name}: {error}") from error
+                    raise LLMUnavailableError(f"{self.name}: {error}") from error
             except LLMServiceError as error:
                 usage.ok, usage.detail = False, str(error)
                 raise
             finally:
                 usage.seconds = round(time.perf_counter() - started, 3)
+                usage.provider, usage.model = self.name, self.model
                 self.calls.append(usage)
             self.sleep(wait)
         raise LLMServiceError("No reply")
@@ -201,6 +220,57 @@ def make_provider(config: Config, provider: str | None = None,
     if provider == "ollama":
         return OllamaProvider(model=model, retry_waits=config.retry_waits, host=config.ollama_host)
     raise ValueError(f"Unknown LLM provider: {provider!r} (use 'gemini' or 'ollama')")
+
+
+@dataclass
+class FallbackProvider:
+    """Answer with `primary`; if it is unavailable after its retries, answer with `fallback`.
+
+    After a failure the primary is skipped for `cooldown` seconds, so a spent daily quota does
+    not add the full retry wait to every question. Both providers append to one shared call
+    log, and each call records the provider and model that made it.
+    """
+
+    primary: BaseProvider
+    fallback: BaseProvider
+    cooldown: float = 300.0
+    clock: Callable[[], float] = time.monotonic
+    primary_down_until: float = 0.0
+    fallbacks: int = 0   # answers requested from the fallback
+
+    def __post_init__(self):
+        self.name = f"{self.primary.name}+{self.fallback.name}"
+        self.model = f"{self.primary.model}+{self.fallback.model}"
+        self.calls: list[Usage] = self.primary.calls
+        self.fallback.calls = self.calls
+
+    def complete_json(self, system: str, prompt: str, schema: type[T]) -> T:
+        if self.clock() >= self.primary_down_until:
+            try:
+                return self.primary.complete_json(system, prompt, schema)
+            except LLMUnavailableError as error:
+                self.primary_down_until = self.clock() + self.cooldown
+                log.warning("%s unavailable (%s); using fallback %s:%s for %.0f s",
+                            self.primary.name, error, self.fallback.name, self.fallback.model,
+                            self.cooldown)
+        self.fallbacks += 1
+        try:
+            return self.fallback.complete_json(system, prompt, schema)
+        except LLMServiceError as error:
+            raise LLMUnavailableError(f"{self.primary.name} unavailable; fallback: {error}") from error
+
+
+def make_answer_provider(config: Config) -> BaseProvider | FallbackProvider:
+    """The answering model, wrapped with the fallback model when one is configured."""
+    primary = make_provider(config)
+    if not config.fallback_provider:
+        return primary
+    fallback = make_provider(config, provider=config.fallback_provider,
+                             model=config.fallback_model
+                             or DEFAULT_MODELS.get(config.fallback_provider))
+    if (fallback.name, fallback.model) == (primary.name, primary.model):
+        return primary
+    return FallbackProvider(primary, fallback, cooldown=config.fallback_cooldown)
 
 
 def generate_answer(provider: LLMProvider, prompt: str) -> LLMAnswer:
