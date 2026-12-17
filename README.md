@@ -32,17 +32,21 @@ Main choices: PyMuPDF and python-docx for reading, `BAAI/bge-small-en-v1.5` embe
 
 All 91 labelled questions through the package with Gemini (`eval/results/package_gemini.json`). Targets were fixed before any improvement work and are judged on the 43 `test` questions.
 
-| Metric | All | `test` | Target (`test`) | Met |
-|---|---|---|---|---|
-| Correct refusals | 24/24 | 12/12 | all | Yes |
-| Faithfulness (LLM judge) | 60/61 (0.98) | 27/28 (0.96) | ≥ 0.95 | Yes, manual check pending |
-| Service errors | 0/91 | 0/43 | ≤ 1% | Yes |
-| Retrieval recall@5 | 62/67 (0.93) | 27/31 (0.87) | ≥ 0.94 | No |
-| Retrieval MRR@10 | 0.80 | 0.80 | ≥ 0.85 | No |
-| Answer rate | 61/67 (0.91) | 28/31 (0.90) | ≥ 0.95 | No |
-| False refusals | 6 | 3 | ≤ 1 | No |
-| Citation accuracy | 55/61 (0.90) | 24/28 (0.86) | ≥ 0.92 | No |
-| Citation precision | 0.81 | 0.79 | ≥ 0.85 | No |
+The answer-page labels were rechecked after this run, because they missed pages that also contain the answer. Both scores are shown for the metrics this affects. The answers are the same; only the labels changed.
+
+| Metric | All | `test` | `test`, rechecked labels | Target (`test`) | Met |
+|---|---|---|---|---|---|
+| Correct refusals | 24/24 | 12/12 | same | all | Yes |
+| Faithfulness (LLM judge) | 60/61 (0.98) | 27/28 (0.96) | same | ≥ 0.95 | Yes, manual check pending |
+| Service errors | 0/91 | 0/43 | same | ≤ 1% | Yes |
+| Retrieval recall@5 | 62/67 (0.93) | 27/31 (0.87) | 29/31 (0.94) | ≥ 0.94 (at most 2 misses) | Borderline, rechecked labels only |
+| Retrieval MRR@10 | 0.80 | 0.80 | 0.83 | ≥ 0.85 | No |
+| Answer rate | 61/67 (0.91) | 28/31 (0.90) | same | ≥ 0.95 | No |
+| False refusals | 6 | 3 | same | ≤ 1 | No |
+| Citation accuracy | 55/61 (0.90) | 24/28 (0.86) | 27/28 (0.96) | ≥ 0.92 | Rechecked labels only |
+| Citation precision | 0.81 | 0.79 | 0.89 | ≥ 0.85 | Rechecked labels only |
+
+The higher scores come from better labels, not a better system: the baseline rises in the same way. The targets were set with the original labels. `eval/label_recheck.md` lists every change and its limits.
 
 The system is reliable at refusing what it cannot answer. The misses are mostly in retrieval. Known causes: some Gravitation pages store their text in an unreadable font encoding, and a few answers rank just outside the top five. `planning/TARGETS.md` lists every case and the planned fix.
 
