@@ -12,6 +12,7 @@ Run from the project root, inside the virtual environment:
     python eval/run_eval.py --name retrieval_hnsw --retrieval-only --approximate
     python eval/run_eval.py --name dev_rerank --split dev --retrieval-only \
         --reranker BAAI/bge-reranker-base
+    python eval/run_eval.py --name dev_hybrid --split dev --retrieval-only --hybrid
     python eval/run_eval.py --name rejudge_llama --rejudge eval/results/baseline_v1.json \
         --judge-provider ollama --judge-model llama3.1:8b
 
@@ -321,6 +322,10 @@ def main() -> None:
     parser.add_argument("--rerank-candidates", type=int, help="vector candidates to rerank (20)")
     parser.add_argument("--rerank-max-length", type=int,
                         help="tokens of question + chunk the reranker reads (512)")
+    parser.add_argument("--hybrid", action="store_true",
+                        help="hybrid search: BM25 merged with vector search (rank fusion)")
+    parser.add_argument("--hybrid-pool", type=int, help="chunks from each ranking (20)")
+    parser.add_argument("--rrf-k", type=int, help="rank fusion constant (60)")
     parser.add_argument("--min-interval", type=float,
                         help="seconds between answer calls (default 4.5 for gemini, 0 for ollama)")
     args = parser.parse_args()
@@ -330,7 +335,9 @@ def main() -> None:
                              fallback_provider="", exact_search=not args.approximate,
                              reranker_model=args.reranker,
                              rerank_candidates=args.rerank_candidates,
-                             rerank_max_length=args.rerank_max_length)
+                             rerank_max_length=args.rerank_max_length,
+                             hybrid_search=args.hybrid or None, hybrid_pool=args.hybrid_pool,
+                             rrf_k=args.rrf_k)
     judge_name = args.judge_provider or "gemini"
     judge_model = args.judge_model or DEFAULT_MODELS[judge_name]
     judge_provider = None
@@ -350,6 +357,9 @@ def main() -> None:
                 "reranker_model": config.reranker_model or None,
                 "rerank_candidates": config.rerank_candidates if config.reranker_model else None,
                 "rerank_max_length": config.rerank_max_length if config.reranker_model else None,
+                "hybrid_search": config.hybrid_search,
+                "hybrid_pool": config.hybrid_pool if config.hybrid_search else None,
+                "rrf_k": config.rrf_k if config.hybrid_search else None,
                 "embedding_model": config.embedding_model, "chunk_size": config.chunk_size,
                 "chunk_overlap": config.chunk_overlap, "top_k": config.top_k,
                 "score_threshold": config.score_threshold,

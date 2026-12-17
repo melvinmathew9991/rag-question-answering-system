@@ -1,6 +1,6 @@
 # Sprint log
 
-> **Current status (2026-12-17):** Sprint 3 in progress on `sprint-3-reranking`: exact search merged (PR #5), reranking built and measured (off by default), hybrid search next. Sprint 2 (PR #3) and the local-model fallback (PR #4) are merged. The full Gemini run through the package, Sprint 2's last step, waits for the daily quota to reset. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+> **Current status (2026-12-17):** Sprint 2 complete (Gemini confirmation run passed). Sprint 3 in progress on `sprint-3-reranking`: exact search merged (PR #5); reranking and hybrid search built and measured, both off by default; neighbouring chunks next. The local-model fallback (PR #4) is merged. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
 
 ## Sprint 2 closed: Gemini confirmation run (2026-12-17)
 
@@ -26,6 +26,28 @@ The last open step of Sprint 2: all 91 questions through the package with Gemini
 - **Verdict:** the package reproduces the v1 notebook with real Gemini answers. Sprint 2 is complete. Results confirmed by the owner on 2026-12-17.
 
 ## Sprint 3: Retrieval upgrade (started 2026-12-17, in progress)
+
+### Change 3: hybrid search (built, off by default)
+
+**Built**
+- `rag_qa.keyword`: a BM25 index (k1 = 1.5, b = 0.75; lower-case words, stopwords and possessive 's removed, final plural "s" dropped) and reciprocal rank fusion. Written in the package: no new dependency, nothing to download.
+- `VectorStore.keyword_index()`: built from the same snapshot as exact search, and rebuilt when a document is added or replaced.
+- `rag_qa.retrieve.search()` returns (vector hits, final hits). With `hybrid_search`, the vector top 20 and the BM25 top 20 (same filters) are merged by rank fusion (`rrf_k` = 60). Every hit keeps its cosine score, computed from the stored vector for keyword-only hits, and gets `fusion_score`. The refusal threshold still uses the best vector hit. Hybrid search needs exact search.
+- Config `hybrid_search` (off), `hybrid_pool` (20), `rrf_k` (60); `run_eval.py --hybrid`, `--hybrid-pool`, `--rrf-k`.
+- 9 tests: tokenizer, BM25 ranking, fusion arithmetic and tie order, filters, cosine kept, vector hits unchanged for the threshold, index rebuilt after changes, chunk keys equal stored ids, exact search required. A test caught possessives ("Gauss's") leaving a stray "s" token; fixed.
+
+**Results on `dev` (retrieval only, `dev_hybrid.json`)**
+
+| | Exact search | Hybrid | Reranking 10 × 256 |
+|---|---|---|---|
+| Recall@5 | 35/36 | 34/36 | 35/36 |
+| MRR@10 | 0.81 | 0.79 | 0.87 |
+| Right page first | 25 | 25 | 28 |
+| Time per question | ~0 | 110 ms | 4.2 s |
+
+- Worse on `dev`. q044 ("What is heat?") fell from rank 3 to 8: with one keyword, BM25 prefers the chunks that use "heat" most (calorimetry, specific heat), not the definition. Three questions slipped from rank 2 to 3; one improved (q029, 3 to 2). Threshold decisions unchanged.
+- **`dev` cannot show a recall gain.** Its only miss, q023, is on a Gravitation page whose text is stored in a private-use font encoding (Sprint 4). Every retrieval change on `dev` can only reorder the top 5. The recall target is judged on `test` (4 misses). BM25 weights were not tuned on 36 questions with no headroom.
+- **Decision:** kept, off by default. The best combination is evaluated once on `test` at the end of the sprint, as planned.
 
 ### Change 2: reranking (built, off by default)
 

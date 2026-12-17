@@ -10,6 +10,7 @@ import numpy as np
 from rag_qa.chunking import chunk_pages
 from rag_qa.config import Config, DocMeta
 from rag_qa.ingest import EmptyDocumentError, ExtractionError, load_document, make_doc_id
+from rag_qa.keyword import BM25Index
 
 
 class Embedder(Protocol):
@@ -82,6 +83,7 @@ class VectorStore:
             config.collection_name, configuration={"hnsw": {"space": "cosine"}}
         )
         self._snapshot: Snapshot | None = None
+        self._keyword_index: BM25Index | None = None
 
     def count(self) -> int:
         return self.collection.count()
@@ -101,6 +103,12 @@ class VectorStore:
                 vectors=vectors / np.where(norms == 0, 1, norms))
         return self._snapshot
 
+    def keyword_index(self) -> BM25Index:
+        """A BM25 index over the snapshot's texts, in the same row order."""
+        if self._keyword_index is None:
+            self._keyword_index = BM25Index(self.snapshot().texts)
+        return self._keyword_index
+
     def ingest(self, path: Path, meta: DocMeta, batch_size: int = 128) -> IngestResult:
         """Read, check, chunk, embed and store one file. Problems are returned, not raised."""
         try:
@@ -119,7 +127,7 @@ class VectorStore:
 
         chunks = chunk_pages(pages, self.config.chunk_size, self.config.chunk_overlap)
         subject = meta.subject.strip().lower()
-        self._snapshot = None   # the store is about to change
+        self._snapshot = self._keyword_index = None   # the store is about to change
         try:
             for start in range(0, len(chunks), batch_size):
                 batch = chunks[start:start + batch_size]

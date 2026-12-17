@@ -26,6 +26,11 @@ class Config:
     reranker_model: str = ""
     rerank_candidates: int = 20
     rerank_max_length: int = 512   # tokens of question + chunk the reranker reads
+    # Hybrid search (Sprint 3): BM25 keyword ranking merged with the vector ranking by
+    # reciprocal rank fusion. Needs exact_search. The threshold still uses the best vector score.
+    hybrid_search: bool = False
+    hybrid_pool: int = 20   # chunks taken from each ranking before fusion
+    rrf_k: int = 60         # the usual constant in 1 / (rrf_k + rank)
     # Tuned in notebook section 3.3: lowest answerable score minus a 0.02 margin.
     score_threshold: float = 0.66
     # Answering model. provider is "gemini" (default) or "ollama" (local).

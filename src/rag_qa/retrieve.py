@@ -10,6 +10,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from rag_qa.keyword import reciprocal_rank_fusion
 from rag_qa.store import VectorStore
 
 
@@ -21,8 +22,9 @@ class Hit:
     document: str
     page: int
     chapter: str
-    score: float                        # cosine similarity from the vector search
+    score: float                        # cosine similarity to the question
     rerank_score: float | None = None   # set when a reranker has rescored the hit
+    fusion_score: float | None = None   # set by hybrid search (reciprocal rank fusion)
 
 
 def build_filter(class_id: int | None, subject: str | None, document: str | None) -> dict | None:
@@ -66,6 +68,31 @@ def exact_candidates(store: VectorStore, query: list[float], class_id: int | Non
     return [(snap.texts[rows[b]], snap.metadatas[rows[b]], float(scores[b])) for b in best]
 
 
+def chunk_key(meta: dict) -> str:
+    """The chunk's stored id, rebuilt from its metadata (see VectorStore.ingest)."""
+    return f"{meta['doc_id']}-p{meta['page']}-c{meta['chunk_index']}"
+
+
+def keyword_candidates(store: VectorStore, question: str, query: list[float],
+                       class_id: int | None, subject: str | None, document: str | None,
+                       n: int) -> list[tuple[str, dict, float]]:
+    """The n best chunks by BM25 among those that pass the filters, with their cosine score.
+
+    Chunks that share no word with the question are left out. Ties keep id order.
+    """
+    snap = store.snapshot()
+    rows = [i for i, meta in enumerate(snap.metadatas)
+            if passes_filter(meta, class_id, subject, document)]
+    if not rows:
+        return []
+    bm25 = store.keyword_index().scores(question)[rows]
+    best = [b for b in np.argsort(-bm25, kind="stable")[:n] if bm25[b] > 0]
+    q = np.asarray(query, dtype=np.float32)
+    q = q / (np.linalg.norm(q) or 1.0)
+    return [(snap.texts[rows[b]], snap.metadatas[rows[b]], float(snap.vectors[rows[b]] @ q))
+            for b in best]
+
+
 def approximate_candidates(store: VectorStore, query: list[float], class_id: int | None,
                            subject: str | None, document: str | None,
                            n: int) -> list[tuple[str, dict, float]]:
@@ -89,18 +116,49 @@ def is_near_copy(text: str, kept: list[Hit], limit: float = 0.9) -> bool:
     return False
 
 
+def drop_near_copies(candidates: list[tuple[str, dict, float]],
+                     fused: dict[str, float] | None = None) -> list[Hit]:
+    hits: list[Hit] = []
+    for text, meta, score in candidates:
+        if not is_near_copy(text, hits):
+            hits.append(Hit(text, meta["document"], meta["page"], meta["chapter"], score,
+                            fusion_score=fused[chunk_key(meta)] if fused else None))
+    return hits
+
+
+def search(store: VectorStore, question: str, class_id: int | None = None,
+           subject: str | None = None, document: str | None = None,
+           k: int | None = None) -> tuple[list[Hit], list[Hit]]:
+    """Return (vector hits, final hits), each best first; the final list has up to k.
+
+    The vector hits are what the refusal threshold looks at. Without hybrid search the two
+    lists are the same hits.
+    """
+    config = store.config
+    k = k or config.top_k
+    if store.count() == 0:
+        return [], []
+    if config.hybrid_search and not config.exact_search:
+        raise ValueError("hybrid_search needs exact_search")
+    query = store.embedder.embed_query(question)
+    find = exact_candidates if config.exact_search else approximate_candidates
+    pool = max(k * 2, config.hybrid_pool) if config.hybrid_search else k * 2   # spare results,
+    vector = find(store, query, class_id, subject, document, pool)   # in case copies are removed
+    vector_hits = drop_near_copies(vector)
+    if not config.hybrid_search:
+        return vector_hits[:k], vector_hits[:k]
+
+    keyword = keyword_candidates(store, question, query, class_id, subject, document,
+                                 config.hybrid_pool)
+    by_key = {chunk_key(meta): (text, meta, score) for text, meta, score in keyword + vector}
+    fused = dict(reciprocal_rank_fusion([[chunk_key(m) for _, m, _ in vector],
+                                         [chunk_key(m) for _, m, _ in keyword]], config.rrf_k))
+    hits = drop_near_copies([by_key[key] for key in fused], fused)
+    return vector_hits[:k], hits[:k]
+
+
 def retrieve(store: VectorStore, question: str, class_id: int | None = None,
              subject: str | None = None, document: str | None = None,
              k: int | None = None) -> list[Hit]:
     """Return up to k relevant chunks, best first."""
-    k = k or store.config.top_k
-    if store.count() == 0:
-        return []
-    search = exact_candidates if store.config.exact_search else approximate_candidates
-    candidates = search(store, store.embedder.embed_query(question), class_id, subject, document,
-                        k * 2)                # spare results, in case copies are removed
-    hits: list[Hit] = []
-    for text, meta, score in candidates:
-        if not is_near_copy(text, hits):
-            hits.append(Hit(text, meta["document"], meta["page"], meta["chapter"], score))
-    return hits[:k]
+    return search(store, question, class_id, subject, document, k)[1]

@@ -34,6 +34,7 @@ Results go to `eval/results/<name>.json` (settings, git commit, summary per spli
 | `local_models_dev.md` | Sprint 2 write-up and verdict on local models |
 | `retrieval_exact.json`, `retrieval_hnsw.json` | Sprint 3: retrieval only, exact search and v1's approximate index |
 | `package_gemini.json`, `package_gemini_review.csv` | Sprint 2 confirmation: all 91 questions through the package with Gemini |
+| `dev_hybrid.json` | Sprint 3: `dev` retrieval with hybrid search (BM25 + vector) |
 | `dev_rerank_v2-m3*.json` | Sprint 3: `dev` retrieval with `bge-reranker-v2-m3` (20 × 512 and 10 × 256) |
 
 ## The question set: `questions.jsonl`

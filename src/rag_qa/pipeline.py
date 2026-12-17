@@ -13,7 +13,7 @@ from rag_qa.generate import (
     make_answer_provider,
 )
 from rag_qa.rerank import CrossEncoderReranker, Reranker, rerank
-from rag_qa.retrieve import Hit, retrieve
+from rag_qa.retrieve import Hit, search
 from rag_qa.store import BGEEmbedder, Embedder, IngestResult, VectorStore
 
 
@@ -78,14 +78,13 @@ class RAGPipeline:
     def search(self, question: str, class_id: int | None = None, subject: str | None = None,
                document: str | None = None,
                k: int | None = None) -> tuple[list[Hit], list[Hit]]:
-        """Return (vector candidates, final hits). Without a reranker they are the same list."""
+        """Return (vector hits, final hits). The threshold uses the best vector hit."""
         k = k or self.config.top_k
         if self.reranker is None:
-            hits = retrieve(self.store, question, class_id, subject, document, k)
-            return hits, hits
-        candidates = retrieve(self.store, question, class_id, subject, document,
-                              max(k, self.config.rerank_candidates))
-        return candidates, rerank(self.reranker, question, candidates, k)
+            return search(self.store, question, class_id, subject, document, k)
+        vector, candidates = search(self.store, question, class_id, subject, document,
+                                    max(k, self.config.rerank_candidates))
+        return vector, rerank(self.reranker, question, candidates, k)
 
     def retrieve(self, question: str, class_id: int | None = None, subject: str | None = None,
                  document: str | None = None, k: int | None = None) -> list[Hit]:
