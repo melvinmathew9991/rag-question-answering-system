@@ -43,7 +43,7 @@ def make_pipeline(config, store, monkeypatch):
                                     cooldown=cooldown)
         provider.clock = Clock()
         pipeline = RAGPipeline(config, store=store, provider=provider)
-        monkeypatch.setattr(pipeline, "retrieve", lambda *args, **kwargs: list(HITS))
+        monkeypatch.setattr(pipeline, "search", lambda *args, **kwargs: (list(HITS), list(HITS)))
         return pipeline
     return build
 

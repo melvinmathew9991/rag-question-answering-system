@@ -21,7 +21,8 @@ class Hit:
     document: str
     page: int
     chapter: str
-    score: float
+    score: float                        # cosine similarity from the vector search
+    rerank_score: float | None = None   # set when a reranker has rescored the hit
 
 
 def build_filter(class_id: int | None, subject: str | None, document: str | None) -> dict | None:

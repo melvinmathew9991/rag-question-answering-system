@@ -10,6 +10,8 @@ Run from the project root, inside the virtual environment:
     python eval/run_eval.py --name quick --split dev --limit 10 --no-judge
     python eval/run_eval.py --name retrieval_exact --retrieval-only   (no LLM calls, no quota)
     python eval/run_eval.py --name retrieval_hnsw --retrieval-only --approximate
+    python eval/run_eval.py --name dev_rerank --split dev --retrieval-only \
+        --reranker BAAI/bge-reranker-base
     python eval/run_eval.py --name rejudge_llama --rejudge eval/results/baseline_v1.json \
         --judge-provider ollama --judge-model llama3.1:8b
 
@@ -102,7 +104,7 @@ def evaluate(pipeline: RAGPipeline, throttle: Throttle, question: dict,
              judge_provider: BaseProvider | None) -> dict:
     expected = question["expected"]
     args = (question["question"], question["class_id"], question["subject"])
-    hits = pipeline.retrieve(*args, k=10)
+    candidates, hits = pipeline.search(*args, k=10)
     rank = next((n for n, hit in enumerate(hits, start=1)
                  if matches(hit.document, hit.page, expected)), None)
 
@@ -122,7 +124,7 @@ def evaluate(pipeline: RAGPipeline, throttle: Throttle, question: dict,
         "answer": response["answer"],
         "sources": sources,
         "retrieval_rank": rank,
-        "top_score": round(hits[0].score, 4) if hits else None,
+        "top_score": round(candidates[0].score, 4) if candidates else None,
         "top_hits": [f"{h.document}:{h.page}" for h in hits[:5]],
         "citation_any_correct": bool(correct) if sources else None,
         "citation_precision": round(len(correct) / len(sources), 3) if sources else None,
@@ -226,10 +228,12 @@ def save(name: str, result: dict) -> Path:
 def retrieval_row(pipeline: RAGPipeline, question: dict) -> dict:
     """Rank of the first labelled page in the top 10, and whether the score gate would pass."""
     args = (question["question"], question["class_id"], question["subject"])
-    hits = pipeline.retrieve(*args, k=10)
+    started = time.perf_counter()
+    candidates, hits = pipeline.search(*args, k=10)
+    seconds = time.perf_counter() - started
     rank = next((n for n, hit in enumerate(hits, start=1)
                  if matches(hit.document, hit.page, question["expected"])), None)
-    top = hits[0].score if hits else None
+    top = candidates[0].score if candidates else None   # the score the threshold uses
     return {
         **{k: question[k] for k in ("id", "split", "type", "class_id", "subject", "question")},
         "expected": question["expected"],
@@ -238,6 +242,8 @@ def retrieval_row(pipeline: RAGPipeline, question: dict) -> dict:
         "passes_threshold": top is not None and top >= pipeline.config.score_threshold,
         "top_hits": [f"{h.document}:{h.page}" for h in hits],
         "top_scores": [round(h.score, 4) for h in hits],
+        "rerank_scores": [round(h.rerank_score, 4) for h in hits if h.rerank_score is not None],
+        "retrieval_seconds": round(seconds, 4),
     }
 
 
@@ -251,6 +257,8 @@ def summarise_retrieval(rows: list[dict]) -> dict:
         "retrieval_recall_at_10": rate([rk is not None for rk in ranks]),
         "retrieval_mrr_at_10": round(sum(1 / rk for rk in ranks if rk) / len(ranks), 3) if ranks else None,
         "answerable_passing_threshold": rate([r["passes_threshold"] for r in answerable]),
+        "retrieval_median_s": round(statistics.median(r["retrieval_seconds"] for r in rows), 4)
+        if rows else None,
     }
     for kind in ("near_miss", "unrelated", "wrong_class"):
         group = [r for r in rows if r["type"] == kind]
@@ -308,13 +316,21 @@ def main() -> None:
                         help="measure retrieval and the score gate only; no LLM calls")
     parser.add_argument("--approximate", action="store_true",
                         help="use Chroma's approximate index (v1) instead of exact search")
+    parser.add_argument("--reranker", help="cross-encoder that reranks the vector candidates, "
+                        "e.g. BAAI/bge-reranker-base (default: no reranking)")
+    parser.add_argument("--rerank-candidates", type=int, help="vector candidates to rerank (20)")
+    parser.add_argument("--rerank-max-length", type=int,
+                        help="tokens of question + chunk the reranker reads (512)")
     parser.add_argument("--min-interval", type=float,
                         help="seconds between answer calls (default 4.5 for gemini, 0 for ollama)")
     args = parser.parse_args()
     load_dotenv(".env")
 
     config = config_from_env(llm_provider=args.provider, llm_model=args.model,
-                             fallback_provider="", exact_search=not args.approximate)
+                             fallback_provider="", exact_search=not args.approximate,
+                             reranker_model=args.reranker,
+                             rerank_candidates=args.rerank_candidates,
+                             rerank_max_length=args.rerank_max_length)
     judge_name = args.judge_provider or "gemini"
     judge_model = args.judge_model or DEFAULT_MODELS[judge_name]
     judge_provider = None
@@ -331,6 +347,9 @@ def main() -> None:
                 "judge_provider": judge_name if judge_provider else None,
                 "judge_model": judge_model if judge_provider else None,
                 "exact_search": config.exact_search,
+                "reranker_model": config.reranker_model or None,
+                "rerank_candidates": config.rerank_candidates if config.reranker_model else None,
+                "rerank_max_length": config.rerank_max_length if config.reranker_model else None,
                 "embedding_model": config.embedding_model, "chunk_size": config.chunk_size,
                 "chunk_overlap": config.chunk_overlap, "top_k": config.top_k,
                 "score_threshold": config.score_threshold,

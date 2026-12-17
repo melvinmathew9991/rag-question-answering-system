@@ -1,8 +1,32 @@
 # Sprint log
 
-> **Current status (2026-12-17):** Sprint 3 started on branch `sprint-3-retrieval`; exact search is done. Sprint 2 (PR #3) and the local-model fallback (PR #4) are merged. The full Gemini run through the package, Sprint 2's last step, waits for the daily quota to reset. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+> **Current status (2026-12-17):** Sprint 3 in progress on `sprint-3-reranking`: exact search merged (PR #5), reranking built and measured (off by default), hybrid search next. Sprint 2 (PR #3) and the local-model fallback (PR #4) are merged. The full Gemini run through the package, Sprint 2's last step, waits for the daily quota to reset. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
 
 ## Sprint 3: Retrieval upgrade (started 2026-12-17, in progress)
+
+### Change 2: reranking (built, off by default)
+
+**Built**
+- `rag_qa.rerank`: `CrossEncoderReranker` (sentence-transformers, loaded on first use) and `rerank()`, which orders the vector candidates by the cross-encoder's score and keeps `top_k`. Ties keep the vector order. Each hit keeps its vector score and gets `rerank_score`.
+- `RAGPipeline.search()` returns the vector candidates and the final hits. **The refusal threshold still uses the best vector score**, so this change reorders chunks and does not change refusals. Recalibrating on the reranker's score is the sprint's last task.
+- Config: `reranker_model` (empty = off), `rerank_candidates` (20), `rerank_max_length` (512). `run_eval.py`: `--reranker`, `--rerank-candidates`, `--rerank-max-length`; retrieval-only runs also record time per question.
+- 5 tests with a fake cross-encoder, including a case where reranking moves the best vector hit down and the threshold still passes.
+
+**Results on `dev` (retrieval only, 36 answerable questions, CPU)**
+
+| | Exact search | v2-m3, 20 candidates × 512 tokens | v2-m3, 10 × 256 |
+|---|---|---|---|
+| Recall@5 | 35/36 | 35/36 | 35/36 |
+| MRR@10 | 0.81 | 0.90 | 0.87 |
+| Right page first | 25 | 30 | 28 |
+| Reranking time per question (median) | ~0 | 9.5 s | 4.2 s |
+| Refusal threshold decisions | – | unchanged | unchanged |
+
+- Model: `BAAI/bge-reranker-v2-m3` (568M parameters, already cached). `BAAI/bge-reranker-base`, the plan's example, could not be measured: its 1.1 GB download stalled twice (at 470 MB and 268 MB).
+- Every improvement moved the right page from rank 2–4 to rank 1 or 2. On `dev` reranking improves order, not recall. q048 moved from rank 4 to 1 (20 candidates) or 2 (10): the baseline LLM declined it with the answer at rank 4. q023 is still missed (not retrievable). Three questions slipped from rank 1 to 2.
+- **Cost:** on this CPU-only machine, 4.2 s per question at best, against a latency target of a median of 4 s for the whole answer (Gemini alone: 5.6 s in the baseline). On a GPU it would be well under a second.
+- **Decision:** kept in the code and off by default, with 10 × 256 as the suggested setting. Hybrid search (milliseconds) goes next; reranking is reconsidered when the changes are combined, against the `test` recall target.
+- **Process note:** the first run waited about 1.5 hours on the stalled download with no time limit. Long runs now get a time limit and a progress check, and model runs use `HF_HUB_OFFLINE=1` when the model is cached.
 
 ### Change 1: exact search
 

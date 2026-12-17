@@ -31,7 +31,7 @@ def reply(answerable=True, answer="Pressure grows with depth.", used=(1,)):
 def make_pipeline(config, store, monkeypatch):
     def build(*replies, hits=HITS):
         pipeline = RAGPipeline(config, store=store, provider=ScriptedProvider(*replies))
-        monkeypatch.setattr(pipeline, "retrieve", lambda *args, **kwargs: list(hits))
+        monkeypatch.setattr(pipeline, "search", lambda *args, **kwargs: (list(hits), list(hits)))
         return pipeline
     return build
 
