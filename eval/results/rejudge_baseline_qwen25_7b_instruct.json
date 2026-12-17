@@ -1,5 +1,5 @@
 {
- "name": "rejudge_baseline_qwen257binstruct",
+ "name": "rejudge_baseline_qwen25_7b_instruct",
  "created": "2026-12-16T18:32:31+00:00",
  "git": {
   "commit": "8e2fee5",

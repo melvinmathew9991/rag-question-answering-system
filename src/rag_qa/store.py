@@ -89,13 +89,17 @@ class VectorStore:
     def count(self) -> int:
         return self.collection.count()
 
+    def _forget_snapshot(self) -> None:
+        """Drop everything derived from the stored chunks. Called whenever they change."""
+        self._snapshot = self._keyword_index = self._neighbours = None
+
     def snapshot(self) -> Snapshot:
         """All chunks and vectors, read once and kept until the next change to the store."""
         if self._snapshot is None:
             records = self.collection.get(include=["documents", "metadatas", "embeddings"])
             order = sorted(range(len(records["ids"])), key=lambda n: records["ids"][n])
-            vectors = np.asarray(records["embeddings"], dtype=np.float32).reshape(len(order), -1)
-            vectors = vectors[order] if order else vectors
+            vectors = (np.asarray(records["embeddings"], dtype=np.float32)[order] if order
+                       else np.zeros((0, 1), dtype=np.float32))
             norms = np.linalg.norm(vectors, axis=1, keepdims=True)
             self._snapshot = Snapshot(
                 ids=[records["ids"][n] for n in order],
@@ -122,9 +126,13 @@ class VectorStore:
         return self._neighbours
 
     def documents(self) -> list[dict]:
-        """One entry per stored document: its metadata, chunk count and pages."""
+        """One entry per stored document: its metadata, chunk count and pages.
+
+        Reads the collection directly, so a status check during an upload never caches a
+        half-indexed snapshot.
+        """
         found: dict[tuple, dict] = {}
-        for meta in self.snapshot().metadatas:
+        for meta in self.collection.get(include=["metadatas"])["metadatas"]:
             key = (meta["document"], meta["class_id"], meta["subject"])
             entry = found.setdefault(key, {
                 "document": meta["document"], "class_id": meta["class_id"],
@@ -142,8 +150,8 @@ class VectorStore:
                           {"subject": subject.strip().lower()}]}
         removed = len(self.collection.get(where=where, include=[])["ids"])
         if removed:
-            self._snapshot = self._keyword_index = self._neighbours = None
             self.collection.delete(where=where)
+            self._forget_snapshot()
         return removed
 
     def keyword_index(self) -> BM25Index:
@@ -170,7 +178,6 @@ class VectorStore:
 
         chunks = chunk_pages(pages, self.config.chunk_size, self.config.chunk_overlap)
         subject = meta.subject.strip().lower()
-        self._snapshot = self._keyword_index = self._neighbours = None   # about to change
         try:
             for start in range(0, len(chunks), batch_size):
                 batch = chunks[start:start + batch_size]
@@ -193,6 +200,7 @@ class VectorStore:
                 )
         except Exception as error:
             self.collection.delete(where={"doc_id": doc_id})   # never leave a half-stored document
+            self._forget_snapshot()
             return IngestResult(meta.filename, "failed",
                                 detail=f"Storage error ({type(error).__name__})")
 
@@ -202,4 +210,5 @@ class VectorStore:
         had_older = bool(self.collection.get(where=older, limit=1)["ids"])
         if had_older:
             self.collection.delete(where=older)
+        self._forget_snapshot()
         return IngestResult(meta.filename, "updated" if had_older else "added", len(chunks))

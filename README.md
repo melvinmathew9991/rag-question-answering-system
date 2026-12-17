@@ -4,6 +4,48 @@ Melvin Mathew
 
 Answers students' questions from their study materials, with the document and page used. If the materials do not contain the answer, it says so.
 
+## How it works
+
+```text
+INGESTION   file -> read pages -> clean -> hash (duplicate check) -> chunk -> embed -> Chroma
+                                                                                         |
+QUESTION    question -> embed -> search, filtered by class and subject <-----------------+
+                                        |
+                          best score above threshold? -- no --> out_of_scope
+                                        | yes                        ^
+                          Gemini, with numbered context -- cannot answer
+                                        | can answer
+                          answer + document and page, taken from stored metadata
+```
+
+| Layer | Where | What it does |
+|---|---|---|
+| Notebook | `RAG_QA_System_Melvin_Mathew.ipynb` | The submitted assignment: complete and self-contained |
+| Pipeline | `src/rag_qa/` | The same pipeline as a tested package; search is exact instead of approximate |
+| API | `src/rag_qa/api.py` | FastAPI service around the pipeline |
+| Web page | `app/streamlit_app.py` | Streamlit page that talks only to the API |
+| Evaluation | `eval/` | 91 labelled questions, metrics and stored results |
+
+Main choices: PyMuPDF and python-docx for reading, `BAAI/bge-small-en-v1.5` embeddings (run locally), Chroma for storage, Gemini 3.5 Flash-Lite for answers. The notebook explains the reasons for each.
+
+## Results
+
+All 91 labelled questions through the package with Gemini (`eval/results/package_gemini.json`). Targets were fixed before any improvement work and are judged on the 43 `test` questions.
+
+| Metric | All | `test` | Target (`test`) | Met |
+|---|---|---|---|---|
+| Correct refusals | 24/24 | 12/12 | all | Yes |
+| Faithfulness (LLM judge) | 60/61 (0.98) | 27/28 (0.96) | ≥ 0.95 | Yes, manual check pending |
+| Service errors | 0/91 | 0/43 | ≤ 1% | Yes |
+| Retrieval recall@5 | 62/67 (0.93) | 27/31 (0.87) | ≥ 0.94 | No |
+| Retrieval MRR@10 | 0.80 | 0.80 | ≥ 0.85 | No |
+| Answer rate | 61/67 (0.91) | 28/31 (0.90) | ≥ 0.95 | No |
+| False refusals | 6 | 3 | ≤ 1 | No |
+| Citation accuracy | 55/61 (0.90) | 24/28 (0.86) | ≥ 0.92 | No |
+| Citation precision | 0.81 | 0.79 | ≥ 0.85 | No |
+
+The system is reliable at refusing what it cannot answer. The misses are mostly in retrieval. Known causes: some Gravitation pages store their text in an unreadable font encoding, and a few answers rank just outside the top five. `planning/TARGETS.md` lists every case and the planned fix.
+
 ## Run it
 
 1. Use Python 3.11 or later.
@@ -81,7 +123,7 @@ The assignment notebook is complete and tagged `v1.0-submission`. Work since the
 - **Sprint 1 (done):** an evaluation set of 91 labelled questions, a measured baseline and locked targets.
 - **Sprint 2 (done):** the `rag_qa` package, offline tests and CI, a local-model option that was evaluated (`eval/results/local_models_dev.md`), and a full Gemini run confirming the package matches the notebook.
 - **Local-model fallback (built early, off by default):** answers from `llama3.1:8b` when Gemini is unavailable.
-- **Sprint 3 (in progress):** exact search (default); reranking, hybrid search and neighbouring chunks built and measured, all off by default because none improved the `dev` results enough for its cost.
+- **Sprint 3 (partly done):** exact search (default); reranking, hybrid search and neighbouring chunks built and measured, all off by default because none improved the `dev` results enough for its cost.
 - **Sprint 5 (proof of concept):** the FastAPI backend and Streamlit page described above.
 
 Where the quality targets stand is in `planning/TARGETS.md`; progress is recorded in `docs/SPRINT_LOG.md`.
@@ -95,7 +137,8 @@ Where the quality targets stand is in `planning/TARGETS.md`; progress is recorde
 | `src/rag_qa/` | The pipeline as a package: `config`, `ingest`, `chunking`, `store`, `retrieve`, `keyword`, `rerank`, `generate`, `pipeline`, and the HTTP API in `api` |
 | `tests/` | Offline test suite, run by GitHub Actions on every push |
 | `eval/` | Labelled questions, evaluation and parity scripts, results |
-| `pyproject.toml`, `Makefile` | Package definition, lint and test settings |
+| `pyproject.toml` | Package definition, lint and test settings |
+| `Makefile` | Optional shortcuts for the commands above, for systems with `make` |
 | `data/` | Five Class 11 Physics chapters and one Class 8 Science chapter (NCERT), plus revision notes in DOCX |
 | `requirements.txt` | Package versions used |
 | `.env.example` | Template for the API key and the optional settings (model, local fallback, API address) |

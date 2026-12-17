@@ -159,7 +159,12 @@ class GeminiProvider(BaseProvider):
             system_instruction=system, temperature=0,
             response_mime_type="application/json", response_schema=schema)
         try:
-            response = self.client.models.generate_content(  # type: ignore[attr-defined]
+            client = self.client
+        except RuntimeError as error:   # no API key: waiting and retrying cannot help
+            log.error("%s", error)
+            raise LLMServiceError(str(error)) from error
+        try:
+            response = client.models.generate_content(  # type: ignore[attr-defined]
                 model=self.model, contents=prompt, config=settings)
         except genai_errors.APIError as error:
             if error.code in (429, 500, 502, 503, 504):

@@ -1,14 +1,14 @@
 {
- "name": "dev_qwen257binstruct",
- "created": "2026-12-16T18:19:44+00:00",
+ "name": "dev_llama31_8b",
+ "created": "2026-12-16T18:12:50+00:00",
  "git": {
-  "commit": "8e2fee5",
+  "commit": "16c7c5f",
   "branch": "sprint-2-package",
   "uncommitted_changes": true
  },
  "settings": {
   "llm_provider": "ollama",
-  "llm_model": "qwen2.5:7b-instruct",
+  "llm_model": "llama3.1:8b",
   "judge_provider": "gemini",
   "judge_model": "gemini-3.5-flash-lite",
   "embedding_model": "BAAI/bge-small-en-v1.5",
@@ -33,17 +33,17 @@
    "false_refusal_rate": 0.056,
    "error_rate": 0.0,
    "citation_accuracy": 0.971,
-   "citation_precision": 0.735,
-   "faithfulness": 0.794,
+   "citation_precision": 0.794,
+   "faithfulness": 0.882,
    "judged": 34,
    "correct_refusal_near_miss": 1.0,
    "correct_refusal_unrelated": 1.0,
    "correct_refusal_wrong_class": 1.0,
    "correct_refusal_all": 1.0,
-   "latency_median_s": 4.33,
-   "latency_p90_s": 4.59,
-   "mean_prompt_tokens": 1028.5,
-   "mean_output_tokens": 48.5,
+   "latency_median_s": 4.2,
+   "latency_p90_s": 4.74,
+   "mean_prompt_tokens": 1008.9,
+   "mean_output_tokens": 42.4,
    "llm_call_rate": 0.75
   },
   "dev": {
@@ -56,17 +56,17 @@
    "false_refusal_rate": 0.056,
    "error_rate": 0.0,
    "citation_accuracy": 0.971,
-   "citation_precision": 0.735,
-   "faithfulness": 0.794,
+   "citation_precision": 0.794,
+   "faithfulness": 0.882,
    "judged": 34,
    "correct_refusal_near_miss": 1.0,
    "correct_refusal_unrelated": 1.0,
    "correct_refusal_wrong_class": 1.0,
    "correct_refusal_all": 1.0,
-   "latency_median_s": 4.33,
-   "latency_p90_s": 4.59,
-   "mean_prompt_tokens": 1028.5,
-   "mean_output_tokens": 48.5,
+   "latency_median_s": 4.2,
+   "latency_p90_s": 4.74,
+   "mean_prompt_tokens": 1008.9,
+   "mean_output_tokens": 42.4,
    "llm_call_rate": 0.75
   }
  },
@@ -84,7 +84,7 @@
   "physics_11_ch07_gravitation.pdf": {
    "questions": 5,
    "recall_at_5": 0.8,
-   "answer_rate": 0.8
+   "answer_rate": 1.0
   },
   "physics_11_ch09_fluids.pdf": {
    "questions": 7,
@@ -94,7 +94,7 @@
   "physics_11_ch10_thermal.pdf": {
    "questions": 6,
    "recall_at_5": 1.0,
-   "answer_rate": 1.0
+   "answer_rate": 0.833
   },
   "physics_11_notes.docx": {
    "questions": 2,
@@ -129,7 +129,7 @@
     }
    ],
    "status": "success",
-   "answer": "Galileo observed that objects moving down an inclined plane accelerate, while those moving up retard. On a horizontal plane, the motion is intermediate, but on a frictionless surface, objects should move with constant velocity.",
+   "answer": "Galileo observed that objects moving down an inclined plane accelerate, while those moving up retard.",
    "sources": [
     {
      "document": "physics_11_ch04_laws_of_motion.pdf",
@@ -148,10 +148,10 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 1.0,
-   "seconds": 30.669,
+   "seconds": 11.93,
    "llm_calls": 1,
-   "prompt_tokens": 1258,
-   "output_tokens": 65,
+   "prompt_tokens": 1243,
+   "output_tokens": 38,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -174,17 +174,17 @@
     }
    ],
    "status": "success",
-   "answer": "Newton's second law tells us that the rate of change of momentum of a body is equal to the force applied. If you apply a force, the momentum of the object changes at a rate proportional to that force.",
+   "answer": "Newton's second law relates force to momentum by stating that the rate of change of momentum is directly proportional to the applied force and takes place in the direction in which the force acts.",
    "sources": [
-    {
-     "document": "physics_11_ch04_laws_of_motion.pdf",
-     "page": 18,
-     "relevance_score": 0.85
-    },
     {
      "document": "physics_11_ch04_laws_of_motion.pdf",
      "page": 6,
      "relevance_score": 0.84
+    },
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "page": 5,
+     "relevance_score": 0.83
     }
    ],
    "retrieval_rank": 1,
@@ -197,11 +197,11 @@
     "physics_11_ch04_laws_of_motion.pdf:6"
    ],
    "citation_any_correct": true,
-   "citation_precision": 1.0,
-   "seconds": 4.357,
+   "citation_precision": 0.5,
+   "seconds": 4.476,
    "llm_calls": 1,
-   "prompt_tokens": 1478,
-   "output_tokens": 69,
+   "prompt_tokens": 1479,
+   "output_tokens": 59,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -224,7 +224,7 @@
     }
    ],
    "status": "success",
-   "answer": "Impulse is the product of force and the time for which it acts, and it equals the change in momentum of an object.",
+   "answer": "Impulse is the product of force and time, which equals the change in momentum. It is a measurable quantity that remains the same even if the force and time are difficult to ascertain separately.",
    "sources": [
     {
      "document": "physics_11_ch04_laws_of_motion.pdf",
@@ -232,9 +232,9 @@
      "relevance_score": 0.71
     },
     {
-     "document": "physics_11_ch04_laws_of_motion.pdf",
-     "page": 8,
-     "relevance_score": 0.66
+     "document": "physics_11_ch05_work_energy_power.pdf",
+     "page": 13,
+     "relevance_score": 0.59
     }
    ],
    "retrieval_rank": 1,
@@ -248,10 +248,10 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 0.5,
-   "seconds": 3.964,
+   "seconds": 4.216,
    "llm_calls": 1,
-   "prompt_tokens": 1277,
-   "output_tokens": 52,
+   "prompt_tokens": 1261,
+   "output_tokens": 61,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -273,7 +273,7 @@
     }
    ],
    "status": "success",
-   "answer": "When a bullet is fired from a gun, the gun exerts a force on the bullet, and according to Newton's third law, the bullet exerts an equal and opposite force on the gun. This causes the gun to move backward, which is called recoil.",
+   "answer": "When a bullet is fired from a gun, the force on the bullet by the gun is F, and the force on the gun by the bullet is -F. According to Newton's third law, these forces are equal and opposite. As a result, the gun recoils in the opposite direction of the bullet.",
    "sources": [
     {
      "document": "physics_11_ch04_laws_of_motion.pdf",
@@ -292,10 +292,10 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 1.0,
-   "seconds": 4.553,
+   "seconds": 4.875,
    "llm_calls": 1,
-   "prompt_tokens": 1480,
-   "output_tokens": 79,
+   "prompt_tokens": 1450,
+   "output_tokens": 83,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -317,12 +317,12 @@
     }
    ],
    "status": "success",
-   "answer": "Ball bearings reduce friction by allowing parts to roll against each other instead of slide, while lubricants create a thin layer that separates moving parts, reducing the friction between them.",
+   "answer": "Ball bearings and lubricants reduce friction in machines by reducing the contact between surfaces. Ball bearings have a small rolling friction, and lubricants reduce kinetic friction by filling the gaps between surfaces.",
    "sources": [
     {
      "document": "physics_11_ch04_laws_of_motion.pdf",
      "page": 14,
-     "relevance_score": 0.79
+     "relevance_score": 0.8
     }
    ],
    "retrieval_rank": 1,
@@ -336,14 +336,14 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 1.0,
-   "seconds": 4.033,
+   "seconds": 4.277,
    "llm_calls": 1,
-   "prompt_tokens": 1128,
-   "output_tokens": 60,
+   "prompt_tokens": 1122,
+   "output_tokens": 63,
    "judge": {
     "supported": false,
     "unsupported_claims": [
-     "lubricants create a thin layer that separates moving parts"
+     "filling the gaps between surfaces"
     ]
    }
   },
@@ -363,17 +363,17 @@
     }
    ],
    "status": "success",
-   "answer": "Roads are banked at curves to reduce the need for friction and allow cars to take turns safely at higher speeds without relying solely on friction between the tires and the road.",
+   "answer": "Roads are banked at curves to reduce the need for frictional force to provide centripetal force, which reduces wear and tear on the tyres.",
    "sources": [
-    {
-     "document": "physics_11_ch04_laws_of_motion.pdf",
-     "page": 16,
-     "relevance_score": 0.67
-    },
     {
      "document": "physics_11_ch04_laws_of_motion.pdf",
      "page": 15,
      "relevance_score": 0.67
+    },
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "page": 16,
+     "relevance_score": 0.65
     }
    ],
    "retrieval_rank": 1,
@@ -387,10 +387,10 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 0.5,
-   "seconds": 4.429,
+   "seconds": 4.225,
    "llm_calls": 1,
-   "prompt_tokens": 1572,
-   "output_tokens": 67,
+   "prompt_tokens": 1514,
+   "output_tokens": 54,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -413,12 +413,17 @@
     }
    ],
    "status": "success",
-   "answer": "In physics, work is defined as the force applied to an object multiplied by the displacement of the object in the direction of the force. It is a scalar quantity and can be positive or negative.",
+   "answer": "Work in physics is defined as the product of the force and the displacement over which it acts, in the direction of the force.",
    "sources": [
     {
      "document": "physics_11_ch05_work_energy_power.pdf",
      "page": 3,
      "relevance_score": 0.77
+    },
+    {
+     "document": "physics_11_ch05_work_energy_power.pdf",
+     "page": 4,
+     "relevance_score": 0.76
     }
    ],
    "retrieval_rank": 2,
@@ -432,10 +437,10 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 1.0,
-   "seconds": 4.239,
+   "seconds": 4.155,
    "llm_calls": 1,
-   "prompt_tokens": 1459,
-   "output_tokens": 62,
+   "prompt_tokens": 1449,
+   "output_tokens": 52,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -459,22 +464,12 @@
     }
    ],
    "status": "success",
-   "answer": "The work-energy theorem states that the change in kinetic energy of an object is equal to the work done on it by the net force. In other words, if a force acts on an object and causes it to move, the work done by that force is equal to the change in the object's kinetic energy.",
+   "answer": "The change in kinetic energy of a particle is equal to the work done on it by the net force.",
    "sources": [
     {
      "document": "physics_11_ch05_work_energy_power.pdf",
-     "page": 6,
-     "relevance_score": 0.77
-    },
-    {
-     "document": "physics_11_ch05_work_energy_power.pdf",
-     "page": 7,
-     "relevance_score": 0.76
-    },
-    {
-     "document": "physics_11_ch05_work_energy_power.pdf",
      "page": 3,
-     "relevance_score": 0.75
+     "relevance_score": 0.76
     }
    ],
    "retrieval_rank": 2,
@@ -487,11 +482,11 @@
     "physics_11_ch05_work_energy_power.pdf:3"
    ],
    "citation_any_correct": true,
-   "citation_precision": 0.667,
-   "seconds": 4.851,
+   "citation_precision": 1.0,
+   "seconds": 4.125,
    "llm_calls": 1,
-   "prompt_tokens": 1722,
-   "output_tokens": 91,
+   "prompt_tokens": 1707,
+   "output_tokens": 44,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -514,12 +509,12 @@
     }
    ],
    "status": "success",
-   "answer": "The principle of conservation of mechanical energy states that the total mechanical energy of a system remains constant if only conservative forces are acting on it. This means that the sum of kinetic energy and potential energy stays the same.",
+   "answer": "The total mechanical energy of a body remains constant if the only forces that act on the body are conservative.",
    "sources": [
     {
      "document": "physics_11_ch05_work_energy_power.pdf",
-     "page": 8,
-     "relevance_score": 0.8
+     "page": 16,
+     "relevance_score": 0.78
     },
     {
      "document": "physics_11_ch05_work_energy_power.pdf",
@@ -538,10 +533,10 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 0.5,
-   "seconds": 4.465,
+   "seconds": 4.022,
    "llm_calls": 1,
-   "prompt_tokens": 1534,
-   "output_tokens": 68,
+   "prompt_tokens": 1526,
+   "output_tokens": 44,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -568,7 +563,7 @@
     }
    ],
    "status": "success",
-   "answer": "Power is the rate at which work is done or energy is transferred. Its SI unit is watt (W).",
+   "answer": "Power is the rate at which work is done or energy is transferred. Its SI unit is the watt (W), which is 1 J s–1.",
    "sources": [
     {
      "document": "physics_11_ch05_work_energy_power.pdf",
@@ -587,10 +582,10 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 1.0,
-   "seconds": 3.828,
+   "seconds": 4.182,
    "llm_calls": 1,
-   "prompt_tokens": 1239,
-   "output_tokens": 49,
+   "prompt_tokens": 1208,
+   "output_tokens": 55,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -612,7 +607,7 @@
     }
    ],
    "status": "success",
-   "answer": "Yes, linear momentum is always conserved in a collision, whether it's elastic or inelastic. This is because the forces between colliding objects are equal and opposite, as stated by Newton's third law.",
+   "answer": "Yes, linear momentum is conserved in every collision.",
    "sources": [
     {
      "document": "physics_11_ch05_work_energy_power.pdf",
@@ -641,10 +636,10 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 0.333,
-   "seconds": 4.36,
+   "seconds": 3.729,
    "llm_calls": 1,
-   "prompt_tokens": 1460,
-   "output_tokens": 71,
+   "prompt_tokens": 1430,
+   "output_tokens": 37,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -667,27 +662,12 @@
     }
    ],
    "status": "success",
-   "answer": "Kepler's law of areas states that the line joining any planet to the Sun sweeps equal areas in equal intervals of time.",
+   "answer": "The line that joins any planet to the Sun sweeps equal areas in equal intervals of time.",
    "sources": [
     {
      "document": "physics_11_ch07_gravitation.pdf",
      "page": 2,
      "relevance_score": 0.69
-    },
-    {
-     "document": "physics_11_ch07_gravitation.pdf",
-     "page": 11,
-     "relevance_score": 0.67
-    },
-    {
-     "document": "physics_11_ch07_gravitation.pdf",
-     "page": 15,
-     "relevance_score": 0.66
-    },
-    {
-     "document": "physics_11_ch04_laws_of_motion.pdf",
-     "page": 5,
-     "relevance_score": 0.64
     }
    ],
    "retrieval_rank": 1,
@@ -700,11 +680,11 @@
     "physics_11_ch04_laws_of_motion.pdf:5"
    ],
    "citation_any_correct": true,
-   "citation_precision": 0.25,
-   "seconds": 4.145,
+   "citation_precision": 1.0,
+   "seconds": 3.907,
    "llm_calls": 1,
-   "prompt_tokens": 1503,
-   "output_tokens": 57,
+   "prompt_tokens": 1476,
+   "output_tokens": 38,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -725,9 +705,15 @@
      ]
     }
    ],
-   "status": "out_of_scope",
-   "answer": "I could not find enough information in the study materials to answer this question.",
-   "sources": [],
+   "status": "success",
+   "answer": "The gravitational force between two objects is proportional to the product of their masses and inversely proportional to the square of the distance between them.",
+   "sources": [
+    {
+     "document": "physics_11_ch07_gravitation.pdf",
+     "page": 6,
+     "relevance_score": 0.69
+    }
+   ],
    "retrieval_rank": null,
    "top_score": 0.7024,
    "top_hits": [
@@ -737,13 +723,16 @@
     "physics_11_ch07_gravitation.pdf:15",
     "physics_11_ch07_gravitation.pdf:6"
    ],
-   "citation_any_correct": null,
-   "citation_precision": null,
-   "seconds": 3.323,
+   "citation_any_correct": false,
+   "citation_precision": 0.0,
+   "seconds": 4.056,
    "llm_calls": 1,
-   "prompt_tokens": 1497,
-   "output_tokens": 21,
-   "judge": null
+   "prompt_tokens": 1487,
+   "output_tokens": 47,
+   "judge": {
+    "supported": true,
+    "unsupported_claims": []
+   }
   },
   {
    "id": "q025",
@@ -761,7 +750,7 @@
     }
    ],
    "status": "success",
-   "answer": "As you go higher above the Earth, the acceleration due to gravity decreases. This happens because the gravitational force gets weaker with distance.",
+   "answer": "The acceleration due to gravity decreases with height above the Earth. For small heights, it decreases by a factor of (1 + h/2RE)^2.",
    "sources": [
     {
      "document": "physics_11_ch07_gravitation.pdf",
@@ -780,13 +769,15 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 1.0,
-   "seconds": 3.896,
+   "seconds": 4.401,
    "llm_calls": 1,
-   "prompt_tokens": 1561,
-   "output_tokens": 46,
+   "prompt_tokens": 1546,
+   "output_tokens": 58,
    "judge": {
-    "supported": true,
-    "unsupported_claims": []
+    "supported": false,
+    "unsupported_claims": [
+     "decreases by a factor of (1 + h/2RE)^2"
+    ]
    }
   },
   {
@@ -806,12 +797,12 @@
     }
    ],
    "status": "success",
-   "answer": "The gravitational potential energy of two masses is given by the formula -Gm1m2/r, where G is the gravitational constant, m1 and m2 are the masses, and r is the distance between them.",
+   "answer": "The gravitational potential energy of two masses is given by the equation: V = -Gm1m2/r",
    "sources": [
     {
      "document": "physics_11_ch07_gravitation.pdf",
      "page": 9,
-     "relevance_score": 0.81
+     "relevance_score": 0.76
     }
    ],
    "retrieval_rank": 1,
@@ -825,10 +816,10 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 1.0,
-   "seconds": 4.719,
+   "seconds": 3.96,
    "llm_calls": 1,
-   "prompt_tokens": 1441,
-   "output_tokens": 70,
+   "prompt_tokens": 1413,
+   "output_tokens": 43,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -854,21 +845,11 @@
     }
    ],
    "status": "success",
-   "answer": "An astronaut in a satellite feels weightless because both the astronaut and the spacecraft are falling towards the Earth together due to gravity. They fall at the same rate, so the astronaut doesn't feel any force pushing them towards the Earth's surface.",
+   "answer": "The astronaut and the satellite fall around the Earth together. This means they have the same acceleration, so the astronaut doesn't feel any force pulling them towards the Earth.",
    "sources": [
     {
      "document": "physics_11_notes.docx",
      "page": null,
-     "relevance_score": 0.64
-    },
-    {
-     "document": "physics_11_ch07_gravitation.pdf",
-     "page": 11,
-     "relevance_score": 0.64
-    },
-    {
-     "document": "physics_11_ch07_gravitation.pdf",
-     "page": 12,
      "relevance_score": 0.64
     }
    ],
@@ -882,15 +863,15 @@
     "physics_11_ch07_gravitation.pdf:12"
    ],
    "citation_any_correct": true,
-   "citation_precision": 0.333,
-   "seconds": 4.476,
+   "citation_precision": 1.0,
+   "seconds": 4.063,
    "llm_calls": 1,
-   "prompt_tokens": 1272,
-   "output_tokens": 77,
+   "prompt_tokens": 1254,
+   "output_tokens": 53,
    "judge": {
     "supported": false,
     "unsupported_claims": [
-     "They fall at the same rate, so the astronaut doesn't feel any force pushing them towards the Earth's surface."
+     "so the astronaut doesn't feel any force pulling them towards the Earth"
     ]
    }
   },
@@ -914,12 +895,17 @@
     }
    ],
    "status": "success",
-   "answer": "The SI unit of pressure is pascal (Pa).",
+   "answer": "The SI unit of pressure is pascal (Pa), which is equal to N m–2.",
    "sources": [
     {
      "document": "physics_11_ch09_fluids.pdf",
      "page": 2,
      "relevance_score": 0.82
+    },
+    {
+     "document": "physics_11_notes.docx",
+     "page": null,
+     "relevance_score": 0.77
     },
     {
      "document": "physics_11_ch09_fluids.pdf",
@@ -937,11 +923,11 @@
     "physics_11_ch05_work_energy_power.pdf:13"
    ],
    "citation_any_correct": true,
-   "citation_precision": 0.5,
-   "seconds": 3.624,
+   "citation_precision": 0.667,
+   "seconds": 3.968,
    "llm_calls": 1,
-   "prompt_tokens": 1288,
-   "output_tokens": 38,
+   "prompt_tokens": 1244,
+   "output_tokens": 46,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -963,13 +949,8 @@
     }
    ],
    "status": "success",
-   "answer": "Gauge pressure is the difference between the actual pressure and the atmospheric pressure. It's what many pressure-measuring devices measure.",
+   "answer": "Gauge pressure is the difference of the actual pressure and the atmospheric pressure. It is the excess of pressure, P - Pa, at a point.",
    "sources": [
-    {
-     "document": "physics_11_ch09_fluids.pdf",
-     "page": 20,
-     "relevance_score": 0.72
-    },
     {
      "document": "physics_11_ch09_fluids.pdf",
      "page": 5,
@@ -991,11 +972,11 @@
     "physics_11_ch09_fluids.pdf:4"
    ],
    "citation_any_correct": true,
-   "citation_precision": 0.333,
-   "seconds": 4.151,
+   "citation_precision": 0.5,
+   "seconds": 4.103,
    "llm_calls": 1,
-   "prompt_tokens": 1619,
-   "output_tokens": 54,
+   "prompt_tokens": 1540,
+   "output_tokens": 53,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -1018,17 +999,12 @@
     }
    ],
    "status": "success",
-   "answer": "Hydraulic machines multiply force by using a fluid to transmit pressure. When you apply a small force to a smaller piston, it creates pressure in the fluid. This pressure is then transmitted to a larger piston, causing it to move with a much larger force. The force is increased by the ratio of the areas of the pistons.",
+   "answer": "Hydraulic machines multiply force by transmitting pressure equally in all directions, as stated by Pascal's law. This means that a small force applied to a small piston can be transmitted to a larger piston, resulting in a larger force. The force is multiplied by a factor equal to the ratio of the areas of the two pistons.",
    "sources": [
     {
      "document": "physics_11_ch09_fluids.pdf",
-     "page": 7,
-     "relevance_score": 0.75
-    },
-    {
-     "document": "physics_11_ch09_fluids.pdf",
      "page": 6,
-     "relevance_score": 0.74
+     "relevance_score": 0.71
     }
    ],
    "retrieval_rank": 1,
@@ -1042,10 +1018,10 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 1.0,
-   "seconds": 4.985,
+   "seconds": 4.737,
    "llm_calls": 1,
-   "prompt_tokens": 1421,
-   "output_tokens": 98,
+   "prompt_tokens": 1375,
+   "output_tokens": 88,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -1067,7 +1043,7 @@
     }
    ],
    "status": "success",
-   "answer": "The equation of continuity states that the volume of fluid flowing into a pipe is equal to the volume flowing out. In simpler terms, the speed of the fluid increases when the pipe narrows, and decreases when the pipe widens.",
+   "answer": "The equation of continuity states that the mass of fluid flowing out equals the mass flowing in, and it is a statement of conservation of mass in flow of incompressible fluids.",
    "sources": [
     {
      "document": "physics_11_ch09_fluids.pdf",
@@ -1086,10 +1062,10 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 1.0,
-   "seconds": 4.346,
+   "seconds": 4.243,
    "llm_calls": 1,
-   "prompt_tokens": 1414,
-   "output_tokens": 66,
+   "prompt_tokens": 1420,
+   "output_tokens": 58,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -1111,7 +1087,7 @@
     }
    ],
    "status": "success",
-   "answer": "Dynamic lift is the force that acts on a moving object, like an airplane wing or a spinning ball, as it moves through a fluid. This force helps the object to move upward or change its path.",
+   "answer": "Dynamic lift is the force that acts on a body, such as an airplane wing, a hydrofoil, or a spinning ball, by virtue of its motion through a fluid.",
    "sources": [
     {
      "document": "physics_11_ch09_fluids.pdf",
@@ -1130,15 +1106,13 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 1.0,
-   "seconds": 4.341,
+   "seconds": 4.301,
    "llm_calls": 1,
-   "prompt_tokens": 1427,
-   "output_tokens": 73,
+   "prompt_tokens": 1393,
+   "output_tokens": 61,
    "judge": {
-    "supported": false,
-    "unsupported_claims": [
-     "helps the object to move upward or change its path"
-    ]
+    "supported": true,
+    "unsupported_claims": []
    }
   },
   {
@@ -1157,12 +1131,17 @@
     }
    ],
    "status": "success",
-   "answer": "The angle of contact is the angle between the tangent to the liquid surface at the point of contact and the solid surface inside the liquid. It helps determine if a liquid will spread on a solid or form droplets.",
+   "answer": "The angle of contact is the angle between the tangent to the liquid surface at the point of contact and the solid surface inside the liquid. It is denoted by q and determines whether a liquid will spread on the surface of a solid or form droplets on it.",
    "sources": [
     {
      "document": "physics_11_ch09_fluids.pdf",
      "page": 16,
      "relevance_score": 0.76
+    },
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "page": 17,
+     "relevance_score": 0.71
     }
    ],
    "retrieval_rank": 1,
@@ -1175,11 +1154,11 @@
     "physics_11_ch05_work_energy_power.pdf:16"
    ],
    "citation_any_correct": true,
-   "citation_precision": 1.0,
-   "seconds": 4.223,
+   "citation_precision": 0.5,
+   "seconds": 4.836,
    "llm_calls": 1,
-   "prompt_tokens": 1422,
-   "output_tokens": 66,
+   "prompt_tokens": 1401,
+   "output_tokens": 79,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -1214,7 +1193,7 @@
    ],
    "citation_any_correct": null,
    "citation_precision": null,
-   "seconds": 0.02,
+   "seconds": 0.084,
    "llm_calls": 0,
    "prompt_tokens": 0,
    "output_tokens": 0,
@@ -1236,27 +1215,12 @@
     }
    ],
    "status": "success",
-   "answer": "Heat is the form of energy that moves from one object to another because of the difference in their temperatures. When an object is heated, it can change temperature, expand, or change state.",
+   "answer": "Heat is the form of energy transferred between two systems or a system and its surroundings by virtue of temperature difference.",
    "sources": [
-    {
-     "document": "physics_11_ch10_thermal.pdf",
-     "page": 1,
-     "relevance_score": 0.75
-    },
     {
      "document": "physics_11_ch10_thermal.pdf",
      "page": 2,
      "relevance_score": 0.73
-    },
-    {
-     "document": "physics_11_ch10_thermal.pdf",
-     "page": 20,
-     "relevance_score": 0.71
-    },
-    {
-     "document": "physics_11_ch10_thermal.pdf",
-     "page": 13,
-     "relevance_score": 0.7
     }
    ],
    "retrieval_rank": 3,
@@ -1269,11 +1233,11 @@
     "physics_11_ch10_thermal.pdf:13"
    ],
    "citation_any_correct": true,
-   "citation_precision": 0.25,
-   "seconds": 4.329,
+   "citation_precision": 1.0,
+   "seconds": 3.877,
    "llm_calls": 1,
-   "prompt_tokens": 1300,
-   "output_tokens": 73,
+   "prompt_tokens": 1274,
+   "output_tokens": 42,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -1295,7 +1259,7 @@
     }
    ],
    "status": "success",
-   "answer": "The ice point on the Fahrenheit scale is 32 °F, and the steam point is 212 °F.",
+   "answer": "The ice point is 32 °F and the steam point is 212 °F.",
    "sources": [
     {
      "document": "physics_11_ch10_thermal.pdf",
@@ -1314,10 +1278,10 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 1.0,
-   "seconds": 3.844,
+   "seconds": 3.851,
    "llm_calls": 1,
-   "prompt_tokens": 1335,
-   "output_tokens": 49,
+   "prompt_tokens": 1266,
+   "output_tokens": 38,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -1339,17 +1303,17 @@
     }
    ],
    "status": "success",
-   "answer": "The thermal expansion of water is called anomalous because it behaves differently from most substances. Most materials expand when heated, but water starts to expand when it is cooled from 4°C, reaching its minimum density at this temperature. This unique behavior is what makes water's thermal expansion anomalous.",
+   "answer": "The thermal expansion of water is called anomalous because it expands when it freezes, unlike most other substances which contract when they freeze. This is shown in Fig. 10.7.",
    "sources": [
     {
      "document": "physics_11_ch10_thermal.pdf",
-     "page": 5,
+     "page": 4,
      "relevance_score": 0.7
     },
     {
      "document": "physics_11_ch10_thermal.pdf",
-     "page": 4,
-     "relevance_score": 0.69
+     "page": 5,
+     "relevance_score": 0.7
     }
    ],
    "retrieval_rank": 4,
@@ -1363,16 +1327,15 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 0.5,
-   "seconds": 4.586,
+   "seconds": 4.3,
    "llm_calls": 1,
-   "prompt_tokens": 1359,
-   "output_tokens": 84,
+   "prompt_tokens": 1329,
+   "output_tokens": 60,
    "judge": {
     "supported": false,
     "unsupported_claims": [
-     "water's thermal expansion is called anomalous",
-     "water starts to expand when cooled from 4°C",
-     "water reaches its minimum density at 4°C"
+     "anomalous expansion of water",
+     "water expands when it freezes"
     ]
    }
   },
@@ -1391,15 +1354,9 @@
      ]
     }
    ],
-   "status": "success",
-   "answer": "Latent heat of fusion is the heat required to change a substance from a solid to a liquid state without changing its temperature. It is usually denoted as Lf.",
-   "sources": [
-    {
-     "document": "physics_11_ch10_thermal.pdf",
-     "page": 12,
-     "relevance_score": 0.78
-    }
-   ],
+   "status": "out_of_scope",
+   "answer": "I could not find enough information in the study materials to answer this question.",
+   "sources": [],
    "retrieval_rank": 1,
    "top_score": 0.7848,
    "top_hits": [
@@ -1409,16 +1366,13 @@
     "physics_11_ch10_thermal.pdf:12",
     "physics_11_ch10_thermal.pdf:13"
    ],
-   "citation_any_correct": true,
-   "citation_precision": 1.0,
-   "seconds": 4.361,
+   "citation_any_correct": null,
+   "citation_precision": null,
+   "seconds": 4.744,
    "llm_calls": 1,
-   "prompt_tokens": 1825,
-   "output_tokens": 60,
-   "judge": {
-    "supported": true,
-    "unsupported_claims": []
-   }
+   "prompt_tokens": 1679,
+   "output_tokens": 72,
+   "judge": null
   },
   {
    "id": "q052",
@@ -1436,12 +1390,12 @@
     }
    ],
    "status": "success",
-   "answer": "Food cooks faster in a pressure cooker because the increased pressure raises the boiling point of water, allowing it to stay at a higher temperature inside the cooker. This higher temperature speeds up the cooking process.",
+   "answer": "The boiling point of water increases with increase in pressure. In a pressure cooker, the pressure is increased, so the boiling point of water is higher. This means that water boils at a higher temperature, and food cooks faster.",
    "sources": [
     {
      "document": "physics_11_ch10_thermal.pdf",
      "page": 11,
-     "relevance_score": 0.73
+     "relevance_score": 0.59
     }
    ],
    "retrieval_rank": 1,
@@ -1455,9 +1409,9 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 1.0,
-   "seconds": 4.172,
+   "seconds": 4.348,
    "llm_calls": 1,
-   "prompt_tokens": 1283,
+   "prompt_tokens": 1256,
    "output_tokens": 65,
    "judge": {
     "supported": true,
@@ -1480,7 +1434,7 @@
     }
    ],
    "status": "success",
-   "answer": "During the day, the ground heats up more than the water. Warm air near the ground rises, creating an area of low pressure. Cooler air from the water moves in to fill the space, creating wind. This wind is called a sea breeze.",
+   "answer": "A sea breeze is formed when the air near the ground is heated by conduction, expands, and becomes less dense than the surrounding cooler air. This causes the warm air to rise, creating air currents and winds that move in to fill the space. As a result, a thermal convection cycle is set up, transferring heat away from the land.",
    "sources": [
     {
      "document": "physics_11_ch10_thermal.pdf",
@@ -1499,15 +1453,13 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 1.0,
-   "seconds": 4.256,
+   "seconds": 4.645,
    "llm_calls": 1,
-   "prompt_tokens": 1091,
-   "output_tokens": 73,
+   "prompt_tokens": 1077,
+   "output_tokens": 90,
    "judge": {
-    "supported": false,
-    "unsupported_claims": [
-     "creating an area of low pressure"
-    ]
+    "supported": true,
+    "unsupported_claims": []
    }
   },
   {
@@ -1526,7 +1478,7 @@
     }
    ],
    "status": "success",
-   "answer": "Pressure is the force applied over a certain area. We can calculate pressure by dividing the force by the area. So, if the same force is applied over a larger area, the pressure will be smaller, and if the area is smaller, the pressure will be larger.",
+   "answer": "Pressure is the force per unit area. It is calculated by dividing the force by the area.",
    "sources": [
     {
      "document": "science_08_pressure.pdf",
@@ -1536,7 +1488,7 @@
     {
      "document": "science_08_pressure.pdf",
      "page": 3,
-     "relevance_score": 0.69
+     "relevance_score": 0.7
     }
    ],
    "retrieval_rank": 1,
@@ -1550,10 +1502,10 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 0.5,
-   "seconds": 4.584,
+   "seconds": 3.776,
    "llm_calls": 1,
-   "prompt_tokens": 1247,
-   "output_tokens": 80,
+   "prompt_tokens": 1232,
+   "output_tokens": 45,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -1575,12 +1527,12 @@
     }
    ],
    "status": "success",
-   "answer": "The base of a dam is broader than its top because it needs to withstand the large horizontal water pressure near the bottom of the dam. A broader base helps support the structure and handle this pressure.",
+   "answer": "The base of a dam is broader than its top because it needs to withstand the horizontal water pressure near the bottom.",
    "sources": [
     {
      "document": "science_08_pressure.pdf",
      "page": 6,
-     "relevance_score": 0.75
+     "relevance_score": 0.6
     }
    ],
    "retrieval_rank": 1,
@@ -1594,10 +1546,10 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 1.0,
-   "seconds": 4.249,
+   "seconds": 3.742,
    "llm_calls": 1,
-   "prompt_tokens": 1242,
-   "output_tokens": 65,
+   "prompt_tokens": 1239,
+   "output_tokens": 43,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -1619,12 +1571,17 @@
     }
    ],
    "status": "success",
-   "answer": "High-speed winds create a low-pressure area above the roofs of houses. Since the pressure below the roof is higher, it pushes the roof upwards, potentially lifting it off the house.",
+   "answer": "High-speed winds can blow away the roofs of houses because they create a low-pressure area over the houses. This means the air pressure above the roofs is lower than the pressure below them. If the pressure difference is large and the roofs are weak, they may be blown away.",
    "sources": [
     {
      "document": "science_08_pressure.pdf",
      "page": 11,
      "relevance_score": 0.85
+    },
+    {
+     "document": "science_08_pressure.pdf",
+     "page": 10,
+     "relevance_score": 0.73
     }
    ],
    "retrieval_rank": 1,
@@ -1637,16 +1594,14 @@
     "science_08_pressure.pdf:13"
    ],
    "citation_any_correct": true,
-   "citation_precision": 1.0,
-   "seconds": 4.064,
+   "citation_precision": 0.5,
+   "seconds": 4.541,
    "llm_calls": 1,
-   "prompt_tokens": 1102,
-   "output_tokens": 59,
+   "prompt_tokens": 1085,
+   "output_tokens": 78,
    "judge": {
-    "supported": false,
-    "unsupported_claims": [
-     "it pushes the roof upwards"
-    ]
+    "supported": true,
+    "unsupported_claims": []
    }
   },
   {
@@ -1665,13 +1620,8 @@
     }
    ],
    "status": "success",
-   "answer": "A cyclone is a spinning system of clouds, winds, and rain that forms when warm air rises, creating a low-pressure area. As air rushes in from surrounding regions, it also rises, leading to high-speed winds revolving around a calm center called the eye of the cyclone.",
+   "answer": "A cyclone is a spinning system of clouds, winds, and rain that forms when warm air rises, creating a low-pressure area. This low-pressure area pulls in air from surrounding regions, which also rises, causing the air to spin due to Earth's rotation. The spinning system has high-speed winds revolving around it, with the lowest pressure at its centre, known as the eye of the cyclone.",
    "sources": [
-    {
-     "document": "science_08_pressure.pdf",
-     "page": 14,
-     "relevance_score": 0.71
-    },
     {
      "document": "science_08_pressure.pdf",
      "page": 13,
@@ -1688,11 +1638,11 @@
     "science_08_pressure.pdf:18"
    ],
    "citation_any_correct": true,
-   "citation_precision": 0.5,
-   "seconds": 4.574,
+   "citation_precision": 1.0,
+   "seconds": 4.983,
    "llm_calls": 1,
-   "prompt_tokens": 1153,
-   "output_tokens": 83,
+   "prompt_tokens": 1134,
+   "output_tokens": 101,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -1714,7 +1664,7 @@
     }
    ],
    "status": "success",
-   "answer": "People should stay informed about weather reports and follow warnings from the IMD. Keep an emergency kit ready and move to a cyclone shelter if a cyclone is coming.",
+   "answer": "To protect themselves during cyclones, people should stay updated on weather reports and periodic alerts, and warnings issued by the India Meteorological Department. They should also keep an emergency kit ready with essential items and quickly move to a nearby designated cyclone shelter during a cyclone.",
    "sources": [
     {
      "document": "science_08_pressure.pdf",
@@ -1733,10 +1683,10 @@
    ],
    "citation_any_correct": true,
    "citation_precision": 1.0,
-   "seconds": 4.026,
+   "seconds": 4.586,
    "llm_calls": 1,
-   "prompt_tokens": 1147,
-   "output_tokens": 59,
+   "prompt_tokens": 1133,
+   "output_tokens": 77,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -1762,13 +1712,8 @@
     }
    ],
    "status": "success",
-   "answer": "Action and reaction forces do not cancel each other because they act on different bodies. The force on body A by body B and the force on body B by A are equal in magnitude but opposite in direction, but they affect different objects, so they cannot cancel out.",
+   "answer": "Action and reaction forces act on different bodies. They are mutual forces between two bodies, and since they act on different bodies, they cannot cancel each other out.",
    "sources": [
-    {
-     "document": "physics_11_ch04_laws_of_motion.pdf",
-     "page": 19,
-     "relevance_score": 0.76
-    },
     {
      "document": "physics_11_ch04_laws_of_motion.pdf",
      "page": 8,
@@ -1790,11 +1735,11 @@
     "physics_11_ch04_laws_of_motion.pdf:8"
    ],
    "citation_any_correct": true,
-   "citation_precision": 0.333,
-   "seconds": 4.528,
+   "citation_precision": 0.5,
+   "seconds": 4.084,
    "llm_calls": 1,
-   "prompt_tokens": 1248,
-   "output_tokens": 82,
+   "prompt_tokens": 1241,
+   "output_tokens": 58,
    "judge": {
     "supported": true,
     "unsupported_claims": []
@@ -1820,12 +1765,12 @@
     }
    ],
    "status": "success",
-   "answer": "Viscosity is a measure of a fluid's resistance to flow. It's like how thick or thin a liquid is. For example, water is less viscous than honey. The viscosity of a fluid is defined as the ratio of the shearing stress to the strain rate.",
+   "answer": "Viscosity is the internal friction between layers of a moving fluid.",
    "sources": [
     {
-     "document": "physics_11_ch09_fluids.pdf",
-     "page": 12,
-     "relevance_score": 0.75
+     "document": "physics_11_notes.docx",
+     "page": null,
+     "relevance_score": 0.72
     }
    ],
    "retrieval_rank": 2,
@@ -1837,18 +1782,15 @@
     "physics_11_ch09_fluids.pdf:12",
     "physics_11_ch09_fluids.pdf:19"
    ],
-   "citation_any_correct": false,
-   "citation_precision": 0.0,
-   "seconds": 4.424,
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 3.53,
    "llm_calls": 1,
-   "prompt_tokens": 1223,
-   "output_tokens": 78,
+   "prompt_tokens": 1207,
+   "output_tokens": 33,
    "judge": {
-    "supported": false,
-    "unsupported_claims": [
-     "Viscosity is a measure of a fluid's resistance to flow",
-     "water is less viscous than honey"
-    ]
+    "supported": true,
+    "unsupported_claims": []
    }
   },
   {
@@ -1901,7 +1843,7 @@
    ],
    "citation_any_correct": null,
    "citation_precision": null,
-   "seconds": 0.019,
+   "seconds": 0.017,
    "llm_calls": 0,
    "prompt_tokens": 0,
    "output_tokens": 0,
@@ -1929,7 +1871,7 @@
    ],
    "citation_any_correct": null,
    "citation_precision": null,
-   "seconds": 0.017,
+   "seconds": 0.016,
    "llm_calls": 0,
    "prompt_tokens": 0,
    "output_tokens": 0,
@@ -1985,7 +1927,7 @@
    ],
    "citation_any_correct": null,
    "citation_precision": null,
-   "seconds": 0.02,
+   "seconds": 0.019,
    "llm_calls": 0,
    "prompt_tokens": 0,
    "output_tokens": 0,
@@ -2013,7 +1955,7 @@
    ],
    "citation_any_correct": null,
    "citation_precision": null,
-   "seconds": 0.016,
+   "seconds": 0.019,
    "llm_calls": 0,
    "prompt_tokens": 0,
    "output_tokens": 0,
@@ -2069,7 +2011,7 @@
    ],
    "citation_any_correct": null,
    "citation_precision": null,
-   "seconds": 0.016,
+   "seconds": 0.015,
    "llm_calls": 0,
    "prompt_tokens": 0,
    "output_tokens": 0,
@@ -2097,10 +2039,10 @@
    ],
    "citation_any_correct": null,
    "citation_precision": null,
-   "seconds": 3.386,
+   "seconds": 3.43,
    "llm_calls": 1,
-   "prompt_tokens": 1343,
-   "output_tokens": 21,
+   "prompt_tokens": 1338,
+   "output_tokens": 18,
    "judge": null
   },
   {
@@ -2125,7 +2067,7 @@
    ],
    "citation_any_correct": null,
    "citation_precision": null,
-   "seconds": 0.018,
+   "seconds": 0.017,
    "llm_calls": 0,
    "prompt_tokens": 0,
    "output_tokens": 0,
@@ -2153,7 +2095,7 @@
    ],
    "citation_any_correct": null,
    "citation_precision": null,
-   "seconds": 0.02,
+   "seconds": 0.016,
    "llm_calls": 0,
    "prompt_tokens": 0,
    "output_tokens": 0,

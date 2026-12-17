@@ -155,3 +155,11 @@ def test_any_schema_can_be_requested():
 
     provider = ScriptedProvider('{"supported": false}')
     assert provider.complete_json("rules", "p", Verdict) == Verdict(supported=False)
+
+
+def test_gemini_without_a_key_fails_at_once_with_the_reason(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    provider = GeminiProvider(model="gemini-test")
+    provider.sleep = lambda seconds: pytest.fail("a missing key must not be retried")
+    with pytest.raises(LLMServiceError, match="GEMINI_API_KEY not found"):
+        generate_answer(provider, "p")

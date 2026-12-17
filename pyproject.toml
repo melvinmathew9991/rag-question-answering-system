@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rag-qa"
-version = "1.2.0"
+version = "1.2.1"
 description = "RAG question answering over NCERT study materials, with citations and refusals"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -31,7 +31,6 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
-markers = ["slow: needs the real embedding model and data files"]
 
 [tool.ruff]
 line-length = 100

@@ -36,7 +36,7 @@ class Config:
     # each cut to neighbour_chars characters. 0 = off. Needs exact_search.
     neighbour_hits: int = 0
     neighbour_chars: int = 400
-    # Tuned in notebook section 3.3: lowest answerable score minus a 0.02 margin.
+    # Tuned in notebook section 3.1: lowest answerable score minus a 0.02 margin.
     score_threshold: float = 0.66
     # Answering model. provider is "gemini" (default) or "ollama" (local).
     llm_provider: str = "gemini"
