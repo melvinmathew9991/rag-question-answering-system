@@ -18,6 +18,9 @@ class Config:
     chunk_size: int = 1000     # characters
     chunk_overlap: int = 150   # characters
     top_k: int = 5
+    # True: exact cosine search over every chunk that passes the filters (Sprint 3), so results
+    # never vary between index rebuilds. False: Chroma's approximate HNSW index, as in v1.
+    exact_search: bool = True
     # Tuned in notebook section 3.3: lowest answerable score minus a 0.02 margin.
     score_threshold: float = 0.66
     # Answering model. provider is "gemini" (default) or "ollama" (local).

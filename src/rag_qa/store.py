@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
+import numpy as np
+
 from rag_qa.chunking import chunk_pages
 from rag_qa.config import Config, DocMeta
 from rag_qa.ingest import EmptyDocumentError, ExtractionError, load_document, make_doc_id
@@ -45,6 +47,16 @@ class BGEEmbedder:
 
 
 @dataclass(frozen=True)
+class Snapshot:
+    """Every stored chunk, in id order, with its unit-length vector: the data exact search uses."""
+
+    ids: list[str]
+    texts: list[str]
+    metadatas: list[dict]
+    vectors: np.ndarray   # one row per chunk, float32, normalised
+
+
+@dataclass(frozen=True)
 class IngestResult:
     """What happened to one uploaded file."""
 
@@ -69,9 +81,25 @@ class VectorStore:
         self.collection = self.client.get_or_create_collection(
             config.collection_name, configuration={"hnsw": {"space": "cosine"}}
         )
+        self._snapshot: Snapshot | None = None
 
     def count(self) -> int:
         return self.collection.count()
+
+    def snapshot(self) -> Snapshot:
+        """All chunks and vectors, read once and kept until the next change to the store."""
+        if self._snapshot is None:
+            records = self.collection.get(include=["documents", "metadatas", "embeddings"])
+            order = sorted(range(len(records["ids"])), key=lambda n: records["ids"][n])
+            vectors = np.asarray(records["embeddings"], dtype=np.float32).reshape(len(order), -1)
+            vectors = vectors[order] if order else vectors
+            norms = np.linalg.norm(vectors, axis=1, keepdims=True)
+            self._snapshot = Snapshot(
+                ids=[records["ids"][n] for n in order],
+                texts=[records["documents"][n] for n in order],
+                metadatas=[records["metadatas"][n] for n in order],
+                vectors=vectors / np.where(norms == 0, 1, norms))
+        return self._snapshot
 
     def ingest(self, path: Path, meta: DocMeta, batch_size: int = 128) -> IngestResult:
         """Read, check, chunk, embed and store one file. Problems are returned, not raised."""
@@ -91,6 +119,7 @@ class VectorStore:
 
         chunks = chunk_pages(pages, self.config.chunk_size, self.config.chunk_overlap)
         subject = meta.subject.strip().lower()
+        self._snapshot = None   # the store is about to change
         try:
             for start in range(0, len(chunks), batch_size):
                 batch = chunks[start:start + batch_size]

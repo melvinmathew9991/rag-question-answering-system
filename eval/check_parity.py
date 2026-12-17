@@ -8,6 +8,10 @@ on the prompt it receives, so identical prompts give identical replies. The chec
 - the top 10 retrieval hits for every labelled question (document, page, text and score)
 - the prompt sent to the LLM and the final ask_question() response for every question
 
+The package side uses the v1 approximate search (exact_search=False), because this is a
+refactor check. The package's exact search (the default since Sprint 3) is checked separately
+against a brute-force reference: same top 10 for every question.
+
 Run from the project root:  python eval/check_parity.py
 """
 from __future__ import annotations
@@ -94,7 +98,8 @@ def load_package(chroma_dir: Path):
             self.prompts.append(prompt)
             return scripted_reply(prompt), Usage(True)
 
-    pipeline = RAGPipeline(Config(chroma_dir=chroma_dir), provider=ScriptedProvider(), reset=True)
+    pipeline = RAGPipeline(Config(chroma_dir=chroma_dir, exact_search=False),
+                           provider=ScriptedProvider(), reset=True)
     pipeline.ingest_dataset()
     return pipeline
 
@@ -161,6 +166,9 @@ def main() -> int:
         nb_client.prompts.clear()
         max_gap = 0.0
         approximate: list[str] = []
+        exact_problems: list[str] = []
+        approximate_config = pkg.store.config
+        exact_config = dataclasses.replace(approximate_config, exact_search=True)
         for q in questions:
             args = (q["question"], q["class_id"], q["subject"])
             nb_hits = nb.retrieve(*args, k=10)
@@ -181,6 +189,13 @@ def main() -> int:
             for name, hits in (("notebook", nb_hits), ("package", pkg_hits)):
                 if [(h.document, h.page, h.text) for h in hits] != exact_keys:
                     exact_misses[name].append(q["id"])
+            pkg.store.config = exact_config   # the package's own exact search
+            exact_hits = pkg.retrieve(*args, k=10)
+            pkg.store.config = approximate_config
+            if ([(h.document, h.page, h.text) for h in exact_hits] != exact_keys
+                    or any(abs(a.score - b.score) > SCORE_TOLERANCE
+                           for a, b in zip(exact_hits, exact[:10], strict=False))):
+                exact_problems.append(q["id"])
             if len(nb_hits) != len(pkg_hits) or not all(same) or max(gaps, default=0) > SCORE_TOLERANCE:
                 approximate.append(q["id"])
                 for name, hits in (("notebook", nb_hits), ("package", pkg_hits)):
@@ -207,6 +222,10 @@ def main() -> int:
         print(f"Questions compared: {len(questions)} | largest score difference: {max_gap:.2e}")
         for name, missed in exact_misses.items():
             print(f"Top 10 differs from exact search ({name}): {len(missed)} {missed}")
+        print(f"Package exact search differs from the brute-force reference: "
+              f"{len(exact_problems)} {exact_problems}")
+        if exact_problems:
+            problems.append(f"exact search differs from the reference for {exact_problems}")
         if approximate:
             print(f"Retrieval differs between the two builds for {approximate}. Vectors are "
                   "identical, so this comes from Chroma's approximate (HNSW) index, not the code.")

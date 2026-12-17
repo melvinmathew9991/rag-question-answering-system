@@ -8,6 +8,8 @@ Run from the project root, inside the virtual environment:
     python eval/run_eval.py --name package_gemini
     python eval/run_eval.py --name dev_llama --split dev --provider ollama --model llama3.1:8b
     python eval/run_eval.py --name quick --split dev --limit 10 --no-judge
+    python eval/run_eval.py --name retrieval_exact --retrieval-only   (no LLM calls, no quota)
+    python eval/run_eval.py --name retrieval_hnsw --retrieval-only --approximate
     python eval/run_eval.py --name rejudge_llama --rejudge eval/results/baseline_v1.json \
         --judge-provider ollama --judge-model llama3.1:8b
 
@@ -219,6 +221,43 @@ def save(name: str, result: dict) -> Path:
     return out
 
 
+# ---------------------------------------------------------------- retrieval only
+
+def retrieval_row(pipeline: RAGPipeline, question: dict) -> dict:
+    """Rank of the first labelled page in the top 10, and whether the score gate would pass."""
+    args = (question["question"], question["class_id"], question["subject"])
+    hits = pipeline.retrieve(*args, k=10)
+    rank = next((n for n, hit in enumerate(hits, start=1)
+                 if matches(hit.document, hit.page, question["expected"])), None)
+    top = hits[0].score if hits else None
+    return {
+        **{k: question[k] for k in ("id", "split", "type", "class_id", "subject", "question")},
+        "expected": question["expected"],
+        "retrieval_rank": rank,
+        "top_score": round(top, 4) if top is not None else None,
+        "passes_threshold": top is not None and top >= pipeline.config.score_threshold,
+        "top_hits": [f"{h.document}:{h.page}" for h in hits],
+        "top_scores": [round(h.score, 4) for h in hits],
+    }
+
+
+def summarise_retrieval(rows: list[dict]) -> dict:
+    answerable = [r for r in rows if r["type"] == "answerable"]
+    ranks = [r["retrieval_rank"] for r in answerable]
+    summary = {
+        "questions": len(rows),
+        "answerable": len(answerable),
+        "retrieval_recall_at_5": rate([rk is not None and rk <= 5 for rk in ranks]),
+        "retrieval_recall_at_10": rate([rk is not None for rk in ranks]),
+        "retrieval_mrr_at_10": round(sum(1 / rk for rk in ranks if rk) / len(ranks), 3) if ranks else None,
+        "answerable_passing_threshold": rate([r["passes_threshold"] for r in answerable]),
+    }
+    for kind in ("near_miss", "unrelated", "wrong_class"):
+        group = [r for r in rows if r["type"] == kind]
+        summary[f"blocked_by_threshold_{kind}"] = rate([not r["passes_threshold"] for r in group])
+    return summary
+
+
 # ---------------------------------------------------------------- re-judging stored answers
 
 def rejudge(args, pipeline: RAGPipeline, judge_provider: BaseProvider) -> dict:
@@ -265,17 +304,21 @@ def main() -> None:
     parser.add_argument("--judge-model", help="judge model (default depends on the provider)")
     parser.add_argument("--no-judge", action="store_true", help="skip the faithfulness judge")
     parser.add_argument("--rejudge", help="results JSON whose answers are judged again")
+    parser.add_argument("--retrieval-only", action="store_true",
+                        help="measure retrieval and the score gate only; no LLM calls")
+    parser.add_argument("--approximate", action="store_true",
+                        help="use Chroma's approximate index (v1) instead of exact search")
     parser.add_argument("--min-interval", type=float,
                         help="seconds between answer calls (default 4.5 for gemini, 0 for ollama)")
     args = parser.parse_args()
     load_dotenv(".env")
 
     config = config_from_env(llm_provider=args.provider, llm_model=args.model,
-                             fallback_provider="")
+                             fallback_provider="", exact_search=not args.approximate)
     judge_name = args.judge_provider or "gemini"
     judge_model = args.judge_model or DEFAULT_MODELS[judge_name]
     judge_provider = None
-    if not args.no_judge:
+    if not args.no_judge and not args.retrieval_only:
         judge_provider = make_provider(config, provider=judge_name, model=judge_model)
         judge_provider.retry_waits = (20, 40)
         Throttle(judge_provider, 4.5 if judge_name == "gemini" else 0.0)
@@ -287,6 +330,7 @@ def main() -> None:
     settings = {"llm_provider": config.llm_provider, "llm_model": config.llm_model,
                 "judge_provider": judge_name if judge_provider else None,
                 "judge_model": judge_model if judge_provider else None,
+                "exact_search": config.exact_search,
                 "embedding_model": config.embedding_model, "chunk_size": config.chunk_size,
                 "chunk_overlap": config.chunk_overlap, "top_k": config.top_k,
                 "score_threshold": config.score_threshold,
@@ -312,6 +356,18 @@ def main() -> None:
     if args.split != "all":
         questions = [q for q in questions if q["split"] == args.split]
     questions = questions[:args.limit] if args.limit else questions
+
+    if args.retrieval_only:
+        rows = [retrieval_row(pipeline, q) for q in questions]
+        splits = sorted({r["split"] for r in rows})
+        summary = {"all": summarise_retrieval(rows),
+                   **{s: summarise_retrieval([r for r in rows if r["split"] == s]) for s in splits}}
+        settings.update(llm_provider=None, llm_model=None)
+        out = save(args.name, {**base, "settings": {**settings, "retrieval_only": True},
+                               "summary": summary, "questions": rows})
+        print(f"\nSaved {out}")
+        print(json.dumps(summary, indent=1))
+        return
 
     interval = args.min_interval if args.min_interval is not None else (
         4.5 if config.llm_provider == "gemini" else 0.0)

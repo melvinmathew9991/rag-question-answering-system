@@ -1,6 +1,38 @@
 # Sprint log
 
-> **Current status (2026-12-17):** Sprint 2 merged (PR #3). Its last step, the full Gemini run through the package, waits for the daily quota to reset. The local-model fallback was brought forward from Sprint 7 and is on branch `ollama-fallback`. Next: Sprint 3. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+> **Current status (2026-12-17):** Sprint 3 started on branch `sprint-3-retrieval`; exact search is done. Sprint 2 (PR #3) and the local-model fallback (PR #4) are merged. The full Gemini run through the package, Sprint 2's last step, waits for the daily quota to reset. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+
+## Sprint 3: Retrieval upgrade (started 2026-12-17, in progress)
+
+### Change 1: exact search
+
+**Built**
+- `rag_qa.retrieve`: exact cosine search over every chunk that passes the class, subject and document filters, replacing Chroma's approximate HNSW lookup. Ties keep chunk-id order, so the same documents always give the same results.
+- `VectorStore.snapshot()`: all chunks and normalised vectors, read from Chroma once and kept in memory until the next document is added or replaced. Chroma is still the store; only the search changed.
+- `Config.exact_search` (default `True`). `False` restores the v1 search; `eval/check_parity.py` uses it, because it checks the refactor against the notebook.
+- `eval/check_parity.py` also checks the package's exact search against its brute-force reference: same top 10 for all 91 questions.
+- `eval/run_eval.py --retrieval-only`: retrieval and the score gate only, with no LLM calls and no quota. `--approximate` selects the v1 search.
+- 8 new tests: exact search matches brute force, agrees with the approximate index on a small store, applies the filters in both modes, sees every added or replaced document, gives identical results after a rebuild, and keeps id order on ties. 84 tests pass.
+
+**Results (all 91 questions, retrieval only: `retrieval_exact.json`, `retrieval_hnsw.json`)**
+
+| Metric | dev | test | all |
+|---|---|---|---|
+| Retrieval recall@5 | 35/36 | 27/31 | 62/67 (0.93) |
+| Retrieval recall@10 | 35/36 | 29/31 | 64/67 (0.96) |
+| Retrieval MRR@10 | 0.81 | 0.80 | 0.80 |
+| Answerable above the threshold | 35/36 | 30/31 | 65/67 (0.97) |
+| Near misses blocked by the threshold | 5/5 | 3/5 | 8/10 |
+| Unrelated blocked by the threshold | 4/5 | 5/5 | 9/10 |
+| Wrong class blocked | 2/2 | 2/2 | 4/4 |
+
+- Exact and approximate search gave the same top 10 for every question in this build, and the same retrieval rank and top 5 as `baseline_v1.json` for every question. So the baseline's retrieval numbers stand, and from now on they cannot change between rebuilds.
+- q043 still ranks the right page first, but its score (0.611) is below the threshold (0.66), so it is refused before the LLM. It was a borderline case because of the threshold, not because of the index. Recalibrating the threshold is the last task of this sprint.
+- **Correction to Sprint 1:** that entry lists q066 with q043 as "right page ranked first but below the threshold". In fact q066's answer, in the revision notes, is not in the top 10 at all (both runs); the Work, Energy and Power chapter fills it, with a top score of 0.656. q066 is a retrieval miss, for reranking and hybrid search to fix.
+- Speed: 5.1 ms per question for exact search against 6.9 ms for the approximate index, plus 52 ms once to load 448 vectors.
+- Parity check: still OK, and the package's exact search matches the brute-force reference on all 91 questions.
+
+**Not yet measured:** answers with Gemini on `dev`. Retrieval is unchanged, so the LLM numbers are expected to match the baseline. They are measured with the next change, to save quota.
 
 ## Local-model fallback, brought forward from Sprint 7 (2026-12-17)
 
