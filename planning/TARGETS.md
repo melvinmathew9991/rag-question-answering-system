@@ -48,9 +48,18 @@ Baseline: `eval/results/baseline_v1.json` (v1 notebook as submitted, Gemini 3.5 
 
 None. No target has changed.
 
+## Where the targets stand (2026-12-17, at submission)
+
+Measured on `test` by the Sprint 2 confirmation run (`eval/results/package_gemini.json`: the package with Gemini, exact search, none of the Sprint 3 options switched on). This is the system as submitted. It does not change any target.
+
+- **Met:** faithfulness 27/28 (0.96, target ≥ 0.95; manual check not yet repeated); correct refusals 12/12 on `test` and 24/24 overall; mean prompt tokens 972 (≤ 1,400); service errors 0/91 (≤ 1%).
+- **Not met:** retrieval recall@5 27/31 (0.87, target ≥ 0.94; misses q013, q059 at rank 7, q022 unreadable text, q066); MRR@10 0.80 (≥ 0.85); answer rate 28/31 (0.90, ≥ 0.95); false refusals 3 (q026, q051, q066; target ≤ 1); citation accuracy 24/28 (0.86, ≥ 0.92); citation precision 0.79 (≥ 0.85).
+- **Not comparable yet:** latency. The run's median was 1.6 s on `test` with a fresh quota, against 5.6 s for clean calls in the baseline; Sprint 7 measures it under like-for-like conditions.
+- **On `dev` only (indicative):** reranking with `bge-reranker-v2-m3` lifts MRR from 0.81 to 0.87–0.90 but costs 4–10 s per question on CPU; hybrid search and neighbouring chunks did not help. All three are off. The remaining levers are the Sprint 4 text decoding (q022, q023), threshold recalibration (q043, q066) and the reranker if a GPU is available.
+
 ## Measurement notes (Sprint 2)
 
 These don't change any target or how it is scored. They explain how numbers should be read from now on.
-- **Approximate index.** Chroma's HNSW index can return a slightly different top 10 after a rebuild. In the parity runs this affected at most one question (q043). Sprint 3 switches to exact search; until then, a one-question change on q043 is noise.
+- **Approximate index.** Chroma's HNSW index can return a slightly different top 10 after a rebuild. In the parity runs this affected at most one question (q043). *Resolved in Sprint 3 (2026-12-17): exact search is the default and reproduced the baseline's retrieval for all 91 questions.*
 - **Second judge.** From Sprint 3, faithfulness is also reported with `llama3.1:8b` as an independent judge. It agreed with the manual check on 20/20 answers. The target is still scored with the Gemini judge, as in the baseline.
 - **Quota.** The free tier's daily Gemini quota can run out during a full run with a judge. Results are only recorded from runs without quota errors.

@@ -19,6 +19,7 @@ from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
+from rag_qa import __version__
 from rag_qa.config import DocMeta, config_from_env
 from rag_qa.ingest import READERS
 from rag_qa.pipeline import RAGPipeline
@@ -93,7 +94,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="RAG study tutor", version="0.5.0-poc", lifespan=lifespan,
+app = FastAPI(title="RAG study tutor", version=__version__, lifespan=lifespan,
               description="Answers students' questions from their class's study materials, "
                           "with page citations, and refuses when the materials do not cover "
                           "the question.")

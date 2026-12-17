@@ -84,26 +84,26 @@ The assignment notebook is complete and tagged `v1.0-submission`. Work since the
 - **Sprint 3 (in progress):** exact search (default); reranking, hybrid search and neighbouring chunks built and measured, all off by default because none improved the `dev` results enough for its cost.
 - **Sprint 5 (proof of concept):** the FastAPI backend and Streamlit page described above.
 
-Progress is recorded in `docs/SPRINT_LOG.md`.
+Where the quality targets stand is in `planning/TARGETS.md`; progress is recorded in `docs/SPRINT_LOG.md`.
 
 ## Contents
 
 | Item | Purpose |
 |---|---|
 | `RAG_QA_System_Melvin_Mathew.ipynb` | Full implementation, tests and explanations |
+| `app/` and `src/rag_qa/api.py` | Web app: Streamlit page and FastAPI backend (see "Run the web app") |
 | `src/rag_qa/` | The pipeline as a package: `config`, `ingest`, `chunking`, `store`, `retrieve`, `keyword`, `rerank`, `generate`, `pipeline`, and the HTTP API in `api` |
-| `app/streamlit_app.py` | The Streamlit page; talks to the API |
 | `tests/` | Offline test suite, run by GitHub Actions on every push |
 | `eval/` | Labelled questions, evaluation and parity scripts, results |
 | `pyproject.toml`, `Makefile` | Package definition, lint and test settings |
 | `data/` | Five Class 11 Physics chapters and one Class 8 Science chapter (NCERT), plus revision notes in DOCX |
 | `requirements.txt` | Package versions used |
-| `.env.example` | Template for the API key file |
+| `.env.example` | Template for the API key and the optional settings (model, local fallback, API address) |
 | `get_dataset.py` | Downloads the six NCERT chapters into `data/` and checks each one |
 | `planning/SPRINTS.md`, `planning/TARGETS.md` | Sprint plan, and the locked quality targets |
 | `docs/SPRINT_LOG.md` | What each sprint built, measured and changed |
 
-Generated and private files are not committed: `.env` (your key), `.venv/`, `chroma_db/` (rebuilt on every run) and any ZIP files.
+Generated and private files are not committed: `.env` (your key), `.venv/`, `chroma_db/` (the index: rebuilt by the notebook and by evaluation runs, kept between starts by the web app), files uploaded through the web app (`data/uploads/`) and any ZIP files.
 
 ## Data sources
 

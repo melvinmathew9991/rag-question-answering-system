@@ -4,4 +4,4 @@ from rag_qa.pipeline import OUT_OF_SCOPE_MESSAGE, OutOfScopeError, RAGPipeline
 
 __all__ = ["DATASET", "Config", "DocMeta", "OUT_OF_SCOPE_MESSAGE", "OutOfScopeError",
            "RAGPipeline", "config_from_env"]
-__version__ = "1.1.0"
+__version__ = "1.2.0"

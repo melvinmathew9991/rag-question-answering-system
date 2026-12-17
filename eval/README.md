@@ -21,7 +21,7 @@ python eval/run_eval.py --name retrieval_exact --retrieval-only   # no LLM calls
 
 One answering model and one judge model per run: `--provider`/`--model` choose the answering model and `--judge-provider`/`--judge-model` the judge (default Gemini), and both are recorded in the results. Gemini calls are spaced out (`--min-interval`, default 4.5 s for Gemini and 0 for Ollama) to stay inside the free tier; that waiting time is excluded from latency. `--rejudge` judges the answers in an earlier results file again with a different judge and reports how often the two judges agree.
 
-Retrieval uses exact search by default since Sprint 3; `--approximate` switches back to Chroma's approximate index (v1). `--retrieval-only` makes no LLM calls: it records the top 10 and the score gate for every question, and reports recall, MRR, the share of answerable questions that pass the threshold and the share of the others it blocks. The fallback model is always off in evaluation runs. `--reranker MODEL` reranks the vector candidates with a cross-encoder (`--rerank-candidates`, `--rerank-max-length`); the threshold still uses the best vector score.
+Retrieval uses exact search by default since Sprint 3; `--approximate` switches back to Chroma's approximate index (v1). `--retrieval-only` makes no LLM calls: it records the top 10 and the score gate for every question, and reports recall, MRR, the share of answerable questions that pass the threshold and the share of the others it blocks. The fallback model is always off in evaluation runs. `--reranker MODEL` reranks the vector candidates with a cross-encoder (`--rerank-candidates`, `--rerank-max-length`), `--hybrid` merges BM25 keyword ranking with the vector ranking (`--hybrid-pool`, `--rrf-k`), and `--neighbours N` gives the top N hits their neighbouring chunks (`--neighbour-chars`). All three are off by default, and the threshold always uses the best vector score. The faithfulness judge sees exactly the context the answering model saw.
 
 Results go to `eval/results/<name>.json` (settings, git commit, summary per split, results per document and every question) and `<name>_review.csv` (20 answers for a manual faithfulness check).
 
@@ -78,11 +78,15 @@ The split alternates within each group of type and document, so both halves cove
 | `latency_median_s`, `latency_p90_s` | Time inside `ask_question()`, excluding free-tier spacing; includes the pipeline's own retries |
 | `mean_prompt_tokens`, `mean_output_tokens` | Gemini tokens per question for answering (judge calls excluded) |
 | `llm_call_rate` | Share of questions that reached the LLM (the rest were refused by the score threshold) |
+| `answerable_passing_threshold` | Retrieval-only runs: share of answerable questions whose best vector score passes the threshold |
+| `blocked_by_threshold_*` | Retrieval-only runs: share of near-miss, unrelated and wrong-class questions the threshold refuses before any LLM call |
+| `context_recall` | Retrieval-only runs: share of answerable questions with a labelled page anywhere in the context the LLM would see (top hits plus any neighbours) |
+| `mean_context_chars`, `retrieval_median_s` | Retrieval-only runs: size of that context, and time to retrieve it |
 
 ## Known limits of this evaluation
 
 - 91 questions: a difference of one or two questions in a small group (e.g. 4 wrong-class questions) is not meaningful.
 - The faithfulness judge is Gemini, the same model that writes the answers, so it may be lenient with its own style. The review CSV is for a manual check of 20 answers. Since Sprint 2, `--rejudge` adds `llama3.1:8b` as an independent second judge, which agreed with the manual check on 20/20 answers.
-- Chroma's index is approximate: after a rebuild, the top 10 for a question can differ slightly from an exact search. In Sprint 2 this affected at most one question (q043). Sprint 3 switches to exact search.
+- Up to Sprint 2, retrieval used Chroma's approximate index, whose top 10 could differ slightly after a rebuild (at most one question, q043). Since Sprint 3, exact search is the default and gave the same retrieval as the baseline for all 91 questions, so earlier results stay comparable.
 - A full run with a judge makes about 150 Gemini calls. On the free tier, two or three full runs can use up the daily quota.
 - Page-level labels: retrieving the right page does not guarantee the chunk contains the exact sentence.

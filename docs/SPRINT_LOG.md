@@ -17,6 +17,8 @@
 
 **Limits:** one process, requests served in turn; no login or rate limits (Sprint 7); answers not streamed; neighbouring chunks, reranking and hybrid search off.
 
+**Documentation brought up to date for the submission:** README (web app, status, contents), `.env.example` (every optional setting), `eval/README.md` (new flags and retrieval-only metrics), `planning/TARGETS.md` (where each target stands on `test`; no target changed), `planning/SPRINTS.md` (progress of Sprints 3 and 5). Package version 1.2.0. The notebook is unchanged (rule 5).
+
 ## Sprint 2 closed: Gemini confirmation run (2026-12-17)
 
 The last open step of Sprint 2: all 91 questions through the package with Gemini, after the daily quota reset (`eval/results/package_gemini.json`, run on `main` at `09c5fce`, exact search, no uncommitted changes).
