@@ -115,7 +115,7 @@ Estimates are in working days for one person.
 - Safety tests: instructions hidden inside uploaded documents (prompt injection), off-topic and unsafe requests.
 - Rate limiting and basic authentication on the API.
 - Optional: Qdrant server instead of embedded Chroma, behind the same interface.
-- **Local-model fallback**, only if Sprint 2 found a local model good enough. Sprint 2 found that `llama3.1:8b` qualifies as an emergency fallback only: 12/12 correct refusals and faithfulness 0.88 on `dev`. `qwen2.5:7b-instruct` does not qualify. See `eval/results/local_models_dev.md`.
+- **Local-model fallback** *(brought forward and built on 2026-12-17, off by default; see the sprint log. What remains here: the model name in the API response metadata, monitoring the fallback rate, and the retry policy.)* Only if Sprint 2 found a local model good enough. Sprint 2 found that `llama3.1:8b` qualifies as an emergency fallback only: 12/12 correct refusals and faithfulness 0.88 on `dev`. `qwen2.5:7b-instruct` does not qualify. See `eval/results/local_models_dev.md`.
   - Switch to the local model only when Gemini is unavailable after its retries (rate limit, quota exhausted, outage, timeout). A Gemini reply that the question is not answerable is a real answer and is never sent to the local model for a second try.
   - Every answer records which model produced it (in the logs and API response metadata), and the fallback rate is monitored.
   - Clear retry policy: the baseline showed v1's waits of 10 s and 30 s were not enough under free-tier limits (7 of 91 questions failed in the first baseline run).

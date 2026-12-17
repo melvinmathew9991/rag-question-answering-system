@@ -1,7 +1,8 @@
 """Evaluate the question answering pipeline on the labelled question set.
 
 The pipeline is the rag_qa package (eval/check_parity.py shows it matches the v1 notebook).
-All seven data files are indexed. One answering model and one judge model per run (rule 7).
+All seven data files are indexed. One answering model and one judge model per run (rule 7),
+so the fallback model is always off here, whatever RAG_QA_FALLBACK says.
 
 Run from the project root, inside the virtual environment:
     python eval/run_eval.py --name package_gemini
@@ -127,6 +128,7 @@ def evaluate(pipeline: RAGPipeline, throttle: Throttle, question: dict,
         "llm_calls": len(calls),
         "prompt_tokens": sum(c.prompt_tokens for c in calls),
         "output_tokens": sum(c.output_tokens for c in calls),
+        "answered_by": pipeline.answered_by,
         "judge": None,
     }
     if judge_provider and response["status"] == "success":
@@ -268,7 +270,8 @@ def main() -> None:
     args = parser.parse_args()
     load_dotenv(".env")
 
-    config = config_from_env(llm_provider=args.provider, llm_model=args.model)
+    config = config_from_env(llm_provider=args.provider, llm_model=args.model,
+                             fallback_provider="")
     judge_name = args.judge_provider or "gemini"
     judge_model = args.judge_model or DEFAULT_MODELS[judge_name]
     judge_provider = None

@@ -1,6 +1,30 @@
 # Sprint log
 
-> **Current status (end of day, 2026-12-17):** Sprint 2 nearly complete. The package, tests, CI, parity check and local-model evaluation are done and pushed to `sprint-2-package`. The full Gemini run waits for the daily quota to reset; then the Sprint 2 pull request is opened. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+> **Current status (2026-12-17):** Sprint 2 merged (PR #3). Its last step, the full Gemini run through the package, waits for the daily quota to reset. The local-model fallback was brought forward from Sprint 7 and is on branch `ollama-fallback`. Next: Sprint 3. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+
+## Local-model fallback, brought forward from Sprint 7 (2026-12-17)
+
+**Why now:** the Gemini free tier's daily quota ran out again on 2026-12-17, and every question failed with "service unavailable" although a local model was installed.
+
+**Built**
+- `FallbackProvider` in `rag_qa.generate`: answers with Gemini, and with the local model only when Gemini is unavailable after its retries.
+  - A new error, `LLMUnavailableError`, is raised when retries run out (rate limit, quota, outage, network problem, invalid JSON). It is the only error that triggers the fallback.
+  - A Gemini refusal is a real answer and is never sent to the local model. Permanent errors such as a bad request are not sent either.
+  - After a failure Gemini is skipped for 5 minutes (`fallback_cooldown`), so a spent daily quota does not add the 40 s retry wait to every question.
+  - If both fail, the response is the usual "service unavailable".
+- Every call records the provider and model that made it. `RAGPipeline.answered_by` names the model behind the last answer, and a warning is logged on every switch. The response dict keeps the v1 structure, so parity with the notebook still holds; the API (Sprint 5) will put the model name in its metadata.
+- Configuration: `RAG_QA_FALLBACK=ollama`, optionally `RAG_QA_FALLBACK_MODEL` (default `llama3.1:8b`). **Off by default**, because the local model's faithfulness (0.88 on `dev`) is below the 0.95 target.
+- `eval/run_eval.py` always turns the fallback off, so a run measures one model (rule 7), and records `answered_by` for each question.
+- `tests/test_fallback.py`: 11 tests. They check that a simulated 429 routes to the local model, that refusals and permanent errors do not, the cooldown, both models failing, the response structure, and the configuration.
+
+**Checked with the real services**
+- With the Gemini quota spent, three questions on the Fluids chapter, with the fallback on:
+  - Gemini failed with 429 three times, the warning was logged, and llama3.1:8b answered with correct citations in 20.9 s, retries included.
+  - The second question went straight to llama during the cooldown (6.3 s).
+  - The unrelated question was refused by the score threshold with no model call.
+- `eval/check_parity.py` still passes: all 448 chunks and vectors identical, all 91 responses match the v1 notebook. 76 offline tests and `ruff` pass.
+
+**Left in Sprint 7:** model name in the API response metadata, monitoring the fallback rate, and the retry policy under free-tier limits.
 
 ## Sprint 2: Package, tests and CI (2026-12-16 to 2026-12-17, in progress)
 
