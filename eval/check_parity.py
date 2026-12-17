@@ -28,7 +28,7 @@ import time
 import types
 from pathlib import Path
 
-NOTEBOOK = Path("RAG_QA_System_Melvin_Mathew.ipynb")
+NOTEBOOK = Path("rag_qa_system.ipynb")
 QUESTIONS = Path("eval/questions.jsonl")
 SCORE_TOLERANCE = 1e-5
 

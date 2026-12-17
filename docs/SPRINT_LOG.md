@@ -201,7 +201,7 @@ The last open step of Sprint 2: all 91 questions through the package with Gemini
   - Both use the same rules and JSON schema, and the same retry policy. Rate limits, busy services, network problems and invalid JSON are retried; other errors fail at once.
   - Every call's tokens and time are logged.
   - Configuration comes from `RAG_QA_PROVIDER`, `RAG_QA_MODEL` and `OLLAMA_HOST`.
-- `pyproject.toml`, `Makefile`, `ruff` and `pytest`.
+- `pyproject.toml`, `Makefile`, `ruff` and `pytest`. *The `Makefile` was removed on 2026-12-18: it only repeated commands given in the README.*
 - `tests/`: 65 offline tests that need no network, API key or embedding model. They cover:
   - readers and file problems (empty, damaged, scanned, unsupported, DOCX tables)
   - chunk size, overlap and page boundaries
@@ -313,7 +313,7 @@ Median latency for answers with one clean LLM call: 5.6 s; mean prompt 912 token
 ## Sprint 0: Assignment submission (2026-12-16)
 
 **Built**
-- `RAG_QA_System_Melvin_Mathew.ipynb`: ingestion (PDF, DOCX, TXT), sentence-aware chunking that never crosses a page, BGE-small embeddings, Chroma with metadata filters, Gemini 3.5 Flash-Lite with structured JSON output, `ask_question()`, explanations for every task.
+- `RAG_QA_System_Melvin_Mathew.ipynb` (renamed `rag_qa_system.ipynb` on 2026-12-18, contents unchanged): ingestion (PDF, DOCX, TXT), sentence-aware chunking that never crosses a page, BGE-small embeddings, Chroma with metadata filters, Gemini 3.5 Flash-Lite with structured JSON output, `ask_question()`, explanations for every task.
 - `get_dataset.py`: downloads the six NCERT chapters; retries and resumes after dropped connections.
 - `check_and_zip.py`: checks the notebook (run order, errors, API keys, local paths, test summary) and builds the submission ZIP. *Removed later on 2026-12-16 at the owner's request; the checks return as tests in Sprint 2.*
 - Virtual environment (`.venv`, Python 3.11.9), pinned `requirements.txt`, `.env.example`, `.gitignore`, `.gitattributes`, git repository.

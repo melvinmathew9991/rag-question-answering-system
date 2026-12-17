@@ -55,7 +55,7 @@ Estimates are in working days for one person.
 ## Sprint 2: Package, tests and CI
 **Tasks:**
 - Move the code into `src/rag_qa/`: `config`, `ingest`, `chunking`, `store`, `retrieve`, `generate`, `pipeline`.
-- `pyproject.toml`, `ruff`, `pytest`, `Makefile`.
+- `pyproject.toml`, `ruff`, `pytest`, `Makefile` (removed on 2026-12-18).
 - Tests that need no network: readers and edge cases (empty, damaged, duplicate, updated), chunking limits and overlap, metadata filters, response structure, refusal paths with a fake LLM, and a notebook scan for API keys, local user paths, cell errors and run order (rebuilt from the removed `check_and_zip.py`, see tag `v1.0-submission`).
 - GitHub Actions workflow (lint and tests on a CPU runner).
 - The notebook imports the package instead of defining everything itself. *(Changed in Sprint 2: the submitted notebook stays self-contained, and `eval/check_parity.py` proves the package matches it. See the sprint log.)*

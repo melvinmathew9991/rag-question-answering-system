@@ -20,7 +20,7 @@ QUESTION    question -> embed -> search, filtered by class and subject <--------
 
 | Layer | Where | What it does |
 |---|---|---|
-| Notebook | `RAG_QA_System_Melvin_Mathew.ipynb` | The submitted assignment: complete and self-contained |
+| Notebook | `rag_qa_system.ipynb` | The submitted assignment: complete and self-contained |
 | Pipeline | `src/rag_qa/` | The same pipeline as a tested package; search is exact instead of approximate |
 | API | `src/rag_qa/api.py` | FastAPI service around the pipeline |
 | Web page | `app/streamlit_app.py` | Streamlit page that talks only to the API |
@@ -61,7 +61,7 @@ The system is reliable at refusing what it cannot answer. The misses are mostly 
    pip install -r requirements.txt
    ```
 3. Copy `.env.example` to `.env` and replace `your_key_here` with a Gemini API key (free from Google AI Studio).
-4. Start `jupyter lab`, open `RAG_QA_System_Melvin_Mathew.ipynb` and choose **Restart Kernel and Run All Cells**.
+4. Start `jupyter lab`, open `rag_qa_system.ipynb` and choose **Restart Kernel and Run All Cells**.
 
 The embedding model downloads once, on the first run.
 
@@ -136,13 +136,12 @@ Where the quality targets stand is in `planning/TARGETS.md`; progress is recorde
 
 | Item | Purpose |
 |---|---|
-| `RAG_QA_System_Melvin_Mathew.ipynb` | Full implementation, tests and explanations |
+| `rag_qa_system.ipynb` | Full implementation, tests and explanations |
 | `app/` and `src/rag_qa/api.py` | Web app: Streamlit page and FastAPI backend (see "Run the web app") |
 | `src/rag_qa/` | The pipeline as a package: `config`, `ingest`, `chunking`, `store`, `retrieve`, `keyword`, `rerank`, `generate`, `pipeline`, and the HTTP API in `api` |
 | `tests/` | Offline test suite, run by GitHub Actions on every push |
 | `eval/` | Labelled questions, evaluation and parity scripts, results |
 | `pyproject.toml` | Package definition, lint and test settings |
-| `Makefile` | Optional shortcuts for the commands above, for systems with `make` |
 | `data/` | Five Class 11 Physics chapters and one Class 8 Science chapter (NCERT), plus revision notes in DOCX |
 | `requirements.txt` | Package versions used |
 | `.env.example` | Template for the API key and the optional settings (model, local fallback, API address) |
