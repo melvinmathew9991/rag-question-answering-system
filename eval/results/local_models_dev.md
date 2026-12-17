@@ -10,10 +10,10 @@
 - The Gemini column is the Sprint 1 baseline, restricted to the same 48 `dev` questions.
 
 **Files:**
-- `dev_llama318b.json`
-- `dev_qwen257binstruct.json`
-- `rejudge_baseline_llama318b.json`
-- `rejudge_baseline_qwen257binstruct.json`
+- `dev_llama31_8b.json`
+- `dev_qwen25_7b_instruct.json`
+- `rejudge_baseline_llama31_8b.json`
+- `rejudge_baseline_qwen25_7b_instruct.json`
 
 ## 1. As the answering model
 

@@ -2,7 +2,7 @@
 
 From an assignment notebook (v1.0) to a tutoring service that is measured, tested and usable (v2.0).
 
-> **Status (2026-12-17):** Sprints 0–2 done. Sprint 3 partly done (exact search; reranking, hybrid search and neighbouring chunks measured and off). Sprint 5 brought forward as a proof of concept for the submission. The rest of Sprint 3 and Sprints 4, 6, 7 and 8 remain. Live record: `docs/SPRINT_LOG.md`.
+> **Status (2026-12-17):** Sprints 0–2 done. Sprint 3 partly done (exact search; reranking, hybrid search and neighbouring chunks measured and off). Sprint 5 brought forward as a proof of concept for the submission and merged (PR #7). The rest of Sprint 3 and Sprints 4, 6, 7 and 8 remain. Live record: `docs/SPRINT_LOG.md`.
 
 ## Working rules
 
@@ -55,7 +55,7 @@ Estimates are in working days for one person.
 ## Sprint 2: Package, tests and CI
 **Tasks:**
 - Move the code into `src/rag_qa/`: `config`, `ingest`, `chunking`, `store`, `retrieve`, `generate`, `pipeline`.
-- `pyproject.toml`, `ruff`, `pytest`, `Makefile`, matching the other projects.
+- `pyproject.toml`, `ruff`, `pytest`, `Makefile`.
 - Tests that need no network: readers and edge cases (empty, damaged, duplicate, updated), chunking limits and overlap, metadata filters, response structure, refusal paths with a fake LLM, and a notebook scan for API keys, local user paths, cell errors and run order (rebuilt from the removed `check_and_zip.py`, see tag `v1.0-submission`).
 - GitHub Actions workflow (lint and tests on a CPU runner).
 - The notebook imports the package instead of defining everything itself. *(Changed in Sprint 2: the submitted notebook stays self-contained, and `eval/check_parity.py` proves the package matches it. See the sprint log.)*
@@ -118,7 +118,7 @@ Estimates are in working days for one person.
 - Safety tests: instructions hidden inside uploaded documents (prompt injection), off-topic and unsafe requests.
 - Rate limiting and basic authentication on the API.
 - Optional: Qdrant server instead of embedded Chroma, behind the same interface.
-- **Local-model fallback** *(brought forward and built on 2026-12-17, off by default; see the sprint log. What remains here: the model name in the API response metadata, monitoring the fallback rate, and the retry policy.)* Only if Sprint 2 found a local model good enough. Sprint 2 found that `llama3.1:8b` qualifies as an emergency fallback only: 12/12 correct refusals and faithfulness 0.88 on `dev`. `qwen2.5:7b-instruct` does not qualify. See `eval/results/local_models_dev.md`.
+- **Local-model fallback** *(brought forward and built on 2026-12-17, off by default; see the sprint log. The API already returns the model name as `answered_by`. What remains here: monitoring the fallback rate, and the retry policy.)* Only if Sprint 2 found a local model good enough. Sprint 2 found that `llama3.1:8b` qualifies as an emergency fallback only: 12/12 correct refusals and faithfulness 0.88 on `dev`. `qwen2.5:7b-instruct` does not qualify. See `eval/results/local_models_dev.md`.
   - Switch to the local model only when Gemini is unavailable after its retries (rate limit, quota exhausted, outage, timeout). A Gemini reply that the question is not answerable is a real answer and is never sent to the local model for a second try.
   - Every answer records which model produced it (in the logs and API response metadata), and the fallback rate is monitored.
   - Clear retry policy: the baseline showed v1's waits of 10 s and 30 s were not enough under free-tier limits (7 of 91 questions failed in the first baseline run).

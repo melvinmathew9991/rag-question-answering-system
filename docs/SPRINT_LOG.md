@@ -1,6 +1,22 @@
 # Sprint log
 
-> **Current status (2026-12-17):** Submission tonight. Sprint 5 brought forward as a proof of concept (FastAPI + Streamlit) on `sprint-5-api-ui`. Sprint 2 complete. Sprint 3 partly done: exact search merged (PR #5); reranking, hybrid search and neighbouring chunks built and measured, all off by default; exercise labelling, threshold recalibration and the `test` evaluation remain. The local-model fallback (PR #4) is merged. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+> **Current status (2026-12-17):** Ready for submission. Sprints 0 to 2 are complete. Sprint 3 is partly done: exact search is on by default; reranking, hybrid search and neighbouring chunks are built and measured, all off by default; exercise labelling, threshold recalibration and the `test` evaluation remain. Sprint 5 was brought forward as a proof of concept (FastAPI and Streamlit, PR #7). The local-model fallback (PR #4) is built, off by default. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+
+## Submission review (2026-12-17)
+
+A check of the whole project before submission: the assignment brief, the code, the documents and the headline numbers quoted in them.
+
+**Fixed (version 1.2.1)**
+- A status check that arrived during an upload could leave search working from a half-indexed snapshot, so the new document was stored but never found. `VectorStore.documents()` now reads the collection directly, and the snapshot is dropped after every change instead of before it.
+- Removing the last document made the next status check or document list fail. An empty store now works.
+- A missing Gemini API key was retried for 40 seconds and then reported only as "unavailable". It now fails at once and the reason is logged.
+- 3 new tests, one for each. 120 tests pass.
+
+**Tidied**
+- README: architecture and results added.
+- Four review sheets that were never filled in were removed; their answers are in the JSON files with the same names.
+- Local-model result files renamed so the model is readable (`dev_llama31_8b.json`, `dev_qwen25_7b_instruct.json` and the two `rejudge_baseline_*` files). Only the `name` field inside them changed.
+- The headline metrics in the targets, this log and the local-model report were checked against the result files; no corrections were needed.
 
 ## Sprint 5 (brought forward): API and web page, proof of concept (2026-12-17)
 
@@ -158,7 +174,7 @@ The last open step of Sprint 2: all 91 questions through the package with Gemini
 
 **Left in Sprint 7:** model name in the API response metadata, monitoring the fallback rate, and the retry policy under free-tier limits.
 
-## Sprint 2: Package, tests and CI (2026-12-16 to 2026-12-17, in progress)
+## Sprint 2: Package, tests and CI (2026-12-16 to 2026-12-17; closed by the confirmation run above)
 
 **Built**
 - `src/rag_qa/`: the notebook's pipeline as a package. It has seven modules: `config`, `ingest`, `chunking`, `store`, `retrieve`, `generate` and `pipeline`. `RAGPipeline.ask_question()` returns the same response as the notebook.
@@ -167,7 +183,7 @@ The last open step of Sprint 2: all 91 questions through the package with Gemini
   - Both use the same rules and JSON schema, and the same retry policy. Rate limits, busy services, network problems and invalid JSON are retried; other errors fail at once.
   - Every call's tokens and time are logged.
   - Configuration comes from `RAG_QA_PROVIDER`, `RAG_QA_MODEL` and `OLLAMA_HOST`.
-- `pyproject.toml`, `Makefile`, `ruff` and `pytest`, set up like the other projects.
+- `pyproject.toml`, `Makefile`, `ruff` and `pytest`.
 - `tests/`: 65 offline tests that need no network, API key or embedding model. They cover:
   - readers and file problems (empty, damaged, scanned, unsupported, DOCX tables)
   - chunk size, overlap and page boundaries

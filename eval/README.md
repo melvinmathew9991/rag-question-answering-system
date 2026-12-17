@@ -12,7 +12,7 @@ python eval/check_parity.py                          # package matches the v1 no
 python eval/run_eval.py --name package_gemini        # full run with Gemini, about 20 minutes
 python eval/run_eval.py --name quick --split dev --limit 10 --no-judge   # quick check
 python eval/run_eval.py --name dev_llama31_8b --split dev --provider ollama --model llama3.1:8b
-python eval/run_eval.py --name rejudge_llama31_8b --rejudge eval/results/baseline_v1.json \
+python eval/run_eval.py --name rejudge_baseline_llama31_8b --rejudge eval/results/baseline_v1.json \
     --judge-provider ollama --judge-model llama3.1:8b   # second, independent judge
 python eval/run_eval.py --name retrieval_exact --retrieval-only   # no LLM calls, no quota
 ```
@@ -29,7 +29,7 @@ Results go to `eval/results/<name>.json` (settings, git commit, summary per spli
 |---|---|
 | `baseline_v1.json`, `baseline_v1_review.csv` | Sprint 1 baseline (v1 notebook, Gemini), with the manual check filled in |
 | `baseline_v1_attempt1_ratelimited.json` | First baseline attempt, kept as evidence of rate-limit errors |
-| `dev_llama318b.json`, `dev_qwen257binstruct.json` | Sprint 2: local models answering `dev`, judged by Gemini |
+| `dev_llama31_8b.json`, `dev_qwen25_7b_instruct.json` | Sprint 2: local models answering `dev`, judged by Gemini |
 | `rejudge_baseline_*.json` | Sprint 2: baseline answers judged again by a local model |
 | `local_models_dev.md` | Sprint 2 write-up and verdict on local models |
 | `retrieval_exact.json`, `retrieval_hnsw.json` | Sprint 3: retrieval only, exact search and v1's approximate index |

@@ -1,5 +1,5 @@
 {
- "name": "dev_qwen257binstruct",
+ "name": "dev_qwen25_7b_instruct",
  "created": "2026-12-16T18:19:44+00:00",
  "git": {
   "commit": "8e2fee5",
