@@ -21,7 +21,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.5"]
+dev = ["pytest>=8", "ruff>=0.5", "httpx>=0.27"]
+api = ["fastapi==0.168.1", "uvicorn==0.58.0", "python-multipart==0.0.35"]
+ui = ["streamlit==1.68.0", "requests==2.34.2"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -39,3 +41,7 @@ extend-exclude = ["*.ipynb"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 ignore = ["E501"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI declares dependencies and form fields as parameter defaults.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.File", "fastapi.Form"]

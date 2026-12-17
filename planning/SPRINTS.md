@@ -2,7 +2,7 @@
 
 From an assignment notebook (v1.0) to a tutoring service that is measured, tested and usable (v2.0).
 
-> **Status (2026-12-17):** Sprint 0 done and tagged `v1.0-submission`. Sprint 1 done (PR #2). Sprint 2 nearly done: only the full Gemini confirmation run remains, waiting for the daily quota. Live record: `docs/SPRINT_LOG.md`.
+> **Status (2026-12-17):** Sprints 0–2 done. Sprint 3 partly done (exact search; reranking, hybrid search and neighbouring chunks measured and off). Sprint 5 brought forward as a proof of concept for the submission. The rest of Sprint 3 and Sprints 4, 6, 7 and 8 remain. Live record: `docs/SPRINT_LOG.md`.
 
 ## Working rules
 

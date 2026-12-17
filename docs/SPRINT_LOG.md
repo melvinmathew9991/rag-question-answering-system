@@ -1,6 +1,21 @@
 # Sprint log
 
-> **Current status (2026-12-17):** Sprint 2 complete (Gemini confirmation run passed). Sprint 3 in progress on `sprint-3-reranking`: exact search merged (PR #5); reranking, hybrid search and neighbouring chunks built and measured, all off by default. Sprint 5 POC (FastAPI + Streamlit) brought forward for tonight's submission. The local-model fallback (PR #4) is merged. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+> **Current status (2026-12-17):** Submission tonight. Sprint 5 brought forward as a proof of concept (FastAPI + Streamlit) on `sprint-5-api-ui`. Sprint 2 complete. Sprint 3 partly done: exact search merged (PR #5); reranking, hybrid search and neighbouring chunks built and measured, all off by default; exercise labelling, threshold recalibration and the `test` evaluation remain. The local-model fallback (PR #4) is merged. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+
+## Sprint 5 (brought forward): API and web page, proof of concept (2026-12-17)
+
+**Why now:** the project is submitted tonight, and a usable backend and front end matter more for it than the rest of Sprint 3. The remaining Sprint 3 tasks and Sprints 4, 6, 7 and 8 stay in the plan as future work.
+
+**Built**
+- `rag_qa.api` (FastAPI): `GET /health`, `POST /ask` (answer, sources, status and `answered_by`), `GET /documents`, `POST /documents` (upload with class, subject and chapter; PDF, DOCX or TXT up to 20 MB; file names cleaned of path parts), `DELETE /documents/{filename}`. The pipeline is built once at start-up and indexes `data/` only when the store is empty; a lock serialises use of the pipeline. Request fields are validated (question 1–1000 characters, class 1–12). Chroma stays embedded (Sprint 5 rule).
+- `app/streamlit_app.py`: class and subject chosen from what is indexed; a chat view with the status, cited pages and the model for each answer; a materials tab to list, upload and remove documents; a clear message when the API is down. It talks to the API over HTTP (`RAG_QA_API_URL`).
+- `VectorStore.documents()` and `delete_document()`.
+- Packaging: extras `api` and `ui` in `pyproject.toml`, the same pins in `requirements.txt`; CI installs `.[dev,api]`. `make api`, `make ui`. Ruff told that FastAPI's `Depends`, `File` and `Form` defaults are intended.
+- Tests: 10 API tests (fake embedder, scripted LLM: answers, refusals, validation, upload, list, delete, unsupported, empty and oversized files) and 2 page tests (Streamlit's test runner against a fake API, skipped when Streamlit is not installed). 117 tests pass.
+
+**Checked live** (real index, 448 chunks, Gemini): "What is the law of conservation of momentum?" answered from Laws of Motion p. 10; an off-topic question refused before any model call; the Class 8 pressure question answered from the Class 8 chapter p. 5. The Streamlit page, run headless against the live API, listed Classes 8 and 11 and answered a Bernoulli question citing Fluids p. 19.
+
+**Limits:** one process, requests served in turn; no login or rate limits (Sprint 7); answers not streamed; neighbouring chunks, reranking and hybrid search off.
 
 ## Sprint 2 closed: Gemini confirmation run (2026-12-17)
 
