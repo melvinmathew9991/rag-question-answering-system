@@ -181,3 +181,24 @@ def test_equal_scores_keep_id_order(store, tmp_path):
     hits = retrieve(store, "anything", k=3)
     order = {meta["document"]: i for i, meta in enumerate(snap.metadatas)}
     assert [order[h.document] for h in hits] == sorted(order[h.document] for h in hits)
+
+
+def test_listing_documents_during_an_upload_does_not_hide_the_new_one(store, tmp_path):
+    add(store, tmp_path, PHYSICS, "Pressure increases with depth.")
+    embed = store.embedder.embed_passages
+
+    def embed_while_listed(texts):
+        store.documents()   # GET /health and GET /documents can arrive mid-upload
+        store.snapshot()
+        return embed(texts)
+
+    store.embedder.embed_passages = embed_while_listed
+    add(store, tmp_path, SCIENCE, "Wind blows from high to low pressure.")
+    assert len(store.snapshot().ids) == store.count() == 2
+
+
+def test_store_works_after_the_last_document_is_removed(store, tmp_path):
+    add(store, tmp_path, PHYSICS, "Pressure increases with depth.")
+    assert store.delete_document("fluids.txt", 11, "physics") == 1
+    assert store.documents() == [] and store.snapshot().ids == []
+    assert retrieve(store, "pressure", 11, "physics") == []
