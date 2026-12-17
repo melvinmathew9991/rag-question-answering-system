@@ -1,8 +1,84 @@
 # Sprint log
 
-> **Current status (2026-12-17):** Sprint 3 in progress on `sprint-3-reranking`: exact search merged (PR #5), reranking built and measured (off by default), hybrid search next. Sprint 2 (PR #3) and the local-model fallback (PR #4) are merged. The full Gemini run through the package, Sprint 2's last step, waits for the daily quota to reset. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+> **Current status (2026-12-17):** Submission tonight. Sprint 5 brought forward as a proof of concept (FastAPI + Streamlit) on `sprint-5-api-ui`. Sprint 2 complete. Sprint 3 partly done: exact search merged (PR #5); reranking, hybrid search and neighbouring chunks built and measured, all off by default; exercise labelling, threshold recalibration and the `test` evaluation remain. The local-model fallback (PR #4) is merged. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+
+## Sprint 5 (brought forward): API and web page, proof of concept (2026-12-17)
+
+**Why now:** the project is submitted tonight, and a usable backend and front end matter more for it than the rest of Sprint 3. The remaining Sprint 3 tasks and Sprints 4, 6, 7 and 8 stay in the plan as future work.
+
+**Built**
+- `rag_qa.api` (FastAPI): `GET /health`, `POST /ask` (answer, sources, status and `answered_by`), `GET /documents`, `POST /documents` (upload with class, subject and chapter; PDF, DOCX or TXT up to 20 MB; file names cleaned of path parts), `DELETE /documents/{filename}`. The pipeline is built once at start-up and indexes `data/` only when the store is empty; a lock serialises use of the pipeline. Request fields are validated (question 1–1000 characters, class 1–12). Chroma stays embedded (Sprint 5 rule).
+- `app/streamlit_app.py`: class and subject chosen from what is indexed; a chat view with the status, cited pages and the model for each answer; a materials tab to list, upload and remove documents; a clear message when the API is down. It talks to the API over HTTP (`RAG_QA_API_URL`).
+- `VectorStore.documents()` and `delete_document()`.
+- Packaging: extras `api` and `ui` in `pyproject.toml`, the same pins in `requirements.txt`; CI installs `.[dev,api]`. `make api`, `make ui`. Ruff told that FastAPI's `Depends`, `File` and `Form` defaults are intended.
+- Tests: 10 API tests (fake embedder, scripted LLM: answers, refusals, validation, upload, list, delete, unsupported, empty and oversized files) and 2 page tests (Streamlit's test runner against a fake API, skipped when Streamlit is not installed). 117 tests pass.
+
+**Checked live** (real index, 448 chunks, Gemini): "What is the law of conservation of momentum?" answered from Laws of Motion p. 10; an off-topic question refused before any model call; the Class 8 pressure question answered from the Class 8 chapter p. 5. The Streamlit page, run headless against the live API, listed Classes 8 and 11 and answered a Bernoulli question citing Fluids p. 19.
+
+**Limits:** one process, requests served in turn; no login or rate limits (Sprint 7); answers not streamed; neighbouring chunks, reranking and hybrid search off.
+
+**Documentation brought up to date for the submission:** README (web app, status, contents), `.env.example` (every optional setting), `eval/README.md` (new flags and retrieval-only metrics), `planning/TARGETS.md` (where each target stands on `test`; no target changed), `planning/SPRINTS.md` (progress of Sprints 3 and 5). Package version 1.2.0. The notebook is unchanged (rule 5).
+
+## Sprint 2 closed: Gemini confirmation run (2026-12-17)
+
+The last open step of Sprint 2: all 91 questions through the package with Gemini, after the daily quota reset (`eval/results/package_gemini.json`, run on `main` at `09c5fce`, exact search, no uncommitted changes).
+
+| Metric (all 91) | Baseline (v1 notebook) | Package |
+|---|---|---|
+| Retrieval recall@5 / MRR@10 | 0.93 / 0.80 | 0.93 / 0.80 |
+| Answer rate | 0.84 | 0.91 |
+| Service errors | 6 | 0 |
+| False refusals | 5 | 6 |
+| Citation accuracy | 51/56 (0.91) | 55/61 (0.90) |
+| Faithfulness (Gemini judge) | 51/54 (0.94) | 60/61 (0.98) |
+| Correct refusals | 24/24 | 24/24 |
+
+- **Retrieval identical:** every question has the same rank and top 5 as the baseline, q043 included.
+- The 6 baseline service errors (rate limits) were all answered. 5 questions still needed a retry; the retry policy recovered every one.
+- q051 went from answered to refused (answer at rank 4; the baseline answer cited the wrong page). Model variation on a borderline case.
+- Citations: 4 of the 6 wrong citations were wrong in the baseline too. The new ones, q033 and q050 (`dev`), cite another page although the right page was in the context.
+- Faithfulness: only q034 is unsupported, as in the baseline; q059 passed the judge this time.
+- Latency (median 1.8 s against 13.1 s) is not comparable: the baseline included rate-limit retry waits on a busy quota. Its median for answers with one clean call was 5.6 s.
+- Mean prompt tokens 912 → 998, because the 6 baseline errors (0 tokens) are now answered.
+- **Verdict:** the package reproduces the v1 notebook with real Gemini answers. Sprint 2 is complete. Results confirmed by the owner on 2026-12-17.
 
 ## Sprint 3: Retrieval upgrade (started 2026-12-17, in progress)
+
+### Change 4: neighbouring chunks (built, off by default)
+
+**Built**
+- `add_neighbours()`: the top `neighbour_hits` hits bring the end of the chunk before and the start of the chunk after, in document order across page breaks, each cut to `neighbour_chars` (400) at a word boundary. Neighbours are separate context pieces with their own page, so citations stay correct; chunks already present are not repeated.
+- `VectorStore.neighbour_rows()`, kept with the snapshot. `RAGPipeline.context()` returns exactly what the LLM sees; the faithfulness judge in `run_eval.py` now uses it.
+- `run_eval.py --neighbours N`; retrieval-only runs report context recall and context size. 8 tests; one caught `cut_text` dropping a whole word when the cut fell exactly between two words (fixed).
+
+**Results on `dev`**
+- Context recall 35/36 with 0, 2 or 5 neighbour hits: the only miss (q023) is unreadable text. Context grows by 24% (2 hits) or 63% (5 hits, about 1,500 prompt tokens, over the 1,400 limit).
+- Gemini, 2 hits, against today's run without neighbours: answer rate 0.92 both, false refusals 3 both (q023, q043, q048), citation accuracy 0.94 → 0.97, **faithfulness 1.00 → 0.91** (q021, q029, q067 judged unsupported), mean prompt tokens 1,021 → 1,242.
+- **Decision:** off by default. The faithfulness drop was not investigated (time); recorded for later.
+
+**Also in this commit:** `VectorStore.documents()` and `delete_document()`, used by the Sprint 5 API.
+
+### Change 3: hybrid search (built, off by default)
+
+**Built**
+- `rag_qa.keyword`: a BM25 index (k1 = 1.5, b = 0.75; lower-case words, stopwords and possessive 's removed, final plural "s" dropped) and reciprocal rank fusion. Written in the package: no new dependency, nothing to download.
+- `VectorStore.keyword_index()`: built from the same snapshot as exact search, and rebuilt when a document is added or replaced.
+- `rag_qa.retrieve.search()` returns (vector hits, final hits). With `hybrid_search`, the vector top 20 and the BM25 top 20 (same filters) are merged by rank fusion (`rrf_k` = 60). Every hit keeps its cosine score, computed from the stored vector for keyword-only hits, and gets `fusion_score`. The refusal threshold still uses the best vector hit. Hybrid search needs exact search.
+- Config `hybrid_search` (off), `hybrid_pool` (20), `rrf_k` (60); `run_eval.py --hybrid`, `--hybrid-pool`, `--rrf-k`.
+- 9 tests: tokenizer, BM25 ranking, fusion arithmetic and tie order, filters, cosine kept, vector hits unchanged for the threshold, index rebuilt after changes, chunk keys equal stored ids, exact search required. A test caught possessives ("Gauss's") leaving a stray "s" token; fixed.
+
+**Results on `dev` (retrieval only, `dev_hybrid.json`)**
+
+| | Exact search | Hybrid | Reranking 10 × 256 |
+|---|---|---|---|
+| Recall@5 | 35/36 | 34/36 | 35/36 |
+| MRR@10 | 0.81 | 0.79 | 0.87 |
+| Right page first | 25 | 25 | 28 |
+| Time per question | ~0 | 110 ms | 4.2 s |
+
+- Worse on `dev`. q044 ("What is heat?") fell from rank 3 to 8: with one keyword, BM25 prefers the chunks that use "heat" most (calorimetry, specific heat), not the definition. Three questions slipped from rank 2 to 3; one improved (q029, 3 to 2). Threshold decisions unchanged.
+- **`dev` cannot show a recall gain.** Its only miss, q023, is on a Gravitation page whose text is stored in a private-use font encoding (Sprint 4). Every retrieval change on `dev` can only reorder the top 5. The recall target is judged on `test` (4 misses). BM25 weights were not tuned on 36 questions with no headroom.
+- **Decision:** kept, off by default. The best combination is evaluated once on `test` at the end of the sprint, as planned.
 
 ### Change 2: reranking (built, off by default)
 

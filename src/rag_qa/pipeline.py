@@ -13,7 +13,7 @@ from rag_qa.generate import (
     make_answer_provider,
 )
 from rag_qa.rerank import CrossEncoderReranker, Reranker, rerank
-from rag_qa.retrieve import Hit, retrieve
+from rag_qa.retrieve import Hit, add_neighbours, search
 from rag_qa.store import BGEEmbedder, Embedder, IngestResult, VectorStore
 
 
@@ -78,24 +78,35 @@ class RAGPipeline:
     def search(self, question: str, class_id: int | None = None, subject: str | None = None,
                document: str | None = None,
                k: int | None = None) -> tuple[list[Hit], list[Hit]]:
-        """Return (vector candidates, final hits). Without a reranker they are the same list."""
+        """Return (vector hits, final hits). The threshold uses the best vector hit."""
         k = k or self.config.top_k
         if self.reranker is None:
-            hits = retrieve(self.store, question, class_id, subject, document, k)
-            return hits, hits
-        candidates = retrieve(self.store, question, class_id, subject, document,
-                              max(k, self.config.rerank_candidates))
-        return candidates, rerank(self.reranker, question, candidates, k)
+            return search(self.store, question, class_id, subject, document, k)
+        vector, candidates = search(self.store, question, class_id, subject, document,
+                                    max(k, self.config.rerank_candidates))
+        return vector, rerank(self.reranker, question, candidates, k)
 
     def retrieve(self, question: str, class_id: int | None = None, subject: str | None = None,
                  document: str | None = None, k: int | None = None) -> list[Hit]:
         """The k chunks given to the LLM, best first."""
         return self.search(question, class_id, subject, document, k)[1]
 
+    def context(self, question: str, class_id: int | None = None, subject: str | None = None,
+                document: str | None = None) -> tuple[list[Hit], list[Hit]]:
+        """Return (vector hits, the context given to the LLM): the final hits, with their
+        neighbouring chunks when neighbour_hits is set."""
+        vector, hits = self.search(question, class_id, subject, document)
+        if self.config.neighbour_hits:
+            if not self.config.exact_search:
+                raise ValueError("neighbour_hits needs exact_search")
+            hits = add_neighbours(self.store, hits, question, self.config.neighbour_hits,
+                                  self.config.neighbour_chars)
+        return vector, hits
+
     def answer_from_materials(self, question: str, class_id: int,
                               subject: str) -> tuple[str, list[dict]]:
         """Return an answer and its sources, or raise OutOfScopeError."""
-        candidates, hits = self.search(question, class_id=class_id, subject=subject)
+        candidates, hits = self.context(question, class_id=class_id, subject=subject)
         if not hits:
             raise OutOfScopeError("No study material for this class and subject")
         threshold = self.config.score_threshold

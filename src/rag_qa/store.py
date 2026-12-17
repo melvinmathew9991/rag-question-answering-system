@@ -10,6 +10,7 @@ import numpy as np
 from rag_qa.chunking import chunk_pages
 from rag_qa.config import Config, DocMeta
 from rag_qa.ingest import EmptyDocumentError, ExtractionError, load_document, make_doc_id
+from rag_qa.keyword import BM25Index
 
 
 class Embedder(Protocol):
@@ -82,6 +83,8 @@ class VectorStore:
             config.collection_name, configuration={"hnsw": {"space": "cosine"}}
         )
         self._snapshot: Snapshot | None = None
+        self._keyword_index: BM25Index | None = None
+        self._neighbours: dict[str, tuple[int | None, int | None]] | None = None
 
     def count(self) -> int:
         return self.collection.count()
@@ -101,6 +104,54 @@ class VectorStore:
                 vectors=vectors / np.where(norms == 0, 1, norms))
         return self._snapshot
 
+    def neighbour_rows(self) -> dict[str, tuple[int | None, int | None]]:
+        """For each chunk id, the snapshot rows of the chunks before and after it in its
+        document (ordered by page, then chunk index). Kept with the snapshot."""
+        if self._neighbours is None:
+            snap = self.snapshot()
+            by_doc: dict[str, list[int]] = {}
+            for row, meta in enumerate(snap.metadatas):
+                by_doc.setdefault(meta["doc_id"], []).append(row)
+            self._neighbours = {}
+            for rows in by_doc.values():
+                rows.sort(key=lambda r: (snap.metadatas[r]["page"],
+                                         snap.metadatas[r]["chunk_index"]))
+                for n, row in enumerate(rows):
+                    self._neighbours[snap.ids[row]] = (rows[n - 1] if n > 0 else None,
+                                                       rows[n + 1] if n + 1 < len(rows) else None)
+        return self._neighbours
+
+    def documents(self) -> list[dict]:
+        """One entry per stored document: its metadata, chunk count and pages."""
+        found: dict[tuple, dict] = {}
+        for meta in self.snapshot().metadatas:
+            key = (meta["document"], meta["class_id"], meta["subject"])
+            entry = found.setdefault(key, {
+                "document": meta["document"], "class_id": meta["class_id"],
+                "subject": meta["subject"], "chapter": meta["chapter"],
+                "chunks": 0, "pages": set()})
+            entry["chunks"] += 1
+            if meta["page"] > 0:
+                entry["pages"].add(meta["page"])
+        return [{**entry, "pages": len(entry["pages"])}
+                for _, entry in sorted(found.items(), key=lambda item: item[0])]
+
+    def delete_document(self, filename: str, class_id: int, subject: str) -> int:
+        """Remove every chunk of one document. Returns how many chunks were removed."""
+        where = {"$and": [{"document": filename}, {"class_id": int(class_id)},
+                          {"subject": subject.strip().lower()}]}
+        removed = len(self.collection.get(where=where, include=[])["ids"])
+        if removed:
+            self._snapshot = self._keyword_index = self._neighbours = None
+            self.collection.delete(where=where)
+        return removed
+
+    def keyword_index(self) -> BM25Index:
+        """A BM25 index over the snapshot's texts, in the same row order."""
+        if self._keyword_index is None:
+            self._keyword_index = BM25Index(self.snapshot().texts)
+        return self._keyword_index
+
     def ingest(self, path: Path, meta: DocMeta, batch_size: int = 128) -> IngestResult:
         """Read, check, chunk, embed and store one file. Problems are returned, not raised."""
         try:
@@ -119,7 +170,7 @@ class VectorStore:
 
         chunks = chunk_pages(pages, self.config.chunk_size, self.config.chunk_overlap)
         subject = meta.subject.strip().lower()
-        self._snapshot = None   # the store is about to change
+        self._snapshot = self._keyword_index = self._neighbours = None   # about to change
         try:
             for start in range(0, len(chunks), batch_size):
                 batch = chunks[start:start + batch_size]

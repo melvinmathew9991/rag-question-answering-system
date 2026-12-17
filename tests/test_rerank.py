@@ -60,7 +60,7 @@ def build(config, store, tmp_path, reranker, *replies, **changes):
 def test_search_without_reranker_returns_one_list(config, store, tmp_path):
     pipeline = build(config, store, tmp_path, None, chunk_size=80, chunk_overlap=0)
     candidates, hits = pipeline.search("liquid pressure depth", 11, "physics", k=3)
-    assert candidates is hits and len(hits) == 3
+    assert candidates == hits and len(hits) == 3
 
 
 def test_reranker_sees_all_candidates_and_top_k_are_kept(config, store, tmp_path):

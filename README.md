@@ -19,6 +19,31 @@ Answers students' questions from their study materials, with the document and pa
 
 The embedding model downloads once, on the first run.
 
+## Run the web app (proof of concept)
+
+A FastAPI backend and a Streamlit page for students and teachers. After steps 1–3 above (the packages in `requirements.txt` include both), open two terminals in the project root with the virtual environment active:
+
+```
+pip install -e .                                   (once: makes the rag_qa package importable)
+uvicorn rag_qa.api:app --port 8000                 (terminal 1: the API)
+streamlit run app/streamlit_app.py                 (terminal 2: the page)
+```
+
+Then open http://localhost:8501. On its first start the API indexes the seven files in `data/` into `chroma_db/` (about 2–3 minutes); later starts reuse the index. Interactive API documentation is at http://localhost:8000/docs.
+
+- **Ask:** choose the class and subject in the sidebar and type a question. The answer shows the status (answered, not covered, or service problem), the documents and pages it is based on, and the model that wrote it.
+- **Study materials:** the indexed files per class and subject; teachers can upload a PDF, DOCX or TXT file (up to 20 MB) with its class, subject and chapter, or remove one.
+
+| Endpoint | What it does |
+|---|---|
+| `GET /health` | Status, number of chunks and documents, answering and fallback model |
+| `POST /ask` | `{"question", "class_id", "subject"}` → answer, sources, status, `answered_by` |
+| `GET /documents` | Indexed documents with class, subject, chapter, chunks and pages |
+| `POST /documents` | Upload a file (form fields `class_id`, `subject`, `chapter`) and index it |
+| `DELETE /documents/{filename}?class_id=&subject=` | Remove a document from the index |
+
+Limits of this proof of concept: one process serves all requests in turn, there is no login, and answers are not streamed (planned for Sprints 5 and 7). Chroma runs embedded in the API process; no Chroma server is started.
+
 ## Use it as a Python package
 
 The notebook is the submitted assignment and is self-contained. The same pipeline is also available as the `rag_qa` package in `src/`; `eval/check_parity.py` confirms that it behaves exactly like the notebook.
@@ -45,7 +70,7 @@ print(pipeline.ask_question("What is the law of conservation of momentum?", 11, 
 
 | Command | What it does |
 |---|---|
-| `pytest` | Offline tests: readers, chunking, storage, filters, refusal paths, providers, notebook and secrets checks |
+| `pytest` | Offline tests: readers, chunking, storage, retrieval, refusal paths, providers, fallback, API and web page, notebook and secrets checks |
 | `ruff check .` | Lint |
 | `python eval/check_parity.py` | Package vs notebook on all labelled questions (offline, fake LLM) |
 | `python eval/run_eval.py --name <run>` | Full evaluation; see `eval/README.md` |
@@ -54,27 +79,31 @@ print(pipeline.ask_question("What is the law of conservation of momentum?", 11, 
 
 The assignment notebook is complete and tagged `v1.0-submission`. Work since then follows `planning/SPRINTS.md`:
 - **Sprint 1 (done):** an evaluation set of 91 labelled questions, a measured baseline and locked targets.
-- **Sprint 2 (nearly done):** the `rag_qa` package, 65 offline tests and CI, plus a local-model option that was evaluated (`eval/results/local_models_dev.md`).
+- **Sprint 2 (done):** the `rag_qa` package, offline tests and CI, a local-model option that was evaluated (`eval/results/local_models_dev.md`), and a full Gemini run confirming the package matches the notebook.
+- **Local-model fallback (built early, off by default):** answers from `llama3.1:8b` when Gemini is unavailable.
+- **Sprint 3 (in progress):** exact search (default); reranking, hybrid search and neighbouring chunks built and measured, all off by default because none improved the `dev` results enough for its cost.
+- **Sprint 5 (proof of concept):** the FastAPI backend and Streamlit page described above.
 
-Progress is recorded in `docs/SPRINT_LOG.md`.
+Where the quality targets stand is in `planning/TARGETS.md`; progress is recorded in `docs/SPRINT_LOG.md`.
 
 ## Contents
 
 | Item | Purpose |
 |---|---|
 | `RAG_QA_System_Melvin_Mathew.ipynb` | Full implementation, tests and explanations |
-| `src/rag_qa/` | The pipeline as a package: `config`, `ingest`, `chunking`, `store`, `retrieve`, `generate`, `pipeline` |
+| `app/` and `src/rag_qa/api.py` | Web app: Streamlit page and FastAPI backend (see "Run the web app") |
+| `src/rag_qa/` | The pipeline as a package: `config`, `ingest`, `chunking`, `store`, `retrieve`, `keyword`, `rerank`, `generate`, `pipeline`, and the HTTP API in `api` |
 | `tests/` | Offline test suite, run by GitHub Actions on every push |
 | `eval/` | Labelled questions, evaluation and parity scripts, results |
 | `pyproject.toml`, `Makefile` | Package definition, lint and test settings |
 | `data/` | Five Class 11 Physics chapters and one Class 8 Science chapter (NCERT), plus revision notes in DOCX |
 | `requirements.txt` | Package versions used |
-| `.env.example` | Template for the API key file |
+| `.env.example` | Template for the API key and the optional settings (model, local fallback, API address) |
 | `get_dataset.py` | Downloads the six NCERT chapters into `data/` and checks each one |
 | `planning/SPRINTS.md`, `planning/TARGETS.md` | Sprint plan, and the locked quality targets |
 | `docs/SPRINT_LOG.md` | What each sprint built, measured and changed |
 
-Generated and private files are not committed: `.env` (your key), `.venv/`, `chroma_db/` (rebuilt on every run) and any ZIP files.
+Generated and private files are not committed: `.env` (your key), `.venv/`, `chroma_db/` (the index: rebuilt by the notebook and by evaluation runs, kept between starts by the web app), files uploaded through the web app (`data/uploads/`) and any ZIP files.
 
 ## Data sources
 

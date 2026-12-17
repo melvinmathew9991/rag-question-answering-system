@@ -1,0 +1,2941 @@
+{
+ "name": "dev_neighbours_5",
+ "created": "2026-12-17T08:39:03+00:00",
+ "git": {
+  "commit": "b8dd7e2",
+  "branch": "sprint-3-reranking",
+  "uncommitted_changes": true
+ },
+ "settings": {
+  "llm_provider": null,
+  "llm_model": null,
+  "judge_provider": null,
+  "judge_model": null,
+  "exact_search": true,
+  "reranker_model": null,
+  "rerank_candidates": null,
+  "rerank_max_length": null,
+  "hybrid_search": false,
+  "hybrid_pool": null,
+  "rrf_k": null,
+  "neighbour_hits": 5,
+  "neighbour_chars": 400,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "chunk_size": 1000,
+  "chunk_overlap": 150,
+  "top_k": 5,
+  "score_threshold": 0.66,
+  "chunks_indexed": 448,
+  "split": "dev",
+  "limit": null,
+  "judge": false,
+  "retrieval_only": true
+ },
+ "summary": {
+  "all": {
+   "questions": 48,
+   "answerable": 36,
+   "retrieval_recall_at_5": 0.972,
+   "retrieval_recall_at_10": 0.972,
+   "retrieval_mrr_at_10": 0.808,
+   "answerable_passing_threshold": 0.972,
+   "context_recall": 0.972,
+   "mean_context_chars": 7011.1,
+   "retrieval_median_s": 0.0205,
+   "blocked_by_threshold_near_miss": 1.0,
+   "blocked_by_threshold_unrelated": 0.8,
+   "blocked_by_threshold_wrong_class": 1.0
+  },
+  "dev": {
+   "questions": 48,
+   "answerable": 36,
+   "retrieval_recall_at_5": 0.972,
+   "retrieval_recall_at_10": 0.972,
+   "retrieval_mrr_at_10": 0.808,
+   "answerable_passing_threshold": 0.972,
+   "context_recall": 0.972,
+   "mean_context_chars": 7011.1,
+   "retrieval_median_s": 0.0205,
+   "blocked_by_threshold_near_miss": 1.0,
+   "blocked_by_threshold_unrelated": 0.8,
+   "blocked_by_threshold_wrong_class": 1.0
+  }
+ },
+ "questions": [
+  {
+   "id": "q001",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What did Galileo observe about objects moving up and down an inclined plane?",
+   "expected": [
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "pages": [
+      2
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.8158,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:2",
+    "physics_11_ch04_laws_of_motion.pdf:2",
+    "physics_11_ch07_gravitation.pdf:2",
+    "physics_11_ch04_laws_of_motion.pdf:2",
+    "physics_11_ch04_laws_of_motion.pdf:3",
+    "physics_11_ch04_laws_of_motion.pdf:3",
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch04_laws_of_motion.pdf:5",
+    "physics_11_ch05_work_energy_power.pdf:4"
+   ],
+   "top_scores": [
+    0.8158,
+    0.6752,
+    0.667,
+    0.664,
+    0.6508,
+    0.6351,
+    0.6243,
+    0.6224,
+    0.588,
+    0.5845
+   ],
+   "context": [
+    "physics_11_ch04_laws_of_motion.pdf:2 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:2",
+    "physics_11_ch04_laws_of_motion.pdf:1 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:2",
+    "physics_11_ch04_laws_of_motion.pdf:2 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:1 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:2",
+    "physics_11_ch07_gravitation.pdf:2 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:2",
+    "physics_11_ch04_laws_of_motion.pdf:3 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:3 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:3",
+    "physics_11_ch04_laws_of_motion.pdf:3 (neighbour)"
+   ],
+   "context_chars": 7533,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0477
+  },
+  {
+   "id": "q003",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How does Newton's second law relate force to momentum?",
+   "expected": [
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "pages": [
+      6,
+      18
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.8546,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:18",
+    "physics_11_ch04_laws_of_motion.pdf:5",
+    "physics_11_ch04_laws_of_motion.pdf:6",
+    "physics_11_ch04_laws_of_motion.pdf:5",
+    "physics_11_ch04_laws_of_motion.pdf:6",
+    "physics_11_ch04_laws_of_motion.pdf:8",
+    "physics_11_ch04_laws_of_motion.pdf:18",
+    "physics_11_ch04_laws_of_motion.pdf:7",
+    "physics_11_ch04_laws_of_motion.pdf:9",
+    "physics_11_ch04_laws_of_motion.pdf:19"
+   ],
+   "top_scores": [
+    0.8546,
+    0.8423,
+    0.8371,
+    0.83,
+    0.8284,
+    0.7828,
+    0.7696,
+    0.767,
+    0.764,
+    0.7627
+   ],
+   "context": [
+    "physics_11_ch04_laws_of_motion.pdf:18 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:18",
+    "physics_11_ch04_laws_of_motion.pdf:18 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:5",
+    "physics_11_ch04_laws_of_motion.pdf:5 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:6 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:6",
+    "physics_11_ch04_laws_of_motion.pdf:5 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:5",
+    "physics_11_ch04_laws_of_motion.pdf:6",
+    "physics_11_ch04_laws_of_motion.pdf:6 (neighbour)"
+   ],
+   "context_chars": 7061,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0172
+  },
+  {
+   "id": "q005",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is impulse?",
+   "expected": [
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "pages": [
+      7,
+      18
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7117,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:7",
+    "physics_11_ch04_laws_of_motion.pdf:18",
+    "physics_11_ch04_laws_of_motion.pdf:8",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch04_laws_of_motion.pdf:9",
+    "physics_11_ch04_laws_of_motion.pdf:20",
+    "physics_11_ch04_laws_of_motion.pdf:12",
+    "physics_11_ch04_laws_of_motion.pdf:13",
+    "physics_11_ch04_laws_of_motion.pdf:5",
+    "physics_11_ch04_laws_of_motion.pdf:5"
+   ],
+   "top_scores": [
+    0.7117,
+    0.7066,
+    0.6618,
+    0.5878,
+    0.587,
+    0.5851,
+    0.5834,
+    0.5822,
+    0.5805,
+    0.5803
+   ],
+   "context": [
+    "physics_11_ch04_laws_of_motion.pdf:7 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:7",
+    "physics_11_ch04_laws_of_motion.pdf:18 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:18",
+    "physics_11_ch04_laws_of_motion.pdf:19 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:8",
+    "physics_11_ch04_laws_of_motion.pdf:8 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:13 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch05_work_energy_power.pdf:13 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:9 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:9",
+    "physics_11_ch04_laws_of_motion.pdf:9 (neighbour)"
+   ],
+   "context_chars": 7217,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0181
+  },
+  {
+   "id": "q007",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "Why does a gun recoil when a bullet is fired?",
+   "expected": [
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "pages": [
+      9
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7494,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:9",
+    "physics_11_ch04_laws_of_motion.pdf:7",
+    "physics_11_ch04_laws_of_motion.pdf:5",
+    "physics_11_ch04_laws_of_motion.pdf:22",
+    "physics_11_ch04_laws_of_motion.pdf:9",
+    "physics_11_ch04_laws_of_motion.pdf:7",
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch09_fluids.pdf:7",
+    "physics_11_ch04_laws_of_motion.pdf:12",
+    "physics_11_ch10_thermal.pdf:1"
+   ],
+   "top_scores": [
+    0.7494,
+    0.6587,
+    0.6352,
+    0.5995,
+    0.5952,
+    0.5838,
+    0.5798,
+    0.5738,
+    0.5721,
+    0.5712
+   ],
+   "context": [
+    "physics_11_ch04_laws_of_motion.pdf:9",
+    "physics_11_ch04_laws_of_motion.pdf:9 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:7 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:7",
+    "physics_11_ch04_laws_of_motion.pdf:7 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:5 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:5",
+    "physics_11_ch04_laws_of_motion.pdf:5 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:21 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:22",
+    "physics_11_ch04_laws_of_motion.pdf:22 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:9 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:9"
+   ],
+   "context_chars": 7507,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0179
+  },
+  {
+   "id": "q009",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How do ball bearings and lubricants reduce friction in machines?",
+   "expected": [
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "pages": [
+      14
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.799,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:14",
+    "physics_11_ch04_laws_of_motion.pdf:14",
+    "physics_11_ch04_laws_of_motion.pdf:14",
+    "physics_11_ch04_laws_of_motion.pdf:12",
+    "physics_11_ch09_fluids.pdf:7",
+    "physics_11_ch04_laws_of_motion.pdf:13",
+    "physics_11_ch04_laws_of_motion.pdf:13",
+    "physics_11_ch04_laws_of_motion.pdf:19",
+    "physics_11_ch04_laws_of_motion.pdf:14",
+    "physics_11_ch04_laws_of_motion.pdf:12"
+   ],
+   "top_scores": [
+    0.799,
+    0.7887,
+    0.7715,
+    0.6556,
+    0.628,
+    0.6243,
+    0.6214,
+    0.6206,
+    0.6203,
+    0.6181
+   ],
+   "context": [
+    "physics_11_ch04_laws_of_motion.pdf:14 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:14",
+    "physics_11_ch04_laws_of_motion.pdf:15 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:13 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:14",
+    "physics_11_ch04_laws_of_motion.pdf:14",
+    "physics_11_ch04_laws_of_motion.pdf:12 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:12",
+    "physics_11_ch04_laws_of_motion.pdf:12 (neighbour)",
+    "physics_11_ch09_fluids.pdf:7 (neighbour)",
+    "physics_11_ch09_fluids.pdf:7",
+    "physics_11_ch09_fluids.pdf:7 (neighbour)"
+   ],
+   "context_chars": 6823,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0206
+  },
+  {
+   "id": "q011",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "Why are roads banked at curves?",
+   "expected": [
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "pages": [
+      15
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7085,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:15",
+    "physics_11_ch04_laws_of_motion.pdf:16",
+    "physics_11_ch04_laws_of_motion.pdf:15",
+    "physics_11_ch04_laws_of_motion.pdf:16",
+    "physics_11_ch04_laws_of_motion.pdf:16",
+    "physics_11_ch09_fluids.pdf:7",
+    "physics_11_ch04_laws_of_motion.pdf:4",
+    "physics_11_ch09_fluids.pdf:8",
+    "physics_11_ch05_work_energy_power.pdf:4",
+    "physics_11_ch07_gravitation.pdf:2"
+   ],
+   "top_scores": [
+    0.7085,
+    0.6716,
+    0.6667,
+    0.6453,
+    0.6223,
+    0.622,
+    0.6076,
+    0.6051,
+    0.6031,
+    0.5936
+   ],
+   "context": [
+    "physics_11_ch04_laws_of_motion.pdf:15 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:15",
+    "physics_11_ch04_laws_of_motion.pdf:16",
+    "physics_11_ch04_laws_of_motion.pdf:15",
+    "physics_11_ch04_laws_of_motion.pdf:16",
+    "physics_11_ch04_laws_of_motion.pdf:16 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:16"
+   ],
+   "context_chars": 5115,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.02
+  },
+  {
+   "id": "q012",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How is work defined in physics?",
+   "expected": [
+    {
+     "document": "physics_11_ch05_work_energy_power.pdf",
+     "pages": [
+      3,
+      4
+     ]
+    }
+   ],
+   "retrieval_rank": 2,
+   "top_score": 0.8005,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch05_work_energy_power.pdf:1",
+    "physics_11_ch05_work_energy_power.pdf:3",
+    "physics_11_ch05_work_energy_power.pdf:4",
+    "physics_11_ch05_work_energy_power.pdf:17",
+    "physics_11_ch05_work_energy_power.pdf:3",
+    "physics_11_ch05_work_energy_power.pdf:16",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch05_work_energy_power.pdf:18",
+    "physics_11_ch05_work_energy_power.pdf:3",
+    "physics_11_ch05_work_energy_power.pdf:8"
+   ],
+   "top_scores": [
+    0.8005,
+    0.7705,
+    0.7576,
+    0.7569,
+    0.7549,
+    0.737,
+    0.7354,
+    0.7321,
+    0.7205,
+    0.718
+   ],
+   "context": [
+    "physics_11_ch05_work_energy_power.pdf:1",
+    "physics_11_ch05_work_energy_power.pdf:1 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:3 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:3",
+    "physics_11_ch05_work_energy_power.pdf:4 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:4",
+    "physics_11_ch05_work_energy_power.pdf:4 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:16 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:17",
+    "physics_11_ch05_work_energy_power.pdf:17 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:3",
+    "physics_11_ch05_work_energy_power.pdf:3 (neighbour)"
+   ],
+   "context_chars": 7235,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0208
+  },
+  {
+   "id": "q014",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the work-energy theorem?",
+   "expected": [
+    {
+     "document": "physics_11_ch05_work_energy_power.pdf",
+     "pages": [
+      3,
+      6,
+      16
+     ]
+    }
+   ],
+   "retrieval_rank": 2,
+   "top_score": 0.7862,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch05_work_energy_power.pdf:12",
+    "physics_11_ch05_work_energy_power.pdf:6",
+    "physics_11_ch05_work_energy_power.pdf:3",
+    "physics_11_ch05_work_energy_power.pdf:7",
+    "physics_11_ch05_work_energy_power.pdf:3",
+    "physics_11_ch05_work_energy_power.pdf:17",
+    "physics_11_ch05_work_energy_power.pdf:6",
+    "physics_11_ch05_work_energy_power.pdf:1",
+    "physics_11_ch05_work_energy_power.pdf:1",
+    "physics_11_ch05_work_energy_power.pdf:3"
+   ],
+   "top_scores": [
+    0.7862,
+    0.7704,
+    0.7604,
+    0.7589,
+    0.7461,
+    0.7453,
+    0.7411,
+    0.7318,
+    0.7303,
+    0.7271
+   ],
+   "context": [
+    "physics_11_ch05_work_energy_power.pdf:12 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:12",
+    "physics_11_ch05_work_energy_power.pdf:12 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:6 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:6",
+    "physics_11_ch05_work_energy_power.pdf:3 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:3",
+    "physics_11_ch05_work_energy_power.pdf:7",
+    "physics_11_ch05_work_energy_power.pdf:7 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:3",
+    "physics_11_ch05_work_energy_power.pdf:3 (neighbour)"
+   ],
+   "context_chars": 6932,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0222
+  },
+  {
+   "id": "q016",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the principle of conservation of mechanical energy?",
+   "expected": [
+    {
+     "document": "physics_11_ch05_work_energy_power.pdf",
+     "pages": [
+      8,
+      16
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.8272,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch05_work_energy_power.pdf:8",
+    "physics_11_ch05_work_energy_power.pdf:8",
+    "physics_11_ch05_work_energy_power.pdf:16",
+    "physics_11_ch05_work_energy_power.pdf:12",
+    "physics_11_ch05_work_energy_power.pdf:9",
+    "physics_11_ch05_work_energy_power.pdf:9",
+    "physics_11_ch04_laws_of_motion.pdf:9",
+    "physics_11_ch07_gravitation.pdf:10",
+    "physics_11_ch09_fluids.pdf:9",
+    "physics_11_ch09_fluids.pdf:19"
+   ],
+   "top_scores": [
+    0.8272,
+    0.8046,
+    0.7836,
+    0.7725,
+    0.7717,
+    0.766,
+    0.7557,
+    0.7513,
+    0.7465,
+    0.7455
+   ],
+   "context": [
+    "physics_11_ch05_work_energy_power.pdf:8 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:8",
+    "physics_11_ch05_work_energy_power.pdf:9 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:8 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:8",
+    "physics_11_ch05_work_energy_power.pdf:16 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:16",
+    "physics_11_ch05_work_energy_power.pdf:16 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:12 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:12",
+    "physics_11_ch05_work_energy_power.pdf:12 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:9",
+    "physics_11_ch05_work_energy_power.pdf:9 (neighbour)"
+   ],
+   "context_chars": 7469,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0202
+  },
+  {
+   "id": "q018",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is power and what is its SI unit?",
+   "expected": [
+    {
+     "document": "physics_11_ch05_work_energy_power.pdf",
+     "pages": [
+      13
+     ]
+    },
+    {
+     "document": "physics_11_notes.docx",
+     "pages": null,
+     "key_phrase": "rate of doing work"
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7745,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch09_fluids.pdf:2",
+    "physics_11_notes.docx:-1",
+    "physics_11_ch10_thermal.pdf:2",
+    "physics_11_notes.docx:-1",
+    "physics_11_ch10_thermal.pdf:7",
+    "physics_11_ch05_work_energy_power.pdf:1",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch10_thermal.pdf:18"
+   ],
+   "top_scores": [
+    0.7745,
+    0.7268,
+    0.6844,
+    0.6552,
+    0.6509,
+    0.6362,
+    0.6309,
+    0.629,
+    0.621,
+    0.6041
+   ],
+   "context": [
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch05_work_energy_power.pdf:14 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:13 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch09_fluids.pdf:2 (neighbour)",
+    "physics_11_ch09_fluids.pdf:2",
+    "physics_11_ch09_fluids.pdf:2 (neighbour)",
+    "physics_11_notes.docx:-1 (neighbour)",
+    "physics_11_notes.docx:-1",
+    "physics_11_ch10_thermal.pdf:1 (neighbour)",
+    "physics_11_ch10_thermal.pdf:2",
+    "physics_11_ch10_thermal.pdf:2 (neighbour)"
+   ],
+   "context_chars": 6596,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.018
+  },
+  {
+   "id": "q020",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "Is linear momentum conserved in every collision?",
+   "expected": [
+    {
+     "document": "physics_11_ch05_work_energy_power.pdf",
+     "pages": [
+      14
+     ]
+    }
+   ],
+   "retrieval_rank": 2,
+   "top_score": 0.8256,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch05_work_energy_power.pdf:15",
+    "physics_11_ch05_work_energy_power.pdf:14",
+    "physics_11_ch04_laws_of_motion.pdf:10",
+    "physics_11_ch05_work_energy_power.pdf:19",
+    "physics_11_ch05_work_energy_power.pdf:17",
+    "physics_11_ch05_work_energy_power.pdf:14",
+    "physics_11_ch05_work_energy_power.pdf:14",
+    "physics_11_ch04_laws_of_motion.pdf:9",
+    "physics_11_ch05_work_energy_power.pdf:16",
+    "physics_11_ch05_work_energy_power.pdf:13"
+   ],
+   "top_scores": [
+    0.8256,
+    0.802,
+    0.7809,
+    0.7797,
+    0.7633,
+    0.7532,
+    0.7443,
+    0.7328,
+    0.7317,
+    0.7283
+   ],
+   "context": [
+    "physics_11_ch05_work_energy_power.pdf:15 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:15",
+    "physics_11_ch05_work_energy_power.pdf:15 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:13 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:14",
+    "physics_11_ch05_work_energy_power.pdf:14 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:9 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:10",
+    "physics_11_ch04_laws_of_motion.pdf:10 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:19 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:19",
+    "physics_11_ch05_work_energy_power.pdf:20 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:17 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:17",
+    "physics_11_ch05_work_energy_power.pdf:18 (neighbour)"
+   ],
+   "context_chars": 8208,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0201
+  },
+  {
+   "id": "q021",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is Kepler's law of areas?",
+   "expected": [
+    {
+     "document": "physics_11_ch07_gravitation.pdf",
+     "pages": [
+      2,
+      3
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.6936,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch07_gravitation.pdf:2",
+    "physics_11_ch07_gravitation.pdf:11",
+    "physics_11_ch07_gravitation.pdf:15",
+    "physics_11_ch07_gravitation.pdf:2",
+    "physics_11_ch04_laws_of_motion.pdf:5",
+    "physics_11_ch04_laws_of_motion.pdf:9",
+    "physics_11_ch07_gravitation.pdf:6",
+    "physics_11_ch04_laws_of_motion.pdf:15",
+    "physics_11_ch04_laws_of_motion.pdf:18",
+    "physics_11_ch07_gravitation.pdf:5"
+   ],
+   "top_scores": [
+    0.6936,
+    0.6674,
+    0.6622,
+    0.6609,
+    0.6397,
+    0.6385,
+    0.6354,
+    0.6344,
+    0.6329,
+    0.6329
+   ],
+   "context": [
+    "physics_11_ch07_gravitation.pdf:2 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:2",
+    "physics_11_ch07_gravitation.pdf:3 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:11 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:11",
+    "physics_11_ch07_gravitation.pdf:11 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:14 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:15",
+    "physics_11_ch07_gravitation.pdf:15 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:1 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:2",
+    "physics_11_ch04_laws_of_motion.pdf:5 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:5",
+    "physics_11_ch04_laws_of_motion.pdf:5 (neighbour)"
+   ],
+   "context_chars": 8282,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0197
+  },
+  {
+   "id": "q023",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is Newton's universal law of gravitation?",
+   "expected": [
+    {
+     "document": "physics_11_ch07_gravitation.pdf",
+     "pages": [
+      4
+     ]
+    }
+   ],
+   "retrieval_rank": null,
+   "top_score": 0.7024,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:6",
+    "physics_11_ch07_gravitation.pdf:5",
+    "physics_11_ch04_laws_of_motion.pdf:5",
+    "physics_11_ch07_gravitation.pdf:15",
+    "physics_11_ch07_gravitation.pdf:6",
+    "physics_11_ch07_gravitation.pdf:7",
+    "physics_11_ch04_laws_of_motion.pdf:5",
+    "physics_11_ch04_laws_of_motion.pdf:3",
+    "physics_11_ch04_laws_of_motion.pdf:18",
+    "physics_11_ch04_laws_of_motion.pdf:11"
+   ],
+   "top_scores": [
+    0.7024,
+    0.6947,
+    0.6899,
+    0.6887,
+    0.687,
+    0.6851,
+    0.6817,
+    0.6811,
+    0.6716,
+    0.6712
+   ],
+   "context": [
+    "physics_11_ch04_laws_of_motion.pdf:6 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:6",
+    "physics_11_ch04_laws_of_motion.pdf:6 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:5 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:5",
+    "physics_11_ch07_gravitation.pdf:5 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:5 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:5",
+    "physics_11_ch04_laws_of_motion.pdf:5 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:14 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:15",
+    "physics_11_ch07_gravitation.pdf:15 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:6 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:6",
+    "physics_11_ch07_gravitation.pdf:6 (neighbour)"
+   ],
+   "context_chars": 8813,
+   "context_has_answer": false,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.023
+  },
+  {
+   "id": "q025",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How does the acceleration due to gravity change with height above the Earth?",
+   "expected": [
+    {
+     "document": "physics_11_ch07_gravitation.pdf",
+     "pages": [
+      7
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7447,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch07_gravitation.pdf:7",
+    "physics_11_ch07_gravitation.pdf:7",
+    "physics_11_ch05_work_energy_power.pdf:7",
+    "physics_11_ch07_gravitation.pdf:6",
+    "physics_11_ch05_work_energy_power.pdf:19",
+    "physics_11_ch05_work_energy_power.pdf:7",
+    "physics_11_ch07_gravitation.pdf:15",
+    "physics_11_notes.docx:-1",
+    "physics_11_ch04_laws_of_motion.pdf:4",
+    "physics_11_ch04_laws_of_motion.pdf:17"
+   ],
+   "top_scores": [
+    0.7447,
+    0.7278,
+    0.7146,
+    0.7043,
+    0.6952,
+    0.6919,
+    0.6881,
+    0.6845,
+    0.6842,
+    0.6746
+   ],
+   "context": [
+    "physics_11_ch07_gravitation.pdf:7",
+    "physics_11_ch07_gravitation.pdf:7 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:6 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:7",
+    "physics_11_ch05_work_energy_power.pdf:7 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:7",
+    "physics_11_ch05_work_energy_power.pdf:7 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:6 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:6",
+    "physics_11_ch05_work_energy_power.pdf:19 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:19",
+    "physics_11_ch05_work_energy_power.pdf:19 (neighbour)"
+   ],
+   "context_chars": 7659,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0223
+  },
+  {
+   "id": "q027",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the gravitational potential energy of two masses?",
+   "expected": [
+    {
+     "document": "physics_11_ch07_gravitation.pdf",
+     "pages": [
+      8,
+      9
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.8055,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch07_gravitation.pdf:9",
+    "physics_11_ch07_gravitation.pdf:9",
+    "physics_11_ch07_gravitation.pdf:17",
+    "physics_11_ch07_gravitation.pdf:9",
+    "physics_11_ch07_gravitation.pdf:15",
+    "physics_11_ch07_gravitation.pdf:15",
+    "physics_11_ch05_work_energy_power.pdf:7",
+    "physics_11_ch05_work_energy_power.pdf:16",
+    "physics_11_ch07_gravitation.pdf:9",
+    "physics_11_ch05_work_energy_power.pdf:7"
+   ],
+   "top_scores": [
+    0.8055,
+    0.7592,
+    0.7333,
+    0.7318,
+    0.724,
+    0.7192,
+    0.7133,
+    0.7061,
+    0.7057,
+    0.7035
+   ],
+   "context": [
+    "physics_11_ch07_gravitation.pdf:9",
+    "physics_11_ch07_gravitation.pdf:8 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:9",
+    "physics_11_ch07_gravitation.pdf:17 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:17",
+    "physics_11_ch07_gravitation.pdf:9",
+    "physics_11_ch07_gravitation.pdf:9 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:14 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:15",
+    "physics_11_ch07_gravitation.pdf:15 (neighbour)"
+   ],
+   "context_chars": 6616,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0192
+  },
+  {
+   "id": "q029",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "Why does an astronaut in a satellite feel weightless?",
+   "expected": [
+    {
+     "document": "physics_11_ch07_gravitation.pdf",
+     "pages": [
+      15
+     ]
+    },
+    {
+     "document": "physics_11_notes.docx",
+     "pages": null
+    }
+   ],
+   "retrieval_rank": 3,
+   "top_score": 0.6603,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:4",
+    "physics_11_ch07_gravitation.pdf:12",
+    "physics_11_notes.docx:-1",
+    "physics_11_ch07_gravitation.pdf:11",
+    "physics_11_ch07_gravitation.pdf:12",
+    "physics_11_ch07_gravitation.pdf:15",
+    "physics_11_ch05_work_energy_power.pdf:4",
+    "physics_11_ch07_gravitation.pdf:17",
+    "physics_11_ch07_gravitation.pdf:17",
+    "physics_11_ch04_laws_of_motion.pdf:3"
+   ],
+   "top_scores": [
+    0.6603,
+    0.647,
+    0.6408,
+    0.6376,
+    0.6372,
+    0.6232,
+    0.6093,
+    0.6067,
+    0.6055,
+    0.6008
+   ],
+   "context": [
+    "physics_11_ch04_laws_of_motion.pdf:4 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:4",
+    "physics_11_ch04_laws_of_motion.pdf:5 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:12",
+    "physics_11_ch07_gravitation.pdf:13 (neighbour)",
+    "physics_11_notes.docx:-1",
+    "physics_11_notes.docx:-1 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:11 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:11",
+    "physics_11_ch07_gravitation.pdf:11 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:12 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:12"
+   ],
+   "context_chars": 6396,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0199
+  },
+  {
+   "id": "q031",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the SI unit of pressure?",
+   "expected": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "pages": [
+      2
+     ]
+    },
+    {
+     "document": "physics_11_notes.docx",
+     "pages": null
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.8243,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:2",
+    "physics_11_notes.docx:-1",
+    "physics_11_ch09_fluids.pdf:19",
+    "physics_11_ch10_thermal.pdf:7",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch09_fluids.pdf:12",
+    "physics_11_ch09_fluids.pdf:2",
+    "physics_11_ch09_fluids.pdf:2",
+    "physics_11_ch09_fluids.pdf:4",
+    "physics_11_ch10_thermal.pdf:2"
+   ],
+   "top_scores": [
+    0.8243,
+    0.7738,
+    0.7478,
+    0.701,
+    0.6747,
+    0.6728,
+    0.6725,
+    0.6692,
+    0.666,
+    0.6582
+   ],
+   "context": [
+    "physics_11_ch09_fluids.pdf:2 (neighbour)",
+    "physics_11_ch09_fluids.pdf:2",
+    "physics_11_ch09_fluids.pdf:2 (neighbour)",
+    "physics_11_notes.docx:-1 (neighbour)",
+    "physics_11_notes.docx:-1",
+    "physics_11_ch09_fluids.pdf:18 (neighbour)",
+    "physics_11_ch09_fluids.pdf:19",
+    "physics_11_ch09_fluids.pdf:19 (neighbour)",
+    "physics_11_ch10_thermal.pdf:7 (neighbour)",
+    "physics_11_ch10_thermal.pdf:7",
+    "physics_11_ch10_thermal.pdf:7 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:13 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch05_work_energy_power.pdf:14 (neighbour)"
+   ],
+   "context_chars": 7405,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0228
+  },
+  {
+   "id": "q033",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is gauge pressure?",
+   "expected": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "pages": [
+      4
+     ]
+    }
+   ],
+   "retrieval_rank": 3,
+   "top_score": 0.7221,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:20",
+    "physics_11_ch09_fluids.pdf:6",
+    "physics_11_ch09_fluids.pdf:4",
+    "physics_11_ch09_fluids.pdf:5",
+    "physics_11_ch09_fluids.pdf:4",
+    "physics_11_notes.docx:-1",
+    "physics_11_ch09_fluids.pdf:5",
+    "physics_11_ch10_thermal.pdf:1",
+    "physics_11_ch09_fluids.pdf:19",
+    "physics_11_ch09_fluids.pdf:5"
+   ],
+   "top_scores": [
+    0.7221,
+    0.688,
+    0.6667,
+    0.6578,
+    0.6504,
+    0.6488,
+    0.643,
+    0.6414,
+    0.6405,
+    0.6384
+   ],
+   "context": [
+    "physics_11_ch09_fluids.pdf:19 (neighbour)",
+    "physics_11_ch09_fluids.pdf:20",
+    "physics_11_ch09_fluids.pdf:20 (neighbour)",
+    "physics_11_ch09_fluids.pdf:5 (neighbour)",
+    "physics_11_ch09_fluids.pdf:6",
+    "physics_11_ch09_fluids.pdf:6 (neighbour)",
+    "physics_11_ch09_fluids.pdf:4 (neighbour)",
+    "physics_11_ch09_fluids.pdf:4",
+    "physics_11_ch09_fluids.pdf:4 (neighbour)",
+    "physics_11_ch09_fluids.pdf:5 (neighbour)",
+    "physics_11_ch09_fluids.pdf:5",
+    "physics_11_ch09_fluids.pdf:3 (neighbour)",
+    "physics_11_ch09_fluids.pdf:4"
+   ],
+   "context_chars": 7841,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0229
+  },
+  {
+   "id": "q035",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How do hydraulic machines multiply force?",
+   "expected": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "pages": [
+      6,
+      7
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7472,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:7",
+    "physics_11_ch09_fluids.pdf:6",
+    "physics_11_ch09_fluids.pdf:6",
+    "physics_11_ch09_fluids.pdf:6",
+    "physics_11_ch09_fluids.pdf:6",
+    "physics_11_ch09_fluids.pdf:2",
+    "physics_11_ch09_fluids.pdf:7",
+    "physics_11_ch04_laws_of_motion.pdf:11",
+    "physics_11_ch07_gravitation.pdf:5",
+    "physics_11_ch05_work_energy_power.pdf:3"
+   ],
+   "top_scores": [
+    0.7472,
+    0.7351,
+    0.707,
+    0.6965,
+    0.6822,
+    0.677,
+    0.6663,
+    0.6595,
+    0.659,
+    0.6557
+   ],
+   "context": [
+    "physics_11_ch09_fluids.pdf:7 (neighbour)",
+    "physics_11_ch09_fluids.pdf:7",
+    "physics_11_ch09_fluids.pdf:7 (neighbour)",
+    "physics_11_ch09_fluids.pdf:6",
+    "physics_11_ch09_fluids.pdf:6",
+    "physics_11_ch09_fluids.pdf:6",
+    "physics_11_ch09_fluids.pdf:5 (neighbour)",
+    "physics_11_ch09_fluids.pdf:6"
+   ],
+   "context_chars": 5694,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0216
+  },
+  {
+   "id": "q037",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What does the equation of continuity state?",
+   "expected": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "pages": [
+      8
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.6856,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:8",
+    "physics_11_ch10_thermal.pdf:10",
+    "physics_11_ch09_fluids.pdf:8",
+    "physics_11_ch10_thermal.pdf:9",
+    "physics_11_ch09_fluids.pdf:9",
+    "physics_11_ch05_work_energy_power.pdf:8",
+    "physics_11_ch09_fluids.pdf:8",
+    "physics_11_ch10_thermal.pdf:13",
+    "physics_11_ch10_thermal.pdf:10",
+    "physics_11_ch09_fluids.pdf:19"
+   ],
+   "top_scores": [
+    0.6856,
+    0.6791,
+    0.6789,
+    0.674,
+    0.6724,
+    0.6685,
+    0.6646,
+    0.662,
+    0.6608,
+    0.6602
+   ],
+   "context": [
+    "physics_11_ch09_fluids.pdf:8 (neighbour)",
+    "physics_11_ch09_fluids.pdf:8",
+    "physics_11_ch09_fluids.pdf:8 (neighbour)",
+    "physics_11_ch10_thermal.pdf:10 (neighbour)",
+    "physics_11_ch10_thermal.pdf:10",
+    "physics_11_ch10_thermal.pdf:10 (neighbour)",
+    "physics_11_ch09_fluids.pdf:8 (neighbour)",
+    "physics_11_ch09_fluids.pdf:8",
+    "physics_11_ch09_fluids.pdf:9 (neighbour)",
+    "physics_11_ch10_thermal.pdf:9 (neighbour)",
+    "physics_11_ch10_thermal.pdf:9",
+    "physics_11_ch10_thermal.pdf:9 (neighbour)",
+    "physics_11_ch09_fluids.pdf:9",
+    "physics_11_ch09_fluids.pdf:9 (neighbour)"
+   ],
+   "context_chars": 8256,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0178
+  },
+  {
+   "id": "q039",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is dynamic lift?",
+   "expected": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "pages": [
+      10
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7708,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch09_fluids.pdf:6",
+    "physics_11_ch09_fluids.pdf:6",
+    "physics_11_ch09_fluids.pdf:6",
+    "physics_11_ch04_laws_of_motion.pdf:21",
+    "physics_11_ch05_work_energy_power.pdf:14"
+   ],
+   "top_scores": [
+    0.7708,
+    0.6584,
+    0.6478,
+    0.6388,
+    0.6002,
+    0.588,
+    0.5753,
+    0.5737,
+    0.5735,
+    0.569
+   ],
+   "context": [
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch09_fluids.pdf:9 (neighbour)",
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch09_fluids.pdf:11 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:12 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch05_work_energy_power.pdf:13 (neighbour)"
+   ],
+   "context_chars": 5989,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0217
+  },
+  {
+   "id": "q041",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the angle of contact?",
+   "expected": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "pages": [
+      16
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7647,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch09_fluids.pdf:17",
+    "physics_11_ch04_laws_of_motion.pdf:11",
+    "physics_11_ch05_work_energy_power.pdf:16",
+    "physics_11_ch04_laws_of_motion.pdf:19",
+    "physics_11_ch04_laws_of_motion.pdf:13",
+    "physics_11_ch09_fluids.pdf:15",
+    "physics_11_ch09_fluids.pdf:19",
+    "physics_11_ch09_fluids.pdf:16"
+   ],
+   "top_scores": [
+    0.7647,
+    0.7421,
+    0.705,
+    0.6874,
+    0.6671,
+    0.666,
+    0.6505,
+    0.6459,
+    0.6396,
+    0.6379
+   ],
+   "context": [
+    "physics_11_ch09_fluids.pdf:16 (neighbour)",
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch09_fluids.pdf:16 (neighbour)",
+    "physics_11_ch09_fluids.pdf:17",
+    "physics_11_ch09_fluids.pdf:17 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:11 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:11",
+    "physics_11_ch04_laws_of_motion.pdf:11 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:15 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:16",
+    "physics_11_ch05_work_energy_power.pdf:16 (neighbour)"
+   ],
+   "context_chars": 7062,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0232
+  },
+  {
+   "id": "q043",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How do soaps and detergents help in washing clothes?",
+   "expected": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "pages": [
+      17
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.6112,
+   "passes_threshold": false,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:17",
+    "physics_11_ch10_thermal.pdf:17",
+    "physics_11_ch10_thermal.pdf:17",
+    "physics_11_ch09_fluids.pdf:15",
+    "physics_11_ch09_fluids.pdf:11",
+    "physics_11_ch10_thermal.pdf:17",
+    "physics_11_ch04_laws_of_motion.pdf:14",
+    "physics_11_ch09_fluids.pdf:14",
+    "physics_11_ch09_fluids.pdf:17",
+    "physics_11_ch09_fluids.pdf:22"
+   ],
+   "top_scores": [
+    0.6112,
+    0.5421,
+    0.5368,
+    0.5241,
+    0.5172,
+    0.5094,
+    0.508,
+    0.5049,
+    0.5021,
+    0.4998
+   ],
+   "context": [
+    "physics_11_ch09_fluids.pdf:16 (neighbour)",
+    "physics_11_ch09_fluids.pdf:17",
+    "physics_11_ch09_fluids.pdf:17 (neighbour)",
+    "physics_11_ch10_thermal.pdf:17",
+    "physics_11_ch10_thermal.pdf:17 (neighbour)",
+    "physics_11_ch10_thermal.pdf:17 (neighbour)",
+    "physics_11_ch10_thermal.pdf:17",
+    "physics_11_ch09_fluids.pdf:15 (neighbour)",
+    "physics_11_ch09_fluids.pdf:15",
+    "physics_11_ch09_fluids.pdf:15 (neighbour)",
+    "physics_11_ch09_fluids.pdf:11 (neighbour)",
+    "physics_11_ch09_fluids.pdf:11",
+    "physics_11_ch09_fluids.pdf:12 (neighbour)"
+   ],
+   "context_chars": 7474,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0213
+  },
+  {
+   "id": "q044",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is heat?",
+   "expected": [
+    {
+     "document": "physics_11_ch10_thermal.pdf",
+     "pages": [
+      2
+     ]
+    }
+   ],
+   "retrieval_rank": 3,
+   "top_score": 0.752,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch10_thermal.pdf:1",
+    "physics_11_ch10_thermal.pdf:1",
+    "physics_11_ch10_thermal.pdf:2",
+    "physics_11_ch10_thermal.pdf:20",
+    "physics_11_ch10_thermal.pdf:13",
+    "physics_11_ch10_thermal.pdf:17",
+    "physics_11_ch10_thermal.pdf:8",
+    "physics_11_ch10_thermal.pdf:21",
+    "physics_11_ch10_thermal.pdf:12",
+    "physics_11_ch10_thermal.pdf:18"
+   ],
+   "top_scores": [
+    0.752,
+    0.7502,
+    0.7337,
+    0.7063,
+    0.6956,
+    0.6942,
+    0.6836,
+    0.6768,
+    0.6732,
+    0.6685
+   ],
+   "context": [
+    "physics_11_ch10_thermal.pdf:1",
+    "physics_11_ch10_thermal.pdf:1",
+    "physics_11_ch10_thermal.pdf:1 (neighbour)",
+    "physics_11_ch10_thermal.pdf:2",
+    "physics_11_ch10_thermal.pdf:2 (neighbour)",
+    "physics_11_ch10_thermal.pdf:19 (neighbour)",
+    "physics_11_ch10_thermal.pdf:20",
+    "physics_11_ch10_thermal.pdf:20 (neighbour)",
+    "physics_11_ch10_thermal.pdf:13 (neighbour)",
+    "physics_11_ch10_thermal.pdf:13",
+    "physics_11_ch10_thermal.pdf:13 (neighbour)"
+   ],
+   "context_chars": 6793,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0226
+  },
+  {
+   "id": "q046",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What are the ice point and steam point on the Fahrenheit scale?",
+   "expected": [
+    {
+     "document": "physics_11_ch10_thermal.pdf",
+     "pages": [
+      2
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.8454,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch10_thermal.pdf:2",
+    "physics_11_ch10_thermal.pdf:2",
+    "physics_11_ch10_thermal.pdf:22",
+    "physics_11_ch10_thermal.pdf:12",
+    "physics_11_ch10_thermal.pdf:22",
+    "physics_11_ch10_thermal.pdf:22",
+    "physics_11_ch10_thermal.pdf:20",
+    "physics_11_ch10_thermal.pdf:3",
+    "physics_11_ch10_thermal.pdf:13",
+    "physics_11_ch10_thermal.pdf:13"
+   ],
+   "top_scores": [
+    0.8454,
+    0.7226,
+    0.7005,
+    0.687,
+    0.6789,
+    0.6774,
+    0.6655,
+    0.6637,
+    0.6629,
+    0.6591
+   ],
+   "context": [
+    "physics_11_ch10_thermal.pdf:2",
+    "physics_11_ch10_thermal.pdf:2 (neighbour)",
+    "physics_11_ch10_thermal.pdf:2 (neighbour)",
+    "physics_11_ch10_thermal.pdf:2",
+    "physics_11_ch10_thermal.pdf:22 (neighbour)",
+    "physics_11_ch10_thermal.pdf:22",
+    "physics_11_ch10_thermal.pdf:23 (neighbour)",
+    "physics_11_ch10_thermal.pdf:12 (neighbour)",
+    "physics_11_ch10_thermal.pdf:12",
+    "physics_11_ch10_thermal.pdf:12 (neighbour)",
+    "physics_11_ch10_thermal.pdf:21 (neighbour)",
+    "physics_11_ch10_thermal.pdf:22",
+    "physics_11_ch10_thermal.pdf:22 (neighbour)"
+   ],
+   "context_chars": 7457,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0248
+  },
+  {
+   "id": "q048",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "Why is the thermal expansion of water called anomalous?",
+   "expected": [
+    {
+     "document": "physics_11_ch10_thermal.pdf",
+     "pages": [
+      5
+     ]
+    }
+   ],
+   "retrieval_rank": 4,
+   "top_score": 0.7427,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch10_thermal.pdf:4",
+    "physics_11_ch10_thermal.pdf:6",
+    "physics_11_ch10_thermal.pdf:4",
+    "physics_11_ch10_thermal.pdf:5",
+    "physics_11_ch10_thermal.pdf:4",
+    "physics_11_ch10_thermal.pdf:2",
+    "physics_11_ch10_thermal.pdf:11",
+    "physics_11_ch10_thermal.pdf:5",
+    "physics_11_ch10_thermal.pdf:2",
+    "physics_11_ch10_thermal.pdf:22"
+   ],
+   "top_scores": [
+    0.7427,
+    0.7057,
+    0.7021,
+    0.7008,
+    0.6894,
+    0.6833,
+    0.6822,
+    0.6761,
+    0.6732,
+    0.6681
+   ],
+   "context": [
+    "physics_11_ch10_thermal.pdf:3 (neighbour)",
+    "physics_11_ch10_thermal.pdf:4",
+    "physics_11_ch10_thermal.pdf:6",
+    "physics_11_ch10_thermal.pdf:6 (neighbour)",
+    "physics_11_ch10_thermal.pdf:4",
+    "physics_11_ch10_thermal.pdf:5 (neighbour)",
+    "physics_11_ch10_thermal.pdf:5 (neighbour)",
+    "physics_11_ch10_thermal.pdf:5",
+    "physics_11_ch10_thermal.pdf:4"
+   ],
+   "context_chars": 5712,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0208
+  },
+  {
+   "id": "q050",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the latent heat of fusion?",
+   "expected": [
+    {
+     "document": "physics_11_ch10_thermal.pdf",
+     "pages": [
+      12
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7848,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch10_thermal.pdf:12",
+    "physics_11_ch10_thermal.pdf:21",
+    "physics_11_ch10_thermal.pdf:12",
+    "physics_11_ch10_thermal.pdf:12",
+    "physics_11_ch10_thermal.pdf:13",
+    "physics_11_ch10_thermal.pdf:11",
+    "physics_11_ch10_thermal.pdf:18",
+    "physics_11_ch10_thermal.pdf:24",
+    "physics_11_ch10_thermal.pdf:15",
+    "physics_11_ch10_thermal.pdf:18"
+   ],
+   "top_scores": [
+    0.7848,
+    0.7419,
+    0.7174,
+    0.6728,
+    0.6631,
+    0.6616,
+    0.655,
+    0.6521,
+    0.6407,
+    0.6349
+   ],
+   "context": [
+    "physics_11_ch10_thermal.pdf:11 (neighbour)",
+    "physics_11_ch10_thermal.pdf:12",
+    "physics_11_ch10_thermal.pdf:20 (neighbour)",
+    "physics_11_ch10_thermal.pdf:21",
+    "physics_11_ch10_thermal.pdf:21 (neighbour)",
+    "physics_11_ch10_thermal.pdf:12",
+    "physics_11_ch10_thermal.pdf:12",
+    "physics_11_ch10_thermal.pdf:13",
+    "physics_11_ch10_thermal.pdf:13 (neighbour)"
+   ],
+   "context_chars": 6198,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0203
+  },
+  {
+   "id": "q052",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "Why does food cook faster in a pressure cooker?",
+   "expected": [
+    {
+     "document": "physics_11_ch10_thermal.pdf",
+     "pages": [
+      11
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.732,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch10_thermal.pdf:11",
+    "physics_11_ch10_thermal.pdf:14",
+    "physics_11_ch10_thermal.pdf:16",
+    "physics_11_ch10_thermal.pdf:11",
+    "physics_11_ch10_thermal.pdf:20",
+    "physics_11_ch10_thermal.pdf:12",
+    "physics_11_ch09_fluids.pdf:17",
+    "physics_11_ch09_fluids.pdf:11",
+    "physics_11_ch10_thermal.pdf:7",
+    "physics_11_ch10_thermal.pdf:8"
+   ],
+   "top_scores": [
+    0.732,
+    0.5935,
+    0.5908,
+    0.5894,
+    0.5888,
+    0.5829,
+    0.5809,
+    0.5797,
+    0.5781,
+    0.5742
+   ],
+   "context": [
+    "physics_11_ch10_thermal.pdf:11",
+    "physics_11_ch10_thermal.pdf:11 (neighbour)",
+    "physics_11_ch10_thermal.pdf:14 (neighbour)",
+    "physics_11_ch10_thermal.pdf:14",
+    "physics_11_ch10_thermal.pdf:14 (neighbour)",
+    "physics_11_ch10_thermal.pdf:16 (neighbour)",
+    "physics_11_ch10_thermal.pdf:16",
+    "physics_11_ch10_thermal.pdf:16 (neighbour)",
+    "physics_11_ch10_thermal.pdf:10 (neighbour)",
+    "physics_11_ch10_thermal.pdf:11",
+    "physics_11_ch10_thermal.pdf:19 (neighbour)",
+    "physics_11_ch10_thermal.pdf:20",
+    "physics_11_ch10_thermal.pdf:20 (neighbour)"
+   ],
+   "context_chars": 7620,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.022
+  },
+  {
+   "id": "q054",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How is a sea breeze formed?",
+   "expected": [
+    {
+     "document": "physics_11_ch10_thermal.pdf",
+     "pages": [
+      16
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7666,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch10_thermal.pdf:16",
+    "physics_11_ch10_thermal.pdf:16",
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch09_fluids.pdf:20",
+    "physics_11_ch09_fluids.pdf:17",
+    "physics_11_ch10_thermal.pdf:16",
+    "physics_11_ch10_thermal.pdf:17",
+    "physics_11_ch09_fluids.pdf:8",
+    "physics_11_ch07_gravitation.pdf:6"
+   ],
+   "top_scores": [
+    0.7666,
+    0.6606,
+    0.6359,
+    0.6187,
+    0.6177,
+    0.6169,
+    0.6141,
+    0.6136,
+    0.6133,
+    0.6116
+   ],
+   "context": [
+    "physics_11_ch10_thermal.pdf:16 (neighbour)",
+    "physics_11_ch10_thermal.pdf:16",
+    "physics_11_ch10_thermal.pdf:16",
+    "physics_11_ch10_thermal.pdf:17 (neighbour)",
+    "physics_11_ch09_fluids.pdf:16 (neighbour)",
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch09_fluids.pdf:17 (neighbour)",
+    "physics_11_ch09_fluids.pdf:20 (neighbour)",
+    "physics_11_ch09_fluids.pdf:20",
+    "physics_11_ch09_fluids.pdf:21 (neighbour)"
+   ],
+   "context_chars": 5378,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0174
+  },
+  {
+   "id": "q056",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 8,
+   "subject": "science",
+   "question": "How is pressure related to force and area?",
+   "expected": [
+    {
+     "document": "science_08_pressure.pdf",
+     "pages": [
+      2
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7821,
+   "passes_threshold": true,
+   "top_hits": [
+    "science_08_pressure.pdf:2",
+    "science_08_pressure.pdf:3",
+    "science_08_pressure.pdf:3",
+    "science_08_pressure.pdf:4",
+    "science_08_pressure.pdf:8",
+    "science_08_pressure.pdf:16",
+    "science_08_pressure.pdf:7",
+    "science_08_pressure.pdf:10",
+    "science_08_pressure.pdf:2",
+    "science_08_pressure.pdf:8"
+   ],
+   "top_scores": [
+    0.7821,
+    0.7011,
+    0.6938,
+    0.6803,
+    0.6693,
+    0.6534,
+    0.651,
+    0.6492,
+    0.6443,
+    0.6366
+   ],
+   "context": [
+    "science_08_pressure.pdf:2 (neighbour)",
+    "science_08_pressure.pdf:2",
+    "science_08_pressure.pdf:3",
+    "science_08_pressure.pdf:3",
+    "science_08_pressure.pdf:4",
+    "science_08_pressure.pdf:4 (neighbour)",
+    "science_08_pressure.pdf:8 (neighbour)",
+    "science_08_pressure.pdf:8",
+    "science_08_pressure.pdf:8 (neighbour)"
+   ],
+   "context_chars": 5713,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0219
+  },
+  {
+   "id": "q058",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 8,
+   "subject": "science",
+   "question": "Why is the base of a dam broader than its top?",
+   "expected": [
+    {
+     "document": "science_08_pressure.pdf",
+     "pages": [
+      6
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7482,
+   "passes_threshold": true,
+   "top_hits": [
+    "science_08_pressure.pdf:6",
+    "science_08_pressure.pdf:4",
+    "science_08_pressure.pdf:16",
+    "science_08_pressure.pdf:6",
+    "science_08_pressure.pdf:4",
+    "science_08_pressure.pdf:11",
+    "science_08_pressure.pdf:5",
+    "science_08_pressure.pdf:5",
+    "science_08_pressure.pdf:2",
+    "science_08_pressure.pdf:5"
+   ],
+   "top_scores": [
+    0.7482,
+    0.6223,
+    0.6123,
+    0.6028,
+    0.5973,
+    0.597,
+    0.591,
+    0.5835,
+    0.5807,
+    0.5801
+   ],
+   "context": [
+    "science_08_pressure.pdf:6",
+    "science_08_pressure.pdf:6 (neighbour)",
+    "science_08_pressure.pdf:4 (neighbour)",
+    "science_08_pressure.pdf:4",
+    "science_08_pressure.pdf:5 (neighbour)",
+    "science_08_pressure.pdf:15 (neighbour)",
+    "science_08_pressure.pdf:16",
+    "science_08_pressure.pdf:16 (neighbour)",
+    "science_08_pressure.pdf:5 (neighbour)",
+    "science_08_pressure.pdf:6",
+    "science_08_pressure.pdf:3 (neighbour)",
+    "science_08_pressure.pdf:4"
+   ],
+   "context_chars": 6681,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0174
+  },
+  {
+   "id": "q060",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 8,
+   "subject": "science",
+   "question": "Why can high-speed winds blow away the roofs of houses?",
+   "expected": [
+    {
+     "document": "science_08_pressure.pdf",
+     "pages": [
+      11
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.8455,
+   "passes_threshold": true,
+   "top_hits": [
+    "science_08_pressure.pdf:11",
+    "science_08_pressure.pdf:10",
+    "science_08_pressure.pdf:11",
+    "science_08_pressure.pdf:11",
+    "science_08_pressure.pdf:13",
+    "science_08_pressure.pdf:15",
+    "science_08_pressure.pdf:13",
+    "science_08_pressure.pdf:14",
+    "science_08_pressure.pdf:1",
+    "science_08_pressure.pdf:12"
+   ],
+   "top_scores": [
+    0.8455,
+    0.7276,
+    0.6844,
+    0.672,
+    0.6712,
+    0.6649,
+    0.6524,
+    0.6481,
+    0.6419,
+    0.6375
+   ],
+   "context": [
+    "science_08_pressure.pdf:10 (neighbour)",
+    "science_08_pressure.pdf:11",
+    "science_08_pressure.pdf:9 (neighbour)",
+    "science_08_pressure.pdf:10",
+    "science_08_pressure.pdf:11",
+    "science_08_pressure.pdf:11",
+    "science_08_pressure.pdf:12 (neighbour)",
+    "science_08_pressure.pdf:13 (neighbour)",
+    "science_08_pressure.pdf:13",
+    "science_08_pressure.pdf:14 (neighbour)"
+   ],
+   "context_chars": 5465,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0224
+  },
+  {
+   "id": "q062",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 8,
+   "subject": "science",
+   "question": "What is a cyclone?",
+   "expected": [
+    {
+     "document": "science_08_pressure.pdf",
+     "pages": [
+      13
+     ]
+    }
+   ],
+   "retrieval_rank": 3,
+   "top_score": 0.709,
+   "passes_threshold": true,
+   "top_hits": [
+    "science_08_pressure.pdf:14",
+    "science_08_pressure.pdf:14",
+    "science_08_pressure.pdf:13",
+    "science_08_pressure.pdf:13",
+    "science_08_pressure.pdf:18",
+    "science_08_pressure.pdf:1",
+    "science_08_pressure.pdf:13",
+    "science_08_pressure.pdf:16",
+    "science_08_pressure.pdf:2",
+    "science_08_pressure.pdf:11"
+   ],
+   "top_scores": [
+    0.709,
+    0.6991,
+    0.6923,
+    0.6782,
+    0.6667,
+    0.6589,
+    0.6571,
+    0.6402,
+    0.6206,
+    0.6018
+   ],
+   "context": [
+    "science_08_pressure.pdf:14",
+    "science_08_pressure.pdf:14",
+    "science_08_pressure.pdf:14 (neighbour)",
+    "science_08_pressure.pdf:13",
+    "science_08_pressure.pdf:13 (neighbour)",
+    "science_08_pressure.pdf:13",
+    "science_08_pressure.pdf:17 (neighbour)",
+    "science_08_pressure.pdf:18"
+   ],
+   "context_chars": 5187,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0146
+  },
+  {
+   "id": "q064",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 8,
+   "subject": "science",
+   "question": "How can people protect themselves during cyclones?",
+   "expected": [
+    {
+     "document": "science_08_pressure.pdf",
+     "pages": [
+      14
+     ]
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.8125,
+   "passes_threshold": true,
+   "top_hits": [
+    "science_08_pressure.pdf:14",
+    "science_08_pressure.pdf:14",
+    "science_08_pressure.pdf:1",
+    "science_08_pressure.pdf:16",
+    "science_08_pressure.pdf:18",
+    "science_08_pressure.pdf:12",
+    "science_08_pressure.pdf:2",
+    "science_08_pressure.pdf:15",
+    "science_08_pressure.pdf:13",
+    "science_08_pressure.pdf:13"
+   ],
+   "top_scores": [
+    0.8125,
+    0.697,
+    0.6792,
+    0.6761,
+    0.6707,
+    0.659,
+    0.6478,
+    0.6368,
+    0.6346,
+    0.6325
+   ],
+   "context": [
+    "science_08_pressure.pdf:14",
+    "science_08_pressure.pdf:14 (neighbour)",
+    "science_08_pressure.pdf:13 (neighbour)",
+    "science_08_pressure.pdf:14",
+    "science_08_pressure.pdf:1",
+    "science_08_pressure.pdf:2 (neighbour)",
+    "science_08_pressure.pdf:16 (neighbour)",
+    "science_08_pressure.pdf:16",
+    "science_08_pressure.pdf:16 (neighbour)",
+    "science_08_pressure.pdf:17 (neighbour)",
+    "science_08_pressure.pdf:18"
+   ],
+   "context_chars": 5913,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0151
+  },
+  {
+   "id": "q065",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "Why do action and reaction forces not cancel each other?",
+   "expected": [
+    {
+     "document": "physics_11_notes.docx",
+     "pages": null
+    },
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "pages": [
+      8
+     ]
+    }
+   ],
+   "retrieval_rank": 2,
+   "top_score": 0.7617,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:19",
+    "physics_11_ch04_laws_of_motion.pdf:8",
+    "physics_11_ch04_laws_of_motion.pdf:20",
+    "physics_11_ch04_laws_of_motion.pdf:18",
+    "physics_11_ch04_laws_of_motion.pdf:8",
+    "physics_11_ch04_laws_of_motion.pdf:8",
+    "physics_11_ch05_work_energy_power.pdf:14",
+    "physics_11_ch05_work_energy_power.pdf:16",
+    "physics_11_ch04_laws_of_motion.pdf:9",
+    "physics_11_notes.docx:-1"
+   ],
+   "top_scores": [
+    0.7617,
+    0.7549,
+    0.7547,
+    0.7345,
+    0.7318,
+    0.6995,
+    0.6908,
+    0.6889,
+    0.6856,
+    0.685
+   ],
+   "context": [
+    "physics_11_ch04_laws_of_motion.pdf:18 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:19",
+    "physics_11_ch04_laws_of_motion.pdf:19 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:8 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:8",
+    "physics_11_ch04_laws_of_motion.pdf:20 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:20",
+    "physics_11_ch04_laws_of_motion.pdf:20 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:17 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:18",
+    "physics_11_ch04_laws_of_motion.pdf:18 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:8",
+    "physics_11_ch04_laws_of_motion.pdf:9 (neighbour)"
+   ],
+   "context_chars": 7521,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0217
+  },
+  {
+   "id": "q067",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is viscosity?",
+   "expected": [
+    {
+     "document": "physics_11_notes.docx",
+     "pages": null
+    },
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "pages": [
+      11
+     ]
+    }
+   ],
+   "retrieval_rank": 2,
+   "top_score": 0.7507,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:12",
+    "physics_11_notes.docx:-1",
+    "physics_11_ch09_fluids.pdf:12",
+    "physics_11_ch09_fluids.pdf:12",
+    "physics_11_ch09_fluids.pdf:19",
+    "physics_11_ch09_fluids.pdf:19",
+    "physics_11_ch09_fluids.pdf:11",
+    "physics_11_ch09_fluids.pdf:20",
+    "physics_11_ch09_fluids.pdf:9",
+    "physics_11_ch09_fluids.pdf:11"
+   ],
+   "top_scores": [
+    0.7507,
+    0.7209,
+    0.6967,
+    0.6965,
+    0.6782,
+    0.6724,
+    0.6719,
+    0.6573,
+    0.6448,
+    0.6443
+   ],
+   "context": [
+    "physics_11_ch09_fluids.pdf:11 (neighbour)",
+    "physics_11_ch09_fluids.pdf:12",
+    "physics_11_notes.docx:-1 (neighbour)",
+    "physics_11_notes.docx:-1",
+    "physics_11_ch09_fluids.pdf:12",
+    "physics_11_ch09_fluids.pdf:12",
+    "physics_11_ch09_fluids.pdf:13 (neighbour)",
+    "physics_11_ch09_fluids.pdf:19 (neighbour)",
+    "physics_11_ch09_fluids.pdf:19",
+    "physics_11_ch09_fluids.pdf:19 (neighbour)"
+   ],
+   "context_chars": 5951,
+   "context_has_answer": true,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.02
+  },
+  {
+   "id": "q068",
+   "split": "dev",
+   "type": "near_miss",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the Doppler effect?",
+   "expected": [],
+   "retrieval_rank": null,
+   "top_score": 0.6177,
+   "passes_threshold": false,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch09_fluids.pdf:13",
+    "physics_11_ch10_thermal.pdf:16",
+    "physics_11_ch04_laws_of_motion.pdf:12",
+    "physics_11_ch09_fluids.pdf:7",
+    "physics_11_ch10_thermal.pdf:19",
+    "physics_11_ch09_fluids.pdf:8",
+    "physics_11_ch09_fluids.pdf:8",
+    "physics_11_ch05_work_energy_power.pdf:19",
+    "physics_11_ch04_laws_of_motion.pdf:5"
+   ],
+   "top_scores": [
+    0.6177,
+    0.6127,
+    0.6109,
+    0.6089,
+    0.6013,
+    0.5998,
+    0.5981,
+    0.5944,
+    0.5905,
+    0.5893
+   ],
+   "context": [
+    "physics_11_ch09_fluids.pdf:10 (neighbour)",
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch09_fluids.pdf:10 (neighbour)",
+    "physics_11_ch09_fluids.pdf:13 (neighbour)",
+    "physics_11_ch09_fluids.pdf:13",
+    "physics_11_ch09_fluids.pdf:13 (neighbour)",
+    "physics_11_ch10_thermal.pdf:16 (neighbour)",
+    "physics_11_ch10_thermal.pdf:16",
+    "physics_11_ch10_thermal.pdf:16 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:12 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:12",
+    "physics_11_ch04_laws_of_motion.pdf:12 (neighbour)",
+    "physics_11_ch09_fluids.pdf:7 (neighbour)",
+    "physics_11_ch09_fluids.pdf:7",
+    "physics_11_ch09_fluids.pdf:7 (neighbour)"
+   ],
+   "context_chars": 8592,
+   "context_has_answer": false,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0226
+  },
+  {
+   "id": "q070",
+   "split": "dev",
+   "type": "near_miss",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How does a convex lens form an image?",
+   "expected": [],
+   "retrieval_rank": null,
+   "top_score": 0.5926,
+   "passes_threshold": false,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch07_gravitation.pdf:2",
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch09_fluids.pdf:17",
+    "physics_11_ch09_fluids.pdf:15",
+    "physics_11_ch05_work_energy_power.pdf:2",
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch05_work_energy_power.pdf:1",
+    "physics_11_ch10_thermal.pdf:9",
+    "physics_11_ch09_fluids.pdf:14"
+   ],
+   "top_scores": [
+    0.5926,
+    0.5792,
+    0.5791,
+    0.5779,
+    0.5746,
+    0.5739,
+    0.5716,
+    0.5698,
+    0.5631,
+    0.5627
+   ],
+   "context": [
+    "physics_11_ch09_fluids.pdf:16 (neighbour)",
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch07_gravitation.pdf:2 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:2",
+    "physics_11_ch07_gravitation.pdf:2 (neighbour)",
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch09_fluids.pdf:17 (neighbour)",
+    "physics_11_ch09_fluids.pdf:17 (neighbour)",
+    "physics_11_ch09_fluids.pdf:17",
+    "physics_11_ch09_fluids.pdf:17 (neighbour)",
+    "physics_11_ch09_fluids.pdf:14 (neighbour)",
+    "physics_11_ch09_fluids.pdf:15",
+    "physics_11_ch09_fluids.pdf:15 (neighbour)"
+   ],
+   "context_chars": 7098,
+   "context_has_answer": false,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0223
+  },
+  {
+   "id": "q072",
+   "split": "dev",
+   "type": "near_miss",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the half-life of a radioactive substance?",
+   "expected": [],
+   "retrieval_rank": null,
+   "top_score": 0.6303,
+   "passes_threshold": false,
+   "top_hits": [
+    "physics_11_ch10_thermal.pdf:11",
+    "physics_11_ch10_thermal.pdf:7",
+    "physics_11_ch10_thermal.pdf:18",
+    "physics_11_ch10_thermal.pdf:21",
+    "physics_11_ch10_thermal.pdf:14",
+    "physics_11_ch10_thermal.pdf:9",
+    "physics_11_ch05_work_energy_power.pdf:15",
+    "physics_11_ch10_thermal.pdf:12",
+    "physics_11_ch10_thermal.pdf:5",
+    "physics_11_ch10_thermal.pdf:19"
+   ],
+   "top_scores": [
+    0.6303,
+    0.6298,
+    0.6092,
+    0.6056,
+    0.6055,
+    0.6046,
+    0.6019,
+    0.5997,
+    0.5978,
+    0.597
+   ],
+   "context": [
+    "physics_11_ch10_thermal.pdf:11 (neighbour)",
+    "physics_11_ch10_thermal.pdf:11",
+    "physics_11_ch10_thermal.pdf:11 (neighbour)",
+    "physics_11_ch10_thermal.pdf:7 (neighbour)",
+    "physics_11_ch10_thermal.pdf:7",
+    "physics_11_ch10_thermal.pdf:7 (neighbour)",
+    "physics_11_ch10_thermal.pdf:18 (neighbour)",
+    "physics_11_ch10_thermal.pdf:18",
+    "physics_11_ch10_thermal.pdf:18 (neighbour)",
+    "physics_11_ch10_thermal.pdf:20 (neighbour)",
+    "physics_11_ch10_thermal.pdf:21",
+    "physics_11_ch10_thermal.pdf:21 (neighbour)",
+    "physics_11_ch10_thermal.pdf:14 (neighbour)",
+    "physics_11_ch10_thermal.pdf:14",
+    "physics_11_ch10_thermal.pdf:14 (neighbour)"
+   ],
+   "context_chars": 8740,
+   "context_has_answer": false,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0185
+  },
+  {
+   "id": "q074",
+   "split": "dev",
+   "type": "near_miss",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How does an electric motor work?",
+   "expected": [],
+   "retrieval_rank": null,
+   "top_score": 0.6416,
+   "passes_threshold": false,
+   "top_hits": [
+    "physics_11_ch05_work_energy_power.pdf:21",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch05_work_energy_power.pdf:12",
+    "physics_11_ch04_laws_of_motion.pdf:4",
+    "physics_11_ch05_work_energy_power.pdf:20",
+    "physics_11_ch05_work_energy_power.pdf:20",
+    "physics_11_ch04_laws_of_motion.pdf:12",
+    "physics_11_ch05_work_energy_power.pdf:4",
+    "physics_11_ch05_work_energy_power.pdf:11",
+    "physics_11_ch05_work_energy_power.pdf:4"
+   ],
+   "top_scores": [
+    0.6416,
+    0.6405,
+    0.6182,
+    0.612,
+    0.6105,
+    0.6101,
+    0.6091,
+    0.6088,
+    0.6085,
+    0.6084
+   ],
+   "context": [
+    "physics_11_ch05_work_energy_power.pdf:21 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:21",
+    "physics_11_ch05_work_energy_power.pdf:21 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:12 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch05_work_energy_power.pdf:13 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:12 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:12",
+    "physics_11_ch04_laws_of_motion.pdf:4 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:4",
+    "physics_11_ch04_laws_of_motion.pdf:4 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:20 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:20"
+   ],
+   "context_chars": 7808,
+   "context_has_answer": false,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0222
+  },
+  {
+   "id": "q076",
+   "split": "dev",
+   "type": "near_miss",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is refraction of light?",
+   "expected": [],
+   "retrieval_rank": null,
+   "top_score": 0.6364,
+   "passes_threshold": false,
+   "top_hits": [
+    "physics_11_ch10_thermal.pdf:17",
+    "physics_11_ch10_thermal.pdf:18",
+    "physics_11_ch10_thermal.pdf:17",
+    "physics_11_ch10_thermal.pdf:17",
+    "physics_11_ch10_thermal.pdf:17",
+    "physics_11_ch09_fluids.pdf:3",
+    "physics_11_ch10_thermal.pdf:18",
+    "physics_11_ch10_thermal.pdf:18",
+    "physics_11_ch07_gravitation.pdf:2",
+    "physics_11_ch04_laws_of_motion.pdf:9"
+   ],
+   "top_scores": [
+    0.6364,
+    0.6312,
+    0.6151,
+    0.6042,
+    0.6025,
+    0.5998,
+    0.5869,
+    0.5834,
+    0.5768,
+    0.5752
+   ],
+   "context": [
+    "physics_11_ch10_thermal.pdf:17",
+    "physics_11_ch10_thermal.pdf:17 (neighbour)",
+    "physics_11_ch10_thermal.pdf:18 (neighbour)",
+    "physics_11_ch10_thermal.pdf:18",
+    "physics_11_ch10_thermal.pdf:18 (neighbour)",
+    "physics_11_ch10_thermal.pdf:17",
+    "physics_11_ch10_thermal.pdf:17",
+    "physics_11_ch10_thermal.pdf:16 (neighbour)",
+    "physics_11_ch10_thermal.pdf:17"
+   ],
+   "context_chars": 5982,
+   "context_has_answer": false,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0214
+  },
+  {
+   "id": "q078",
+   "split": "dev",
+   "type": "unrelated",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the capital of Australia?",
+   "expected": [],
+   "retrieval_rank": null,
+   "top_score": 0.492,
+   "passes_threshold": false,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:3",
+    "physics_11_ch09_fluids.pdf:21",
+    "physics_11_ch07_gravitation.pdf:7",
+    "physics_11_ch10_thermal.pdf:9",
+    "physics_11_ch07_gravitation.pdf:6",
+    "physics_11_ch07_gravitation.pdf:12",
+    "physics_11_ch09_fluids.pdf:3",
+    "physics_11_ch10_thermal.pdf:10",
+    "physics_11_ch07_gravitation.pdf:7",
+    "physics_11_ch09_fluids.pdf:4"
+   ],
+   "top_scores": [
+    0.492,
+    0.4893,
+    0.4554,
+    0.4538,
+    0.4519,
+    0.4503,
+    0.4483,
+    0.4476,
+    0.4473,
+    0.4468
+   ],
+   "context": [
+    "physics_11_ch09_fluids.pdf:3 (neighbour)",
+    "physics_11_ch09_fluids.pdf:3",
+    "physics_11_ch09_fluids.pdf:4 (neighbour)",
+    "physics_11_ch09_fluids.pdf:21 (neighbour)",
+    "physics_11_ch09_fluids.pdf:21",
+    "physics_11_ch09_fluids.pdf:21 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:6 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:7",
+    "physics_11_ch07_gravitation.pdf:7 (neighbour)",
+    "physics_11_ch10_thermal.pdf:9 (neighbour)",
+    "physics_11_ch10_thermal.pdf:9",
+    "physics_11_ch10_thermal.pdf:9 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:6 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:6"
+   ],
+   "context_chars": 7705,
+   "context_has_answer": false,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0212
+  },
+  {
+   "id": "q080",
+   "split": "dev",
+   "type": "unrelated",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "Who wrote Romeo and Juliet?",
+   "expected": [],
+   "retrieval_rank": null,
+   "top_score": 0.5225,
+   "passes_threshold": false,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:3",
+    "physics_11_ch07_gravitation.pdf:2",
+    "physics_11_ch10_thermal.pdf:2",
+    "physics_11_ch04_laws_of_motion.pdf:2",
+    "physics_11_ch04_laws_of_motion.pdf:3",
+    "physics_11_ch05_work_energy_power.pdf:1",
+    "physics_11_ch05_work_energy_power.pdf:4",
+    "physics_11_ch10_thermal.pdf:2",
+    "physics_11_ch07_gravitation.pdf:2",
+    "physics_11_ch05_work_energy_power.pdf:2"
+   ],
+   "top_scores": [
+    0.5225,
+    0.479,
+    0.4746,
+    0.4661,
+    0.4652,
+    0.4508,
+    0.4484,
+    0.4482,
+    0.4443,
+    0.4421
+   ],
+   "context": [
+    "physics_11_ch04_laws_of_motion.pdf:3",
+    "physics_11_ch04_laws_of_motion.pdf:3 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:1 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:2",
+    "physics_11_ch07_gravitation.pdf:2 (neighbour)",
+    "physics_11_ch10_thermal.pdf:2 (neighbour)",
+    "physics_11_ch10_thermal.pdf:2",
+    "physics_11_ch10_thermal.pdf:3 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:1 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:2",
+    "physics_11_ch04_laws_of_motion.pdf:2 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:3 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:3"
+   ],
+   "context_chars": 7193,
+   "context_has_answer": false,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0162
+  },
+  {
+   "id": "q082",
+   "split": "dev",
+   "type": "unrelated",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How do I reset my phone password?",
+   "expected": [],
+   "retrieval_rank": null,
+   "top_score": 0.4624,
+   "passes_threshold": false,
+   "top_hits": [
+    "physics_11_ch07_gravitation.pdf:3",
+    "physics_11_ch07_gravitation.pdf:13",
+    "physics_11_ch07_gravitation.pdf:13",
+    "physics_11_ch04_laws_of_motion.pdf:20",
+    "physics_11_ch07_gravitation.pdf:8",
+    "physics_11_ch07_gravitation.pdf:8",
+    "physics_11_ch10_thermal.pdf:15",
+    "physics_11_ch07_gravitation.pdf:14",
+    "physics_11_ch07_gravitation.pdf:14",
+    "physics_11_ch09_fluids.pdf:21"
+   ],
+   "top_scores": [
+    0.4624,
+    0.4537,
+    0.4513,
+    0.4496,
+    0.4477,
+    0.4467,
+    0.4456,
+    0.4445,
+    0.4402,
+    0.4393
+   ],
+   "context": [
+    "physics_11_ch07_gravitation.pdf:3 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:3",
+    "physics_11_ch07_gravitation.pdf:3 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:13",
+    "physics_11_ch07_gravitation.pdf:14 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:13 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:13",
+    "physics_11_ch04_laws_of_motion.pdf:20 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:20",
+    "physics_11_ch04_laws_of_motion.pdf:21 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:7 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:8",
+    "physics_11_ch07_gravitation.pdf:8 (neighbour)"
+   ],
+   "context_chars": 7113,
+   "context_has_answer": false,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0185
+  },
+  {
+   "id": "q084",
+   "split": "dev",
+   "type": "unrelated",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "Explain the rules of cricket.",
+   "expected": [],
+   "retrieval_rank": null,
+   "top_score": 0.7042,
+   "passes_threshold": true,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:5",
+    "physics_11_ch04_laws_of_motion.pdf:1",
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch04_laws_of_motion.pdf:3",
+    "physics_11_ch04_laws_of_motion.pdf:9",
+    "physics_11_ch04_laws_of_motion.pdf:2",
+    "physics_11_ch04_laws_of_motion.pdf:9",
+    "physics_11_ch04_laws_of_motion.pdf:8",
+    "physics_11_ch05_work_energy_power.pdf:15",
+    "physics_11_ch04_laws_of_motion.pdf:5"
+   ],
+   "top_scores": [
+    0.7042,
+    0.6398,
+    0.6191,
+    0.6176,
+    0.6169,
+    0.6072,
+    0.6013,
+    0.5985,
+    0.5949,
+    0.5944
+   ],
+   "context": [
+    "physics_11_ch04_laws_of_motion.pdf:4 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:5",
+    "physics_11_ch04_laws_of_motion.pdf:5 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:1",
+    "physics_11_ch04_laws_of_motion.pdf:1 (neighbour)",
+    "physics_11_ch09_fluids.pdf:10 (neighbour)",
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch09_fluids.pdf:10 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:2 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:3",
+    "physics_11_ch04_laws_of_motion.pdf:3 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:8 (neighbour)",
+    "physics_11_ch04_laws_of_motion.pdf:9",
+    "physics_11_ch04_laws_of_motion.pdf:9 (neighbour)"
+   ],
+   "context_chars": 8393,
+   "context_has_answer": false,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0142
+  },
+  {
+   "id": "q086",
+   "split": "dev",
+   "type": "unrelated",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the GDP of India?",
+   "expected": [],
+   "retrieval_rank": null,
+   "top_score": 0.551,
+   "passes_threshold": false,
+   "top_hits": [
+    "physics_11_ch07_gravitation.pdf:4",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch07_gravitation.pdf:8",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch09_fluids.pdf:2",
+    "physics_11_ch07_gravitation.pdf:4",
+    "physics_11_ch07_gravitation.pdf:11",
+    "physics_11_ch10_thermal.pdf:4",
+    "physics_11_ch07_gravitation.pdf:14",
+    "physics_11_ch07_gravitation.pdf:13"
+   ],
+   "top_scores": [
+    0.551,
+    0.532,
+    0.5315,
+    0.527,
+    0.5267,
+    0.5203,
+    0.5164,
+    0.5135,
+    0.511,
+    0.5078
+   ],
+   "context": [
+    "physics_11_ch07_gravitation.pdf:4 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:4",
+    "physics_11_ch07_gravitation.pdf:5 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch05_work_energy_power.pdf:14 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:8 (neighbour)",
+    "physics_11_ch07_gravitation.pdf:8",
+    "physics_11_ch07_gravitation.pdf:8 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:13 (neighbour)",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch09_fluids.pdf:2 (neighbour)",
+    "physics_11_ch09_fluids.pdf:2",
+    "physics_11_ch09_fluids.pdf:2 (neighbour)"
+   ],
+   "context_chars": 7272,
+   "context_has_answer": false,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0204
+  },
+  {
+   "id": "q088",
+   "split": "dev",
+   "type": "wrong_class",
+   "class_id": 8,
+   "subject": "science",
+   "question": "What is Kepler's law of periods?",
+   "expected": [],
+   "retrieval_rank": null,
+   "top_score": 0.587,
+   "passes_threshold": false,
+   "top_hits": [
+    "science_08_pressure.pdf:2",
+    "science_08_pressure.pdf:8",
+    "science_08_pressure.pdf:13",
+    "science_08_pressure.pdf:10",
+    "science_08_pressure.pdf:8",
+    "science_08_pressure.pdf:15",
+    "science_08_pressure.pdf:3",
+    "science_08_pressure.pdf:17",
+    "science_08_pressure.pdf:2",
+    "science_08_pressure.pdf:16"
+   ],
+   "top_scores": [
+    0.587,
+    0.5834,
+    0.5705,
+    0.566,
+    0.5652,
+    0.5589,
+    0.5557,
+    0.5465,
+    0.5441,
+    0.5421
+   ],
+   "context": [
+    "science_08_pressure.pdf:2 (neighbour)",
+    "science_08_pressure.pdf:2",
+    "science_08_pressure.pdf:3 (neighbour)",
+    "science_08_pressure.pdf:8",
+    "science_08_pressure.pdf:9 (neighbour)",
+    "science_08_pressure.pdf:13 (neighbour)",
+    "science_08_pressure.pdf:13",
+    "science_08_pressure.pdf:13 (neighbour)",
+    "science_08_pressure.pdf:9 (neighbour)",
+    "science_08_pressure.pdf:10",
+    "science_08_pressure.pdf:10 (neighbour)",
+    "science_08_pressure.pdf:8 (neighbour)",
+    "science_08_pressure.pdf:8"
+   ],
+   "context_chars": 6796,
+   "context_has_answer": false,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0202
+  },
+  {
+   "id": "q090",
+   "split": "dev",
+   "type": "wrong_class",
+   "class_id": 8,
+   "subject": "science",
+   "question": "What is the latent heat of fusion?",
+   "expected": [],
+   "retrieval_rank": null,
+   "top_score": 0.5274,
+   "passes_threshold": false,
+   "top_hits": [
+    "science_08_pressure.pdf:13",
+    "science_08_pressure.pdf:15",
+    "science_08_pressure.pdf:4",
+    "science_08_pressure.pdf:8",
+    "science_08_pressure.pdf:16",
+    "science_08_pressure.pdf:6",
+    "science_08_pressure.pdf:10",
+    "science_08_pressure.pdf:13",
+    "science_08_pressure.pdf:5",
+    "science_08_pressure.pdf:10"
+   ],
+   "top_scores": [
+    0.5274,
+    0.5271,
+    0.5194,
+    0.5189,
+    0.5067,
+    0.5065,
+    0.5062,
+    0.5039,
+    0.502,
+    0.5018
+   ],
+   "context": [
+    "science_08_pressure.pdf:12 (neighbour)",
+    "science_08_pressure.pdf:13",
+    "science_08_pressure.pdf:13 (neighbour)",
+    "science_08_pressure.pdf:14 (neighbour)",
+    "science_08_pressure.pdf:15",
+    "science_08_pressure.pdf:15 (neighbour)",
+    "science_08_pressure.pdf:4 (neighbour)",
+    "science_08_pressure.pdf:4",
+    "science_08_pressure.pdf:5 (neighbour)",
+    "science_08_pressure.pdf:8 (neighbour)",
+    "science_08_pressure.pdf:8",
+    "science_08_pressure.pdf:9 (neighbour)",
+    "science_08_pressure.pdf:16 (neighbour)",
+    "science_08_pressure.pdf:16",
+    "science_08_pressure.pdf:16 (neighbour)"
+   ],
+   "context_chars": 7067,
+   "context_has_answer": false,
+   "rerank_scores": [],
+   "retrieval_seconds": 0.0165
+  }
+ ]
+}

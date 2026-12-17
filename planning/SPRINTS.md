@@ -2,7 +2,7 @@
 
 From an assignment notebook (v1.0) to a tutoring service that is measured, tested and usable (v2.0).
 
-> **Status (2026-12-17):** Sprint 0 done and tagged `v1.0-submission`. Sprint 1 done (PR #2). Sprint 2 nearly done: only the full Gemini confirmation run remains, waiting for the daily quota. Live record: `docs/SPRINT_LOG.md`.
+> **Status (2026-12-17):** Sprints 0–2 done. Sprint 3 partly done (exact search; reranking, hybrid search and neighbouring chunks measured and off). Sprint 5 brought forward as a proof of concept for the submission. The rest of Sprint 3 and Sprints 4, 6, 7 and 8 remain. Live record: `docs/SPRINT_LOG.md`.
 
 ## Working rules
 
@@ -76,6 +76,7 @@ Estimates are in working days for one person.
 - Recalibrate the refusal threshold on `dev`, per subject, on the reranker's score.
 **Outputs:** comparison table (baseline vs each change vs combined), updated threshold.
 **Done when:** recall@5 and answer rate meet the Sprint 1 targets on `test` without lowering correct refusals; the Class 8 question that ranked 7th is answered.
+**Progress (2026-12-17):** exact search done and merged (PR #5). Reranking, hybrid search and neighbouring chunks built, tested and measured on `dev`, all off by default (results in the sprint log). Not done: exercise labelling, threshold recalibration, the combined `test` evaluation, and the second-judge report (the `dev` runs were judged by Gemini only). Sprint 5 was brought forward before these, for the submission.
 
 ## Sprint 4: Ingestion quality and scale
 **Tasks:**
@@ -98,6 +99,7 @@ Estimates are in working days for one person.
 - **Rule: Chroma stays embedded.** The API uses `chromadb.PersistentClient` inside its own process. No Chroma server (`chroma run`, a Chroma container, `HttpClient`) is run or exposed, because `chromadb` 1.5.9 and every earlier version from 0.4.17 have unpatched server vulnerabilities: code injection and missing tenant checks (GHSA-f4j7-r4q5-qw2c, GHSA-36p7-vc44-83pf, GHSA-xph7-9rjv-w5fr, GHSA-2wm9-hf6c-p5cr; Dependabot alerts dismissed on 2026-12-17 as not used). Update `chromadb` once a fixed version is released.
 **Outputs:** API, UI, container.
 **Done when:** a clean machine runs the system from the README in under 10 minutes; API tests pass in CI.
+**Progress (2026-12-17, proof of concept):** FastAPI service with all five endpoints, Streamlit page with asking, upload and removal, API and page tests, README instructions. Not done: streamed answers, clicking a source to show the PDF page, Docker, and the clean-machine timing.
 
 ## Sprint 6: Tutor features
 **Tasks:**

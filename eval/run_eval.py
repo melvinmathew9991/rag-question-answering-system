@@ -12,6 +12,7 @@ Run from the project root, inside the virtual environment:
     python eval/run_eval.py --name retrieval_hnsw --retrieval-only --approximate
     python eval/run_eval.py --name dev_rerank --split dev --retrieval-only \
         --reranker BAAI/bge-reranker-base
+    python eval/run_eval.py --name dev_hybrid --split dev --retrieval-only --hybrid
     python eval/run_eval.py --name rejudge_llama --rejudge eval/results/baseline_v1.json \
         --judge-provider ollama --judge-model llama3.1:8b
 
@@ -89,9 +90,9 @@ def matches(document: str, page: int | None, expected: list[dict]) -> bool:
 
 
 def judge(pipeline: RAGPipeline, judge_provider: BaseProvider, question: dict, answer: str) -> dict:
-    """Ask the judge whether every claim in the answer is supported by the retrieved context."""
-    hits = pipeline.retrieve(question["question"], class_id=question["class_id"],
-                             subject=question["subject"])
+    """Ask the judge whether every claim in the answer is supported by the context the LLM saw."""
+    hits = pipeline.context(question["question"], class_id=question["class_id"],
+                            subject=question["subject"])[1]
     context = "\n\n".join(f"[{n}] {hit.text}" for n, hit in enumerate(hits, start=1))
     prompt = f"<context>\n{context}\n</context>\n\n<answer>\n{answer}\n</answer>"
     try:
@@ -242,8 +243,21 @@ def retrieval_row(pipeline: RAGPipeline, question: dict) -> dict:
         "passes_threshold": top is not None and top >= pipeline.config.score_threshold,
         "top_hits": [f"{h.document}:{h.page}" for h in hits],
         "top_scores": [round(h.score, 4) for h in hits],
+        **context_fields(pipeline, question),
         "rerank_scores": [round(h.rerank_score, 4) for h in hits if h.rerank_score is not None],
         "retrieval_seconds": round(seconds, 4),
+    }
+
+
+def context_fields(pipeline: RAGPipeline, question: dict) -> dict:
+    """What the LLM would see: its pages, size, and whether a labelled page is in it."""
+    context = pipeline.context(question["question"], question["class_id"], question["subject"])[1]
+    return {
+        "context": [f"{h.document}:{h.page}" + (" (neighbour)" if h.neighbour else "")
+                    for h in context],
+        "context_chars": sum(len(h.text) for h in context),
+        "context_has_answer": any(matches(h.document, h.page, question["expected"])
+                                  for h in context),
     }
 
 
@@ -257,6 +271,9 @@ def summarise_retrieval(rows: list[dict]) -> dict:
         "retrieval_recall_at_10": rate([rk is not None for rk in ranks]),
         "retrieval_mrr_at_10": round(sum(1 / rk for rk in ranks if rk) / len(ranks), 3) if ranks else None,
         "answerable_passing_threshold": rate([r["passes_threshold"] for r in answerable]),
+        "context_recall": rate([r["context_has_answer"] for r in answerable]),
+        "mean_context_chars": round(statistics.mean(r["context_chars"] for r in rows), 1)
+        if rows else None,
         "retrieval_median_s": round(statistics.median(r["retrieval_seconds"] for r in rows), 4)
         if rows else None,
     }
@@ -321,6 +338,13 @@ def main() -> None:
     parser.add_argument("--rerank-candidates", type=int, help="vector candidates to rerank (20)")
     parser.add_argument("--rerank-max-length", type=int,
                         help="tokens of question + chunk the reranker reads (512)")
+    parser.add_argument("--hybrid", action="store_true",
+                        help="hybrid search: BM25 merged with vector search (rank fusion)")
+    parser.add_argument("--hybrid-pool", type=int, help="chunks from each ranking (20)")
+    parser.add_argument("--rrf-k", type=int, help="rank fusion constant (60)")
+    parser.add_argument("--neighbours", type=int,
+                        help="top hits that bring their neighbouring chunks (default 0 = off)")
+    parser.add_argument("--neighbour-chars", type=int, help="characters per neighbour (400)")
     parser.add_argument("--min-interval", type=float,
                         help="seconds between answer calls (default 4.5 for gemini, 0 for ollama)")
     args = parser.parse_args()
@@ -330,7 +354,10 @@ def main() -> None:
                              fallback_provider="", exact_search=not args.approximate,
                              reranker_model=args.reranker,
                              rerank_candidates=args.rerank_candidates,
-                             rerank_max_length=args.rerank_max_length)
+                             rerank_max_length=args.rerank_max_length,
+                             hybrid_search=args.hybrid or None, hybrid_pool=args.hybrid_pool,
+                             rrf_k=args.rrf_k, neighbour_hits=args.neighbours,
+                             neighbour_chars=args.neighbour_chars)
     judge_name = args.judge_provider or "gemini"
     judge_model = args.judge_model or DEFAULT_MODELS[judge_name]
     judge_provider = None
@@ -350,6 +377,11 @@ def main() -> None:
                 "reranker_model": config.reranker_model or None,
                 "rerank_candidates": config.rerank_candidates if config.reranker_model else None,
                 "rerank_max_length": config.rerank_max_length if config.reranker_model else None,
+                "hybrid_search": config.hybrid_search,
+                "hybrid_pool": config.hybrid_pool if config.hybrid_search else None,
+                "rrf_k": config.rrf_k if config.hybrid_search else None,
+                "neighbour_hits": config.neighbour_hits,
+                "neighbour_chars": config.neighbour_chars if config.neighbour_hits else None,
                 "embedding_model": config.embedding_model, "chunk_size": config.chunk_size,
                 "chunk_overlap": config.chunk_overlap, "top_k": config.top_k,
                 "score_threshold": config.score_threshold,
