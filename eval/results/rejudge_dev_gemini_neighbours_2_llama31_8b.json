@@ -1,0 +1,377 @@
+{
+ "name": "rejudge_dev_gemini_neighbours_2_llama31_8b",
+ "created": "2026-12-18T07:28:59+00:00",
+ "git": {
+  "commit": "da63e69",
+  "branch": "sprint-3-retrieval",
+  "uncommitted_changes": true
+ },
+ "rejudged": "eval/results/dev_gemini_neighbours_2.json",
+ "settings": {
+  "llm_provider": null,
+  "llm_model": null,
+  "judge_provider": "ollama",
+  "judge_model": "llama3.1:8b",
+  "exact_search": true,
+  "reranker_model": null,
+  "rerank_candidates": null,
+  "rerank_max_length": null,
+  "hybrid_search": false,
+  "hybrid_pool": null,
+  "rrf_k": null,
+  "neighbour_hits": 0,
+  "neighbour_chars": null,
+  "section_penalty": 0.0,
+  "demoted_sections": null,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "chunk_size": 1000,
+  "chunk_overlap": 150,
+  "top_k": 5,
+  "score_threshold": 0.66,
+  "chunks_indexed": 448,
+  "split": "all",
+  "limit": null,
+  "judge": true
+ },
+ "comparison": {
+  "first_judge": "gemini-3.5-flash-lite",
+  "answers": 33,
+  "scored_by_both": 33,
+  "agreement": 0.818,
+  "first_judge_faithfulness": 0.909,
+  "second_judge_faithfulness": 0.909,
+  "second_judge_errors": 0,
+  "disagreements": [
+   {
+    "id": "q021",
+    "answer": "Kepler's law of areas states that the line joining any planet to the Sun sweeps out equal areas in equal intervals of time. Planets appear to move slower when they are farther from the Sun than when they are closer. This law shows how planets travel in their elliptical orbits.",
+    "first_judge": false,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q029",
+    "answer": "An astronaut in orbit feels weightless because the astronaut and the spacecraft fall around the Earth together. When they fall together, there is no normal contact force from the floor pushing back on the astronaut.",
+    "first_judge": false,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q052",
+    "answer": "Food cooks faster in a pressure cooker because the pressure inside is increased. This higher pressure increases the boiling point of water, which helps things cook quicker.",
+    "first_judge": true,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "Food cooks faster",
+     "higher pressure increases boiling point of water"
+    ],
+    "error": null
+   },
+   {
+    "id": "q056",
+    "answer": "Pressure is defined as the force acting per unit area. It is calculated by dividing the force by the area over which it acts. Therefore, Pressure equals Force divided by Area.",
+    "first_judge": true,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "force acting",
+     "dividing the force by the area over which it acts"
+    ],
+    "error": null
+   },
+   {
+    "id": "q065",
+    "answer": "Action and reaction forces do not cancel each other out because they act on different bodies. According to the third law, each force in the pair acts on a separate object. Therefore, they cannot cancel one another when looking at a single body.",
+    "first_judge": true,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "cancel each other out"
+    ],
+    "error": null
+   },
+   {
+    "id": "q067",
+    "answer": "Viscosity is the internal friction between the layers of a moving fluid. It helps describe how thick a fluid is and how it flows.",
+    "first_judge": false,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   }
+  ],
+  "answers_compared": [
+   {
+    "id": "q001",
+    "answer": "Galileo observed that objects moving down an inclined plane will speed up or accelerate. On the other hand, objects moving up an inclined plane will slow down or retard. Motion on a flat horizontal plane acts as a middle situation between these two.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q003",
+    "answer": "Newton's second law states that the rate of change of momentum of a body is proportional to the applied force. This change takes place in the direction in which the force acts. In equation form using SI units, force is equal to the derivative of momentum with respect to time.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q005",
+    "answer": "Impulse is the product of a large force and the short time it acts for. This product is equal to the change in momentum of a body.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q007",
+    "answer": "When a gun fires a bullet, the gun exerts a force on the bullet, and the bullet exerts an equal and opposite force back on the gun. These forces create changes in momentum for both the bullet and the gun. Since the total momentum in an isolated system stays the same, the gun moves backward with a recoil momentum.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q009",
+    "answer": "Lubricants are used to reduce kinetic friction in a machine. Ball bearings also reduce friction because the rolling friction between them and the contact surfaces is very small. This helps lower power dissipation in the machine.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q011",
+    "answer": "Roads are banked at curves to help reduce the contribution of friction to the circular motion of a car. Banking a road also helps provide the necessary centripetal force for the car to turn safely.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q012",
+    "answer": "In physics, work is related to force and the displacement over which it acts. It is defined as the product of the displacement and the component of the force along that displacement. Work is done by a force on a body over a certain displacement.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q014",
+    "answer": "The work-energy theorem states that the change in kinetic energy of a particle is equal to the total work done on it by the net force. It can be written as the final kinetic energy minus the initial kinetic energy equals the work. In plain words, doing work on an object changes its kinetic energy.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q016",
+    "answer": "The principle of conservation of mechanical energy states that the total mechanical energy of a system is conserved if the forces doing work on it are conservative. This means the total mechanical energy of a body remains constant when the only forces acting on it are conservative forces.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q018",
+    "answer": "Power is defined as the time rate at which work is done or energy is transferred. In the SI system, its unit is called a watt. One watt is equal to 1 J s-1.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q020",
+    "answer": "Yes, linear momentum is conserved in all collisions. The initial momentum of the system always equals the final momentum of the system. This is true whether the collision is elastic or inelastic.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q021",
+    "answer": "Kepler's law of areas states that the line joining any planet to the Sun sweeps out equal areas in equal intervals of time. Planets appear to move slower when they are farther from the Sun than when they are closer. This law shows how planets travel in their elliptical orbits.",
+    "first_judge": false,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q025",
+    "answer": "When you go up to a height above the Earth, the acceleration due to gravity decreases. For small heights, it gets smaller by a factor that depends on the height and the Earth's radius.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q027",
+    "answer": "The gravitational potential energy associated with two particles of masses m1 and m2 separated by a distance r is given by negative G m1 m2 divided by r. Usually, we choose the potential energy to be zero when the distance is infinitely large.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q029",
+    "answer": "An astronaut in orbit feels weightless because the astronaut and the spacecraft fall around the Earth together. When they fall together, there is no normal contact force from the floor pushing back on the astronaut.",
+    "first_judge": false,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q031",
+    "answer": "The SI unit of pressure is the pascal. It is also the same as N m-2.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q033",
+    "answer": "Gauge pressure is the difference between the actual pressure and the atmospheric pressure. It is written as P minus Pa equals Pg. Many devices like tyre pressure gauges measure this pressure.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q035",
+    "answer": "In a hydraulic machine, a small force is applied on a piston with a smaller area to create pressure in a liquid. Because pressure is transmitted equally and undiminished throughout the fluid, it acts on a larger piston with a bigger area. This results in a much larger upward force that can lift heavy loads.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q037",
+    "answer": "The equation of continuity is a statement of the conservation of mass in the flow of incompressible fluids. It shows that the product of the cross-sectional area and the fluid speed remains constant throughout the pipe of flow.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q039",
+    "answer": "Dynamic lift is the force that acts on a body like an airplane wing, a hydrofoil, or a spinning ball when it moves through a fluid. This force happens because of the body's motion through the fluid.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q041",
+    "answer": "The angle of contact is the angle between the tangent to the liquid surface at the point of contact and the solid surface inside the liquid. It is denoted by q. This angle helps determine if a liquid will spread on a solid surface or form droplets.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q044",
+    "answer": "Heat is a form of energy that moves between systems or between a system and its surroundings because there is a difference in temperature. The standard SI unit for measuring this transferred heat energy is the joule.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q046",
+    "answer": "The ice point and steam point on the Fahrenheit scale are 32 °F and 212 °F, respectively. These two points represent the temperatures at which pure water freezes and boils under standard pressure.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q050",
+    "answer": "The latent heat of fusion is the heat per unit mass required to change a substance from a solid into a liquid at the same temperature and pressure. It is also known as the heat of fusion.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q052",
+    "answer": "Food cooks faster in a pressure cooker because the pressure inside is increased. This higher pressure increases the boiling point of water, which helps things cook quicker.",
+    "first_judge": true,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "Food cooks faster",
+     "higher pressure increases boiling point of water"
+    ],
+    "error": null
+   },
+   {
+    "id": "q054",
+    "answer": "During the day, the ground heats up faster than water, which warms the air touching it by conduction. This warm air expands, becomes less dense, and rises to create air currents. Cooler air then moves in from the water to fill the empty space, forming a sea breeze.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q056",
+    "answer": "Pressure is defined as the force acting per unit area. It is calculated by dividing the force by the area over which it acts. Therefore, Pressure equals Force divided by Area.",
+    "first_judge": true,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "force acting",
+     "dividing the force by the area over which it acts"
+    ],
+    "error": null
+   },
+   {
+    "id": "q058",
+    "answer": "The base of a dam is made broader to support its structure and to withstand the very large horizontal water pressure near the bottom.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q060",
+    "answer": "When high-speed winds blow over houses, they create a low-pressure area over them. This makes the air pressure above the roofs lower than the pressure inside the houses. If this pressure difference is large and the roofs are weak, they may be blown away.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q062",
+    "answer": "A cyclone is a spinning system of clouds, winds, and rain. It is created when warm air rises and forms a very low-pressure area with high-speed winds revolving around it.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q064",
+    "answer": "To protect yourself, stay updated on weather reports and alerts from the India Meteorological Department. If you live in a cyclone-prone area, keep an emergency kit ready. During a cyclone, quickly move to a nearby designated cyclone shelter.",
+    "first_judge": true,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q065",
+    "answer": "Action and reaction forces do not cancel each other out because they act on different bodies. According to the third law, each force in the pair acts on a separate object. Therefore, they cannot cancel one another when looking at a single body.",
+    "first_judge": true,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "cancel each other out"
+    ],
+    "error": null
+   },
+   {
+    "id": "q067",
+    "answer": "Viscosity is the internal friction between the layers of a moving fluid. It helps describe how thick a fluid is and how it flows.",
+    "first_judge": false,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   }
+  ]
+ }
+}

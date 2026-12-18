@@ -21,7 +21,7 @@ python eval/run_eval.py --name retrieval_exact --retrieval-only   # no LLM calls
 
 One answering model and one judge model per run: `--provider`/`--model` choose the answering model and `--judge-provider`/`--judge-model` the judge (default Gemini), and both are recorded in the results. Gemini calls are spaced out (`--min-interval`, default 4.5 s for Gemini and 0 for Ollama) to stay inside the free tier; that waiting time is excluded from latency. `--rejudge` judges the answers in an earlier results file again with a different judge and reports how often the two judges agree.
 
-Retrieval uses exact search by default since Sprint 3; `--approximate` switches back to Chroma's approximate index (v1). `--retrieval-only` makes no LLM calls: it records the top 10 and the score gate for every question, and reports recall, MRR, the share of answerable questions that pass the threshold and the share of the others it blocks. The fallback model is always off in evaluation runs. `--reranker MODEL` reranks the vector candidates with a cross-encoder (`--rerank-candidates`, `--rerank-max-length`), `--hybrid` merges BM25 keyword ranking with the vector ranking (`--hybrid-pool`, `--rrf-k`), and `--neighbours N` gives the top N hits their neighbouring chunks (`--neighbour-chars`). All three are off by default, and the threshold always uses the best vector score. The faithfulness judge sees exactly the context the answering model saw.
+Retrieval uses exact search by default since Sprint 3; `--approximate` switches back to Chroma's approximate index (v1). `--retrieval-only` makes no LLM calls: it records the top 10 and the score gate for every question, and reports recall, MRR, the share of answerable questions that pass the threshold and the share of the others it blocks. The fallback model is always off in evaluation runs. `--reranker MODEL` reranks the vector candidates with a cross-encoder (`--rerank-candidates`, `--rerank-max-length`), `--hybrid` merges BM25 keyword ranking with the vector ranking (`--hybrid-pool`, `--rrf-k`), and `--neighbours N` gives the top N hits their neighbouring chunks (`--neighbour-chars`). `--section-penalty P` ranks chunks in the demoted end-of-chapter sections as if their cosine score were P lower (`--demote`, default `exercises`). All four are off by default, and the threshold always uses the best vector score. The faithfulness judge sees exactly the context the answering model saw.
 
 Results go to `eval/results/<name>.json` (settings, git commit, summary per split, results per document and every question) and `<name>_review.csv` (20 answers for a manual faithfulness check).
 
@@ -37,6 +37,10 @@ Results go to `eval/results/<name>.json` (settings, git commit, summary per spli
 | `dev_neighbours_*.json`, `dev_gemini_neighbours_2.json` | Sprint 3: neighbouring chunks, `dev` retrieval-only (0, 2, 5 hits) and with Gemini (2 hits) |
 | `dev_hybrid.json` | Sprint 3: `dev` retrieval with hybrid search (BM25 + vector) |
 | `dev_rerank_v2-m3*.json` | Sprint 3: `dev` retrieval with `bge-reranker-v2-m3` (20 × 512 and 10 × 256) |
+| `dev_sections_*.json` | Sprint 3: `dev` retrieval with no section penalty, exercises at 0.05 and 1.0, and all end matter at 0.05 |
+| `dev_gemini_sections_0.05.json` | Sprint 3: `dev` with Gemini, exercise penalty 0.05 |
+| `rejudge_package_gemini_*`, `rejudge_dev_gemini_*` | Sprint 3: Gemini answers judged again by `llama3.1:8b` |
+| `second_judge_sprint3.md` | Sprint 3: both judges compared, with every disagreement checked by hand |
 
 ## The question set: `questions.jsonl`
 

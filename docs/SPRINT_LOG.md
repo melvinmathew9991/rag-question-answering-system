@@ -1,6 +1,6 @@
 # Sprint log
 
-> **Current status (2026-12-17):** Ready for submission. Sprints 0 to 2 are complete. Sprint 3 is partly done: exact search is on by default; reranking, hybrid search and neighbouring chunks are built and measured, all off by default; exercise labelling, threshold recalibration and the `test` evaluation remain. Sprint 5 was brought forward as a proof of concept (FastAPI and Streamlit, PR #7). The local-model fallback (PR #4) is built, off by default. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+> **Current status (2026-12-18):** Submitted (GitHub link; `main` frozen at tag `v1.0-submitted-link`, work continues on `develop`). Sprints 0 to 2 are complete. Sprint 3 is partly done: exact search is on by default; reranking, hybrid search and neighbouring chunks are built and measured, all off by default; end-of-chapter sections are labelled (penalty off) and the second-judge report is done; the font fix, threshold recalibration and the `test` evaluation remain. Sprint 5 was brought forward as a proof of concept (FastAPI and Streamlit, PR #7). The local-model fallback (PR #4) is built, off by default. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
 
 ## Answer-page label recheck (2026-12-17)
 
@@ -77,6 +77,40 @@ The last open step of Sprint 2: all 91 questions through the package with Gemini
 - **Verdict:** the package reproduces the v1 notebook with real Gemini answers. Sprint 2 is complete. Results confirmed by the owner on 2026-12-17.
 
 ## Sprint 3: Retrieval upgrade (started 2026-12-17, in progress)
+
+**Branching from 2026-12-18:** the assignment was submitted as a GitHub link, which shows `main`. `main` (`81e9efb`) is tagged `v1.0-submitted-link` and stays unchanged until grading is over; work continues on `develop`, with sprint branches cut from it. **Order agreed with the owner:** exercise labelling and the second judge first, then the private-use font fix brought forward from Sprint 4, then threshold recalibration and the combined `test` evaluation, so that the threshold and the one-time `test` run see the repaired Gravitation pages.
+
+### Second judge (2026-12-18)
+
+Three sets of Gemini answers judged again by `llama3.1:8b`, and all 16 disagreements checked by hand against the exact context (`eval/results/second_judge_sprint3.md`).
+
+| Answers | Agreement | Gemini | llama3.1:8b | By hand |
+|---|---|---|---|---|
+| `package_gemini` (current default, 61 answers) | 0.90 | 0.98 | 0.92 | 1.00 |
+| `dev`, neighbouring chunks 2 (33) | 0.82 | 0.91 | 0.91 | 0.94 |
+| `dev`, exercise penalty 0.05 (33) | 0.88 | 1.00 | 0.88 | 1.00 |
+
+- Gemini was right in 14 of 16 disagreements. llama3.1:8b mostly objects to paraphrase ("force acting per unit area"); Gemini's two misses were strict calls (q034, q067).
+- **Gemini stays the faithfulness metric;** llama3.1:8b serves as a filter for which answers to read by hand.
+- The open question from change 4 is settled: with neighbouring chunks, two answers really do add unsupported detail (q021, q029), and q067 was a judge error. Faithfulness 0.94 by hand, so neighbouring chunks stay off.
+
+### Change 5: end-of-chapter sections (2026-12-18, labels on, penalty off)
+
+**Built**
+- `rag_qa.chunking.label_sections()`: every chunk is labelled `body`, `summary`, `points_to_ponder` or `exercises` from the chapter headings (`SUMMARY`, `POINTS TO PONDER`, `EXERCISES`, `ADDITIONAL EXERCISES`; Class 8: "Snapshots", "Keep the curiosity alive", "Discover, design, and debate"). Chunk boundaries do not change. A chunk that holds a heading takes the section covering most of its text; a new page continues the furthest section reached, so the Class 8 "Snapshots" box inside the exercises does not turn the next page into summary.
+- Stored as chunk metadata `section` and returned on every `Hit`. Chunks indexed earlier count as `body`.
+- Config `section_penalty` (0 = off) and `demoted_sections` (`exercises`): demoted chunks rank as if their cosine score were that much lower; the score itself is unchanged. Needs exact search. `run_eval.py --section-penalty`, `--demote`.
+- The refusal threshold now takes the highest cosine score among the vector hits rather than the first one (the same value whenever nothing reorders them).
+- `check_parity.py` ignores the new `section` key; parity with the v1 notebook still holds (448 chunks, identical vectors and results).
+- 10 tests (`tests/test_sections.py`); 130 pass.
+
+**Labels on the dataset:** 85 of 448 chunks are end matter (summary, points to ponder, exercises); checked page by page against the PDFs. Gravitation has no `SUMMARY` label yet: that page is unreadable until the font fix.
+
+**Results on `dev`**
+- Exercise chunks rarely compete with answers under exact search: the only answer they push out is q023, whose answer page is unreadable.
+- Retrieval only (`dev_sections_*.json`): penalty 0.02, 0.05, 0.1 or 1.0 on exercises changes no answer rank (recall@5 0.972, MRR 0.840 throughout); it replaces exercise chunks in the context of 13 questions. Demoting summary and points to ponder as well lowers MRR to 0.812 (q003 and q033 have their answer in a summary).
+- Gemini, penalty 0.05 (`dev_gemini_sections_0.05.json`) against `package_gemini` `dev`, both scored with the rechecked labels: answer rate 0.917 both, citation accuracy 1.00 both, citation precision 0.985 both, faithfulness 1.00 both, correct refusals 1.00 both. All 13 changed contexts gave the same outcome. (This run started seconds before commit `da63e69`, so its file shows uncommitted changes; the code was identical.)
+- **Decision:** labels kept (they cost nothing and Sprint 6 quizzes can use the exercises), penalty off: no measured benefit.
 
 ### Change 4: neighbouring chunks (built, off by default)
 

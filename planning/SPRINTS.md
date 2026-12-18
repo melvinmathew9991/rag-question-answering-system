@@ -2,15 +2,15 @@
 
 From an assignment notebook (v1.0) to a tutoring service that is measured, tested and usable (v2.0).
 
-> **Status (2026-12-17):** Sprints 0–2 done. Sprint 3 partly done (exact search; reranking, hybrid search and neighbouring chunks measured and off). Sprint 5 brought forward as a proof of concept for the submission and merged (PR #7). The rest of Sprint 3 and Sprints 4, 6, 7 and 8 remain. Live record: `docs/SPRINT_LOG.md`.
+> **Status (2026-12-18):** Sprints 0–2 done. Sprint 3 partly done (exact search; reranking, hybrid search and neighbouring chunks measured and off; end-of-chapter sections labelled; second-judge report done). Sprint 5 brought forward as a proof of concept for the submission and merged (PR #7). The rest of Sprint 3 and Sprints 4, 6, 7 and 8 remain. Live record: `docs/SPRINT_LOG.md`.
 
 ## Working rules
 
-1. **One branch per sprint**, named `sprint-N-<topic>`, merged to `main` only when its "Done when" is met.
+1. **One branch per sprint**, named `sprint-N-<topic>`, merged only when its "Done when" is met. While the submitted GitHub link is being graded, sprint branches start from and merge into `develop`; `main` stays at tag `v1.0-submitted-link` (from 2026-12-18).
 2. **Measure before changing.** The evaluation set and baseline (Sprint 1) are committed before any retrieval or prompt change. Every later sprint reports its numbers against that baseline.
 3. **Change one thing at a time.** Each retrieval change is evaluated on its own before it is combined with others, so a regression can be traced to its cause.
 4. **Never tune on the test questions.** Questions are split into `dev` (for tuning thresholds and settings) and `test` (scored once per sprint).
-5. **`v1.0-submission` is never changed.** It is the submitted version and stays reproducible.
+5. **`v1.0-submission` and `v1.0-submitted-link` are never changed.** The first is the notebook as first submitted, the second the repository as it stood when the link was submitted; both stay reproducible.
 6. **No secrets or personal paths in commits or outputs.** Sprint 2 adds this as an automated test (the earlier `check_and_zip.py` script was removed; its logic is kept at tag `v1.0-submission`).
 7. **One model per evaluation run.** Each run names its answering model (and judge model) and records it in the results. A run never mixes models, so a fallback is switched off while evaluating. Official baseline and `test` scores use Gemini; a local model may be used for quick `dev` experiments.
 
@@ -77,6 +77,7 @@ Estimates are in working days for one person.
 **Outputs:** comparison table (baseline vs each change vs combined), updated threshold.
 **Done when:** recall@5 and answer rate meet the Sprint 1 targets on `test` without lowering correct refusals; the Class 8 question that ranked 7th is answered.
 **Progress (2026-12-17):** exact search done and merged (PR #5). Reranking, hybrid search and neighbouring chunks built, tested and measured on `dev`, all off by default (results in the sprint log). Not done: exercise labelling, threshold recalibration, the combined `test` evaluation, and the second-judge report (the `dev` runs were judged by Gemini only). Sprint 5 was brought forward before these, for the submission.
+**Progress (2026-12-18):** exercise labelling done: chunks carry an end-of-chapter `section`; ranking exercises lower changed nothing on `dev`, so the penalty is off. Second-judge report done (`eval/results/second_judge_sprint3.md`): Gemini stays the metric. Next, in the agreed order: the Sprint 4 font fix (brought forward), then threshold recalibration and the combined `test` evaluation.
 
 ## Sprint 4: Ingestion quality and scale
 **Tasks:**
