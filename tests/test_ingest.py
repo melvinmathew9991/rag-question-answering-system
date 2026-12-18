@@ -7,6 +7,7 @@ from rag_qa.ingest import (
     ExtractionError,
     Page,
     clean_text,
+    decode_private_use,
     load_document,
     make_doc_id,
 )
@@ -19,6 +20,28 @@ def test_clean_text_repairs_pdf_artefacts():
 
 def test_clean_text_keeps_real_hyphens():
     assert clean_text("work-energy theorem") == "work-energy theorem"
+
+
+def shifted(text: str) -> str:
+    """Text as the Gravitation chapter's fonts store it: ASCII moved up by 0xF000."""
+    return "".join(chr(ord(c) + 0xF000) for c in text)
+
+
+def test_private_use_ascii_is_decoded():
+    stored = shifted("Law of periods: T2 = K R3.")
+    assert clean_text(stored) == "Law of periods: T2 = K R3."
+    assert decode_private_use("π " + shifted("~") + " \uf8eb") == "π ~ \uf8eb"   # only F020-F07E
+
+
+def test_decoding_can_be_switched_off_for_the_v1_parity_check():
+    stored = shifted("orbit")
+    assert clean_text(stored, decode=False) == stored
+
+
+def test_load_document_decodes_by_default(tmp_path):
+    path = write(tmp_path / "gravitation.txt", shifted("Kepler's law of areas").encode("utf-8"))
+    assert load_document(path)[0].text == "Kepler's law of areas"
+    assert load_document(path, decode=False)[0].text == shifted("Kepler's law of areas")
 
 
 def write(path: Path, content: bytes) -> Path:

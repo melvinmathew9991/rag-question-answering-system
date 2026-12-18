@@ -163,7 +163,7 @@ class VectorStore:
     def ingest(self, path: Path, meta: DocMeta, batch_size: int = 128) -> IngestResult:
         """Read, check, chunk, embed and store one file. Problems are returned, not raised."""
         try:
-            pages = load_document(path)
+            pages = load_document(path, self.config.decode_private_use)
         except EmptyDocumentError as error:
             return IngestResult(meta.filename, "empty", detail=str(error))
         except ExtractionError as error:

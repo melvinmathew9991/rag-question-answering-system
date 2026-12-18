@@ -29,9 +29,23 @@ class ExtractionError(IngestionError):
 
 LIGATURES = {"ﬀ": "ff", "ﬁ": "fi", "ﬂ": "fl", "ﬃ": "ffi", "ﬄ": "ffl"}
 
+# Some NCERT pages use fonts that map printable ASCII into Unicode's private use area,
+# U+F020 to U+F07E (7 of 17 Gravitation pages). Shifting back by 0xF000 restores the text.
+PRIVATE_USE_ASCII = {code: code - 0xF000 for code in range(0xF020, 0xF07F)}
 
-def clean_text(text: str) -> str:
-    """Repair common PDF problems without changing the meaning."""
+
+def decode_private_use(text: str) -> str:
+    """Turn private-use-area copies of ASCII characters back into ASCII. Other text is kept."""
+    return text.translate(PRIVATE_USE_ASCII)
+
+
+def clean_text(text: str, decode: bool = True) -> str:
+    """Repair common PDF problems without changing the meaning.
+
+    decode=False keeps private-use characters as the v1 notebook did (used by the parity check).
+    """
+    if decode:
+        text = decode_private_use(text)
     for symbol, letters in LIGATURES.items():
         text = text.replace(symbol, letters)
     text = text.replace("­", "").replace("\x00", "")
@@ -40,7 +54,7 @@ def clean_text(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def read_pdf(path: Path) -> list[Page]:
+def read_pdf(path: Path, decode: bool = True) -> list[Page]:
     """Read a PDF one page at a time, keeping paragraphs as separate lines."""
     import pymupdf
 
@@ -50,32 +64,35 @@ def read_pdf(path: Path) -> list[Page]:
             raise ExtractionError("PDF is password protected")
         for number in range(1, pdf.page_count + 1):
             page = pdf[number - 1]
-            blocks = [clean_text(b[4]) for b in page.get_text("blocks") if b[6] == 0]
+            blocks = [clean_text(b[4], decode) for b in page.get_text("blocks") if b[6] == 0]
             pages.append(Page(number, "\n".join(block for block in blocks if block)))
     return pages
 
 
-def read_docx(path: Path) -> list[Page]:
+def read_docx(path: Path, decode: bool = True) -> list[Page]:
     """Read DOCX paragraphs and table cells. Word files do not store fixed page numbers."""
     from docx import Document
 
     document = Document(str(path))
     lines = [p.text for p in document.paragraphs]
     lines += [cell.text for table in document.tables for row in table.rows for cell in row.cells]
-    return [Page(-1, "\n".join(clean_text(line) for line in lines if line.strip()))]
+    return [Page(-1, "\n".join(clean_text(line, decode) for line in lines if line.strip()))]
 
 
-def read_txt(path: Path) -> list[Page]:
+def read_txt(path: Path, decode: bool = True) -> list[Page]:
     """Read a UTF-8 text file. Blank lines separate paragraphs."""
     paragraphs = re.split(r"\n\s*\n", path.read_text(encoding="utf-8-sig"))
-    return [Page(-1, "\n".join(clean_text(p) for p in paragraphs if p.strip()))]
+    return [Page(-1, "\n".join(clean_text(p, decode) for p in paragraphs if p.strip()))]
 
 
 READERS = {".pdf": read_pdf, ".docx": read_docx, ".txt": read_txt}
 
 
-def load_document(path: Path) -> list[Page]:
-    """Return the pages that contain text, or raise a clear ingestion error."""
+def load_document(path: Path, decode: bool = True) -> list[Page]:
+    """Return the pages that contain text, or raise a clear ingestion error.
+
+    decode: turn private-use copies of ASCII back into text (see decode_private_use).
+    """
     path = Path(path)
     if not path.exists():
         raise ExtractionError("File not found")
@@ -85,7 +102,7 @@ def load_document(path: Path) -> list[Page]:
     if path.stat().st_size == 0:
         raise EmptyDocumentError("File is empty (0 bytes)")
     try:
-        pages = [page for page in reader(path) if page.text.strip()]
+        pages = [page for page in reader(path, decode) if page.text.strip()]
     except IngestionError:
         raise
     except Exception as error:

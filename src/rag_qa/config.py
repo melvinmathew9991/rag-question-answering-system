@@ -15,6 +15,9 @@ class Config:
     collection_name: str = "study_materials"
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     query_instruction: str = "Represent this sentence for searching relevant passages: "
+    # Shift private-use copies of ASCII (U+F020-F07E) back to text when reading (Sprint 3,
+    # brought forward from Sprint 4). False reads text as the v1 notebook did.
+    decode_private_use: bool = True
     chunk_size: int = 1000     # characters
     chunk_overlap: int = 150   # characters
     top_k: int = 5
