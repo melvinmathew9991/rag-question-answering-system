@@ -78,6 +78,7 @@ Estimates are in working days for one person.
 **Done when:** recall@5 and answer rate meet the Sprint 1 targets on `test` without lowering correct refusals; the Class 8 question that ranked 7th is answered.
 **Progress (2026-12-17):** exact search done and merged (PR #5). Reranking, hybrid search and neighbouring chunks built, tested and measured on `dev`, all off by default (results in the sprint log). Not done: exercise labelling, threshold recalibration, the combined `test` evaluation, and the second-judge report (the `dev` runs were judged by Gemini only). Sprint 5 was brought forward before these, for the submission.
 **Progress (2026-12-18):** exercise labelling done: chunks carry an end-of-chapter `section`; ranking exercises lower changed nothing on `dev`, so the penalty is off. Second-judge report done (`eval/results/second_judge_sprint3.md`): Gemini stays the metric. Next, in the agreed order: the Sprint 4 font fix (brought forward), then threshold recalibration and the combined `test` evaluation.
+**Progress (2026-12-18, later):** font fix done and on (dev recall@5 1.000, MRR 0.868; q023 found). Threshold: one value of 0.60 for both subjects proposed from `dev`, waiting for a Gemini check of the four near misses it lets through. Gemini runs now answer and judge on separate days because of the free-tier quota. Remaining: that check, then the combined `test` evaluation.
 
 ## Sprint 4: Ingestion quality and scale
 **Tasks:**

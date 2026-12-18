@@ -345,6 +345,8 @@ def main() -> None:
     parser.add_argument("--neighbours", type=int,
                         help="top hits that bring their neighbouring chunks (default 0 = off)")
     parser.add_argument("--neighbour-chars", type=int, help="characters per neighbour (400)")
+    parser.add_argument("--score-threshold", type=float,
+                        help="refusal threshold on the best cosine score (default 0.66)")
     parser.add_argument("--section-penalty", type=float,
                         help="rank exercise chunks this much lower (default 0 = off)")
     parser.add_argument("--demote", nargs="+",
@@ -364,6 +366,7 @@ def main() -> None:
                              rrf_k=args.rrf_k, neighbour_hits=args.neighbours,
                              neighbour_chars=args.neighbour_chars,
                              section_penalty=args.section_penalty,
+                             score_threshold=args.score_threshold,
                              demoted_sections=tuple(args.demote) if args.demote else None)
     judge_name = args.judge_provider or "gemini"
     judge_model = args.judge_model or DEFAULT_MODELS[judge_name]

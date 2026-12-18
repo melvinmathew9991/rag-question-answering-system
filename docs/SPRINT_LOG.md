@@ -1,6 +1,6 @@
 # Sprint log
 
-> **Current status (2026-12-18):** Submitted (GitHub link; `main` frozen at tag `v1.0-submitted-link`, work continues on `develop`). Sprints 0 to 2 are complete. Sprint 3 is partly done: exact search is on by default; reranking, hybrid search and neighbouring chunks are built and measured, all off by default; end-of-chapter sections are labelled (penalty off) and the second-judge report is done; the font fix, threshold recalibration and the `test` evaluation remain. Sprint 5 was brought forward as a proof of concept (FastAPI and Streamlit, PR #7). The local-model fallback (PR #4) is built, off by default. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+> **Current status (2026-12-18):** Submitted (GitHub link; `main` frozen at tag `v1.0-submitted-link`, work continues on `develop`). Sprints 0 to 2 are complete. Sprint 3 is partly done: exact search is on by default; reranking, hybrid search and neighbouring chunks are built and measured, all off by default; end-of-chapter sections are labelled (penalty off), the second-judge report is done, and private-use font characters are decoded (Gravitation readable); a threshold of 0.60 is proposed and waits for a Gemini check; the `test` evaluation remains. Sprint 5 was brought forward as a proof of concept (FastAPI and Streamlit, PR #7). The local-model fallback (PR #4) is built, off by default. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
 
 ## Answer-page label recheck (2026-12-17)
 
@@ -79,6 +79,39 @@ The last open step of Sprint 2: all 91 questions through the package with Gemini
 ## Sprint 3: Retrieval upgrade (started 2026-12-17, in progress)
 
 **Branching from 2026-12-18:** the assignment was submitted as a GitHub link, which shows `main`. `main` (`81e9efb`) is tagged `v1.0-submitted-link` and stays unchanged until grading is over; work continues on `develop`, with sprint branches cut from it. **Order agreed with the owner:** exercise labelling and the second judge first, then the private-use font fix brought forward from Sprint 4, then threshold recalibration and the combined `test` evaluation, so that the threshold and the one-time `test` run see the repaired Gravitation pages.
+
+### Change 7: refusal threshold recalibration (2026-12-18, proposed, waiting for a Gemini check)
+
+Tuned on `dev` only, on the best cosine score with decoded text (`dev_decoded.json`); the reranker is off, so there is no reranker score to calibrate. The threshold is a cheap first gate; Gemini's own `answerable` check is the second.
+
+| Threshold | Answerable blocked (of 36) | Near misses sent to Gemini (of 5) | Unrelated sent (of 5) | Wrong class sent (of 2) |
+|---|---|---|---|---|
+| 0.55–0.58 | 0 | 5 | 1 | 1 |
+| 0.59 | 0 | 5 | 1 | 0 |
+| **0.60** | **0** | **4** | **1** | **0** |
+| 0.62 | 1 | 3 | 1 | 0 |
+| 0.66 (current) | 1 (q043) | 0 | 1 | 0 |
+
+- Physics: answerable 0.611 (q043) to 0.855; near misses 0.593 to 0.642, so they overlap the answerable range and no threshold separates them. The unrelated q084 ("rules of cricket", 0.704) already passes 0.66 and Gemini refuses it in every run. At 0.66, q029 passes by 0.0003.
+- Science (Class 8): answerable 0.709 to 0.846, wrong-class 0.527 and 0.587. Any value between them works.
+- **Per-subject thresholds are not needed:** one value of 0.60 passes every answerable `dev` question in both subjects and blocks both wrong-class questions. Science has only 7 `dev` questions, too few to tune a value of its own.
+- **Proposal: 0.66 → 0.60**, which fixes q043 and gives q029 a margin. The cost is 4 more near misses reaching Gemini (q068, q072, q074, q076), so the guardrail now depends on Gemini refusing them.
+- **Not changed yet.** The next `dev` run with Gemini uses `--score-threshold 0.60` (new option in `run_eval.py`). The default changes only if Gemini refuses all four near misses and every other refusal holds.
+
+### Change 6: private-use font characters decoded (2026-12-18, on; brought forward from Sprint 4)
+
+**Built**
+- `rag_qa.ingest.decode_private_use()`: characters U+F020–F07E are shifted back by 0xF000 to the ASCII they stand for. Other private-use glyphs (equation bracket pieces, U+F8xx, about 300 characters) are kept. Applied in `clean_text()` for every format.
+- Config `decode_private_use` (on). `check_parity.py` turns it off, because the v1 notebook read the text without it; parity still holds.
+- 3 tests; 133 pass.
+
+**Effect on the index:** 448 → 446 chunks. Gravitation: 48 of 60 chunks change and are now readable, including Kepler's law of periods and the chapter summary (pages 13–14, now labelled `summary`). Work, Energy and Power: 2 chunks change (equation parentheses). Other documents unchanged. The labels still validate.
+
+**Results on `dev`, retrieval only (`dev_decoded.json`):** recall@5 0.972 → **1.000**, MRR@10 0.840 → **0.868**. q023 (universal law of gravitation) goes from not found to rank 1, top score 0.70 → 0.83. Threshold blocks unchanged.
+
+**Gemini on `dev`: not completed.** The free-tier daily quota ran out at q050 (`429 RESOURCE_EXHAUSTED`); 7 of 48 questions failed and 4 answers were not judged, so the run was set aside. Before that, q023 was answered for the first time and judged faithful. To stay within the quota, answering and judging are run on separate days from now on (`--no-judge`, then `--rejudge`).
+
+**Note for local use:** an index built before this change still holds the unreadable text. The web app indexes only an empty store, so delete `chroma_db/` once.
 
 ### Second judge (2026-12-18)
 
