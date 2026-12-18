@@ -52,7 +52,28 @@ No target value has changed. One change to the measurement:
 - **Effect:** the baseline rises as well (citation accuracy on `test` 20/25 → 24/25), so this is not an improvement in the system. The targets were set against the original labels and are easier to reach with the new ones, so both scores are reported.
 - **Not blind:** the recheck was done after the results were known.
 
-## Where the targets stand (2026-12-17, at submission)
+## Where the targets stand (2026-12-18, end of Sprint 3, faithfulness not yet judged)
+
+Measured once on `test` (`eval/results/test_sprint3.json`, commit `a6f7c42`, Gemini, no service errors): exact search, private-use text decoded, threshold 0.60; reranking, hybrid search, neighbouring chunks and the exercise penalty off. Scored with the rechecked labels. No target changed.
+
+| Metric (`test`) | At submission (rechecked labels) | End of Sprint 3 | Target | |
+|---|---|---|---|---|
+| Recall@5 | 29/31 (0.935) | **30/31 (0.968)** | ≥ 0.94 | met |
+| MRR@10 | 0.83 | **0.866** | ≥ 0.85 | met |
+| Answer rate | 28/31 (0.90) | 29/31 (0.935) | ≥ 0.95 | not met |
+| False refusals | 3 (q026, q051, q066) | 2 (q051, q066) | ≤ 1 | not met |
+| Citation accuracy | 27/28 (0.96) | **29/29 (1.00)** | ≥ 0.92 | met |
+| Citation precision | 0.89 | **0.966** | ≥ 0.85 | met |
+| Correct refusals | 12/12 | **12/12** | stays 12/12 | met |
+| Mean prompt tokens | 972 | 1,098 | ≤ 1,400 | met |
+| Service errors | 0 | 0 | ≤ 1% | met |
+| Faithfulness | 27/28 (0.96) | pending (`--rejudge`) | ≥ 0.95 | |
+
+- **Specific cases:** q022 (Kepler's law of periods) answered from Gravitation pp. 3 and 13: met. q013 and q059 now rank 1 and 3 and cite labelled pages: met. q043 answered on `dev`: met. q066 not met: its answer is only in the revision notes, whose chunk is not in the top 10 (top score 0.71 passes the threshold, so the threshold is no longer the cause).
+- **The two false refusals are not threshold refusals.** q051 (three modes of heat transfer) has its answer page at rank 4 and Gemini judges the context insufficient, as before Sprint 3; q048 on `dev` is the same pattern. q066 is a retrieval miss in the notes DOCX (two 1,000-character chunks covering four chapters). Levers: Sprint 4 section-aware chunking (notes by topic), and the reranker if a GPU is available.
+- **Latency** (median 1.1 s, p90 1.7 s) is not comparable with the baseline yet (Sprint 7).
+
+## Where the targets stood (2026-12-17, at submission)
 
 Measured on `test` by the Sprint 2 confirmation run (`eval/results/package_gemini.json`: the package with Gemini, exact search, none of the Sprint 3 options switched on). This is the system as submitted. It does not change any target.
 
