@@ -346,7 +346,7 @@ def main() -> None:
                         help="top hits that bring their neighbouring chunks (default 0 = off)")
     parser.add_argument("--neighbour-chars", type=int, help="characters per neighbour (400)")
     parser.add_argument("--score-threshold", type=float,
-                        help="refusal threshold on the best cosine score (default 0.66)")
+                        help="refusal threshold on the best cosine score (default 0.60)")
     parser.add_argument("--section-penalty", type=float,
                         help="rank exercise chunks this much lower (default 0 = off)")
     parser.add_argument("--demote", nargs="+",

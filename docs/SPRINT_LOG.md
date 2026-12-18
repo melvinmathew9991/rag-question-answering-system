@@ -1,6 +1,6 @@
 # Sprint log
 
-> **Current status (2026-12-18):** Submitted (GitHub link; `main` frozen at tag `v1.0-submitted-link`, work continues on `develop`). Sprints 0 to 2 are complete. Sprint 3 is partly done: exact search is on by default; reranking, hybrid search and neighbouring chunks are built and measured, all off by default; end-of-chapter sections are labelled (penalty off), the second-judge report is done, and private-use font characters are decoded (Gravitation readable); a threshold of 0.60 is proposed and waits for a Gemini check; the `test` evaluation remains. Sprint 5 was brought forward as a proof of concept (FastAPI and Streamlit, PR #7). The local-model fallback (PR #4) is built, off by default. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+> **Current status (2026-12-18):** Submitted (GitHub link; `main` frozen at tag `v1.0-submitted-link`, work continues on `develop`). Sprints 0 to 2 are complete. Sprint 3 is partly done: exact search is on by default; reranking, hybrid search and neighbouring chunks are built and measured, all off by default; end-of-chapter sections are labelled (penalty off), the second-judge report is done, and private-use font characters are decoded (Gravitation readable); the refusal threshold is now 0.60 (checked with Gemini on `dev`); the combined `test` evaluation remains. Sprint 5 was brought forward as a proof of concept (FastAPI and Streamlit, PR #7). The local-model fallback (PR #4) is built, off by default. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
 
 ## Answer-page label recheck (2026-12-17)
 
@@ -80,7 +80,7 @@ The last open step of Sprint 2: all 91 questions through the package with Gemini
 
 **Branching from 2026-12-18:** the assignment was submitted as a GitHub link, which shows `main`. `main` (`81e9efb`) is tagged `v1.0-submitted-link` and stays unchanged until grading is over; work continues on `develop`, with sprint branches cut from it. **Order agreed with the owner:** exercise labelling and the second judge first, then the private-use font fix brought forward from Sprint 4, then threshold recalibration and the combined `test` evaluation, so that the threshold and the one-time `test` run see the repaired Gravitation pages.
 
-### Change 7: refusal threshold recalibration (2026-12-18, proposed, waiting for a Gemini check)
+### Change 7: refusal threshold recalibration (2026-12-18, 0.66 → 0.60, applied)
 
 Tuned on `dev` only, on the best cosine score with decoded text (`dev_decoded.json`); the reranker is off, so there is no reranker score to calibrate. The threshold is a cheap first gate; Gemini's own `answerable` check is the second.
 
@@ -96,7 +96,24 @@ Tuned on `dev` only, on the best cosine score with decoded text (`dev_decoded.js
 - Science (Class 8): answerable 0.709 to 0.846, wrong-class 0.527 and 0.587. Any value between them works.
 - **Per-subject thresholds are not needed:** one value of 0.60 passes every answerable `dev` question in both subjects and blocks both wrong-class questions. Science has only 7 `dev` questions, too few to tune a value of its own.
 - **Proposal: 0.66 → 0.60**, which fixes q043 and gives q029 a margin. The cost is 4 more near misses reaching Gemini (q068, q072, q074, q076), so the guardrail now depends on Gemini refusing them.
-- **Not changed yet.** The next `dev` run with Gemini uses `--score-threshold 0.60` (new option in `run_eval.py`). The default changes only if Gemini refuses all four near misses and every other refusal holds.
+- **Not changed until checked.** The next `dev` run with Gemini used `--score-threshold 0.60` (new option in `run_eval.py`); the default would change only if Gemini refused all four near misses and every other refusal held.
+
+**Gemini check on `dev`** (`dev_gemini_threshold_0.60.json`, commit `d92b263`, answers not judged yet; against `package_gemini` `dev`, both scored with the rechecked labels):
+
+| `dev` | Before (0.66, text not decoded) | After (0.60, decoded) |
+|---|---|---|
+| Recall@5 | 0.972 | 1.000 |
+| MRR@10 | 0.808 | 0.868 |
+| Answer rate | 0.917 (33/36) | **0.972 (35/36)** |
+| False refusals | 3 (q023, q043, q048) | **1 (q048)** |
+| Correct refusals | 12/12 | **12/12** |
+| Citation accuracy / precision | 1.000 / 0.985 | 1.000 / 0.986 |
+| Service errors | 0 | 0 |
+| Mean prompt tokens | 1,021 | 1,166 (more questions reach the model) |
+
+- All five near misses, the unrelated q084 and both wrong-class questions were refused by Gemini. q023 (font fix) and q043 (threshold) are now answered.
+- q048 (anomalous expansion of water) is refused by Gemini itself, not by the threshold: its answer page is at rank 4.
+- **Decision:** default `score_threshold` 0.60. `check_parity.py` keeps 0.66 for the v1 notebook comparison; parity still holds. Faithfulness of these answers is judged later with `--rejudge` (quota).
 
 ### Change 6: private-use font characters decoded (2026-12-18, on; brought forward from Sprint 4)
 

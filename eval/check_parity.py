@@ -98,9 +98,10 @@ def load_package(chroma_dir: Path):
             self.prompts.append(prompt)
             return scripted_reply(prompt), Usage(True)
 
-    # The v1 notebook neither decodes private-use characters nor searches exactly.
+    # The v1 notebook neither decodes private-use characters nor searches exactly, and its
+    # threshold is 0.66.
     pipeline = RAGPipeline(Config(chroma_dir=chroma_dir, exact_search=False,
-                                  decode_private_use=False),
+                                  decode_private_use=False, score_threshold=0.66),
                            provider=ScriptedProvider(), reset=True)
     pipeline.ingest_dataset()
     return pipeline

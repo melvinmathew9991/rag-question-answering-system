@@ -1,0 +1,2122 @@
+{
+ "name": "dev_gemini_threshold_0.60",
+ "created": "2026-12-18T08:10:28+00:00",
+ "git": {
+  "commit": "d92b263",
+  "branch": "sprint-3-retrieval",
+  "uncommitted_changes": false
+ },
+ "settings": {
+  "llm_provider": "gemini",
+  "llm_model": "gemini-3.5-flash-lite",
+  "judge_provider": null,
+  "judge_model": null,
+  "exact_search": true,
+  "reranker_model": null,
+  "rerank_candidates": null,
+  "rerank_max_length": null,
+  "hybrid_search": false,
+  "hybrid_pool": null,
+  "rrf_k": null,
+  "neighbour_hits": 0,
+  "neighbour_chars": null,
+  "section_penalty": 0.0,
+  "demoted_sections": null,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "chunk_size": 1000,
+  "chunk_overlap": 150,
+  "top_k": 5,
+  "score_threshold": 0.6,
+  "chunks_indexed": 446,
+  "split": "dev",
+  "limit": null,
+  "judge": false,
+  "min_interval": 4.5
+ },
+ "summary": {
+  "all": {
+   "questions": 48,
+   "answerable": 36,
+   "retrieval_recall_at_5": 1.0,
+   "retrieval_recall_at_10": 1.0,
+   "retrieval_mrr_at_10": 0.868,
+   "answer_rate": 0.972,
+   "false_refusal_rate": 0.028,
+   "error_rate": 0.0,
+   "citation_accuracy": 1.0,
+   "citation_precision": 0.986,
+   "faithfulness": null,
+   "judged": 0,
+   "correct_refusal_near_miss": 1.0,
+   "correct_refusal_unrelated": 1.0,
+   "correct_refusal_wrong_class": 1.0,
+   "correct_refusal_all": 1.0,
+   "latency_median_s": 1.02,
+   "latency_p90_s": 1.32,
+   "mean_prompt_tokens": 1166.3,
+   "mean_output_tokens": 57.6,
+   "llm_call_rate": 0.854
+  },
+  "dev": {
+   "questions": 48,
+   "answerable": 36,
+   "retrieval_recall_at_5": 1.0,
+   "retrieval_recall_at_10": 1.0,
+   "retrieval_mrr_at_10": 0.868,
+   "answer_rate": 0.972,
+   "false_refusal_rate": 0.028,
+   "error_rate": 0.0,
+   "citation_accuracy": 1.0,
+   "citation_precision": 0.986,
+   "faithfulness": null,
+   "judged": 0,
+   "correct_refusal_near_miss": 1.0,
+   "correct_refusal_unrelated": 1.0,
+   "correct_refusal_wrong_class": 1.0,
+   "correct_refusal_all": 1.0,
+   "latency_median_s": 1.02,
+   "latency_p90_s": 1.32,
+   "mean_prompt_tokens": 1166.3,
+   "mean_output_tokens": 57.6,
+   "llm_call_rate": 0.854
+  }
+ },
+ "per_document": {
+  "physics_11_ch04_laws_of_motion.pdf": {
+   "questions": 6,
+   "recall_at_5": 1.0,
+   "answer_rate": 1.0
+  },
+  "physics_11_ch05_work_energy_power.pdf": {
+   "questions": 5,
+   "recall_at_5": 1.0,
+   "answer_rate": 1.0
+  },
+  "physics_11_ch07_gravitation.pdf": {
+   "questions": 5,
+   "recall_at_5": 1.0,
+   "answer_rate": 1.0
+  },
+  "physics_11_ch09_fluids.pdf": {
+   "questions": 7,
+   "recall_at_5": 1.0,
+   "answer_rate": 1.0
+  },
+  "physics_11_ch10_thermal.pdf": {
+   "questions": 6,
+   "recall_at_5": 1.0,
+   "answer_rate": 0.833
+  },
+  "physics_11_notes.docx": {
+   "questions": 2,
+   "recall_at_5": 1.0,
+   "answer_rate": 1.0
+  },
+  "science_08_pressure.pdf": {
+   "questions": 5,
+   "recall_at_5": 1.0,
+   "answer_rate": 1.0
+  }
+ },
+ "llm_calls": {
+  "answer": 41,
+  "judge": 0,
+  "failed": 0
+ },
+ "questions": [
+  {
+   "id": "q001",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What did Galileo observe about objects moving up and down an inclined plane?",
+   "expected": [
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "pages": [
+      2
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "Galileo studied how things move on a slanted board or inclined plane. He noticed that objects moving down the plane speed up or accelerate. On the other hand, objects moving up the plane slow down or retard.",
+   "sources": [
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "page": 2,
+     "relevance_score": 0.82
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.8158,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:2",
+    "physics_11_ch07_gravitation.pdf:1",
+    "physics_11_ch07_gravitation.pdf:1",
+    "physics_11_ch04_laws_of_motion.pdf:2",
+    "physics_11_ch07_gravitation.pdf:2"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 1.701,
+   "llm_calls": 1,
+   "prompt_tokens": 1278,
+   "output_tokens": 70,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q003",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How does Newton's second law relate force to momentum?",
+   "expected": [
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "pages": [
+      6,
+      18
+     ]
+    },
+    {
+     "document": "physics_11_notes.docx",
+     "pages": null
+    }
+   ],
+   "status": "success",
+   "answer": "Newton's second law states that the rate of change of momentum of a body is proportional to the applied force. This change takes place in the direction in which the force acts. In equation form, the force is equal to the derivative of momentum with respect to time.",
+   "sources": [
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "page": 18,
+     "relevance_score": 0.85
+    },
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "page": 6,
+     "relevance_score": 0.84
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.8546,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:18",
+    "physics_11_ch04_laws_of_motion.pdf:5",
+    "physics_11_ch04_laws_of_motion.pdf:6",
+    "physics_11_ch04_laws_of_motion.pdf:5",
+    "physics_11_ch04_laws_of_motion.pdf:6"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 0.87,
+   "llm_calls": 1,
+   "prompt_tokens": 1481,
+   "output_tokens": 84,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q005",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is impulse?",
+   "expected": [
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "pages": [
+      7,
+      18
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "Impulse is the product of force and time duration. It is equal to the change in momentum of a body. This idea is useful when a large force acts for a very short time.",
+   "sources": [
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "page": 7,
+     "relevance_score": 0.71
+    },
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "page": 18,
+     "relevance_score": 0.71
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7117,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:7",
+    "physics_11_ch04_laws_of_motion.pdf:18",
+    "physics_11_ch04_laws_of_motion.pdf:8",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch04_laws_of_motion.pdf:9"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 1.262,
+   "llm_calls": 1,
+   "prompt_tokens": 1277,
+   "output_tokens": 68,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q007",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "Why does a gun recoil when a bullet is fired?",
+   "expected": [
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "pages": [
+      9
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "When a bullet is fired, the gun exerts a force on the bullet. According to the third law of motion, the bullet exerts an equal and opposite force on the gun. These forces create equal and opposite changes in momentum for both the bullet and the gun. Since the total momentum of the isolated system stays unchanged, the gun moves backward, which is the recoil.",
+   "sources": [
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "page": 9,
+     "relevance_score": 0.75
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7494,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:9",
+    "physics_11_ch04_laws_of_motion.pdf:7",
+    "physics_11_ch04_laws_of_motion.pdf:5",
+    "physics_11_ch04_laws_of_motion.pdf:22",
+    "physics_11_ch04_laws_of_motion.pdf:9"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 0.949,
+   "llm_calls": 1,
+   "prompt_tokens": 1482,
+   "output_tokens": 104,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q009",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How do ball bearings and lubricants reduce friction in machines?",
+   "expected": [
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "pages": [
+      14
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "Lubricants are used to reduce kinetic friction in a machine. Ball bearings also help because the rolling friction between them and the contact surfaces is very small, which reduces power dissipation.",
+   "sources": [
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "page": 14,
+     "relevance_score": 0.79
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.799,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:14",
+    "physics_11_ch04_laws_of_motion.pdf:14",
+    "physics_11_ch04_laws_of_motion.pdf:14",
+    "physics_11_ch04_laws_of_motion.pdf:12",
+    "physics_11_ch09_fluids.pdf:7"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 0.752,
+   "llm_calls": 1,
+   "prompt_tokens": 1128,
+   "output_tokens": 67,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q011",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "Why are roads banked at curves?",
+   "expected": [
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "pages": [
+      15,
+      16
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "We bank roads at curves to reduce how much friction helps the car move in a circle. This helps lower the wear and tear on the car tyres. It also allows cars to have a greater maximum possible speed than they would on a flat road.",
+   "sources": [
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "page": 16,
+     "relevance_score": 0.67
+    },
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "page": 15,
+     "relevance_score": 0.67
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7085,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:15",
+    "physics_11_ch04_laws_of_motion.pdf:16",
+    "physics_11_ch04_laws_of_motion.pdf:15",
+    "physics_11_ch04_laws_of_motion.pdf:16",
+    "physics_11_ch04_laws_of_motion.pdf:16"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 1.155,
+   "llm_calls": 1,
+   "prompt_tokens": 1540,
+   "output_tokens": 84,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q012",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How is work defined in physics?",
+   "expected": [
+    {
+     "document": "physics_11_ch05_work_energy_power.pdf",
+     "pages": [
+      3,
+      4
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "In physics, work is related to force and the displacement over which it acts. It is defined as the product of the displacement and the component of the force along that displacement. The work done on a particle is equal to the change in its kinetic energy.",
+   "sources": [
+    {
+     "document": "physics_11_ch05_work_energy_power.pdf",
+     "page": 3,
+     "relevance_score": 0.77
+    }
+   ],
+   "retrieval_rank": 2,
+   "top_score": 0.8005,
+   "top_hits": [
+    "physics_11_ch05_work_energy_power.pdf:1",
+    "physics_11_ch05_work_energy_power.pdf:3",
+    "physics_11_ch05_work_energy_power.pdf:4",
+    "physics_11_ch05_work_energy_power.pdf:17",
+    "physics_11_ch05_work_energy_power.pdf:3"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 0.776,
+   "llm_calls": 1,
+   "prompt_tokens": 1465,
+   "output_tokens": 86,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q014",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the work-energy theorem?",
+   "expected": [
+    {
+     "document": "physics_11_ch05_work_energy_power.pdf",
+     "pages": [
+      3,
+      6,
+      16
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "The work-energy theorem states that the change in kinetic energy of a particle is equal to the total work done on it by the net force. In simple words, the difference between the final and initial kinetic energies of an object equals the work done by the force acting on it.",
+   "sources": [
+    {
+     "document": "physics_11_ch05_work_energy_power.pdf",
+     "page": 3,
+     "relevance_score": 0.75
+    }
+   ],
+   "retrieval_rank": 2,
+   "top_score": 0.7862,
+   "top_hits": [
+    "physics_11_ch05_work_energy_power.pdf:12",
+    "physics_11_ch05_work_energy_power.pdf:6",
+    "physics_11_ch05_work_energy_power.pdf:3",
+    "physics_11_ch05_work_energy_power.pdf:7",
+    "physics_11_ch05_work_energy_power.pdf:3"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 1.209,
+   "llm_calls": 1,
+   "prompt_tokens": 1716,
+   "output_tokens": 74,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q016",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the principle of conservation of mechanical energy?",
+   "expected": [
+    {
+     "document": "physics_11_ch05_work_energy_power.pdf",
+     "pages": [
+      8,
+      16
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "The principle of conservation of mechanical energy states that the total mechanical energy of a body remains constant. This happens if the only forces acting on the body are conservative forces.",
+   "sources": [
+    {
+     "document": "physics_11_ch05_work_energy_power.pdf",
+     "page": 16,
+     "relevance_score": 0.78
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.8272,
+   "top_hits": [
+    "physics_11_ch05_work_energy_power.pdf:8",
+    "physics_11_ch05_work_energy_power.pdf:8",
+    "physics_11_ch05_work_energy_power.pdf:16",
+    "physics_11_ch05_work_energy_power.pdf:12",
+    "physics_11_ch05_work_energy_power.pdf:9"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 0.956,
+   "llm_calls": 1,
+   "prompt_tokens": 1511,
+   "output_tokens": 64,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q018",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is power and what is its SI unit?",
+   "expected": [
+    {
+     "document": "physics_11_ch05_work_energy_power.pdf",
+     "pages": [
+      13
+     ]
+    },
+    {
+     "document": "physics_11_notes.docx",
+     "pages": null,
+     "key_phrase": "rate of doing work"
+    }
+   ],
+   "status": "success",
+   "answer": "Power is defined as the time rate at which work is done or energy is transferred. In the SI system, its unit is called a watt (W). One watt is equal to 1 joule per second.",
+   "sources": [
+    {
+     "document": "physics_11_ch05_work_energy_power.pdf",
+     "page": 13,
+     "relevance_score": 0.77
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7745,
+   "top_hits": [
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch09_fluids.pdf:2",
+    "physics_11_notes.docx:-1",
+    "physics_11_ch10_thermal.pdf:2"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 0.751,
+   "llm_calls": 1,
+   "prompt_tokens": 1227,
+   "output_tokens": 78,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q020",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "Is linear momentum conserved in every collision?",
+   "expected": [
+    {
+     "document": "physics_11_ch05_work_energy_power.pdf",
+     "pages": [
+      14,
+      17
+     ]
+    },
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "pages": [
+      10
+     ],
+     "key_phrase": "whether the collision is elastic or inelastic"
+    }
+   ],
+   "status": "success",
+   "answer": "Yes, linear momentum is always conserved in all collisions. The initial momentum of the system equals the final momentum of the system. This rule is always true during collisions.",
+   "sources": [
+    {
+     "document": "physics_11_ch05_work_energy_power.pdf",
+     "page": 14,
+     "relevance_score": 0.8
+    }
+   ],
+   "retrieval_rank": 2,
+   "top_score": 0.8256,
+   "top_hits": [
+    "physics_11_ch05_work_energy_power.pdf:15",
+    "physics_11_ch05_work_energy_power.pdf:14",
+    "physics_11_ch04_laws_of_motion.pdf:10",
+    "physics_11_ch05_work_energy_power.pdf:19",
+    "physics_11_ch05_work_energy_power.pdf:17"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 1.031,
+   "llm_calls": 1,
+   "prompt_tokens": 1432,
+   "output_tokens": 60,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q021",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is Kepler's law of areas?",
+   "expected": [
+    {
+     "document": "physics_11_ch07_gravitation.pdf",
+     "pages": [
+      2,
+      3,
+      13
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "Kepler's law of areas states that the line joining any planet to the Sun sweeps out equal areas in equal intervals of time. This happens because the force of gravitation is a central force, which keeps angular momentum conserved.",
+   "sources": [
+    {
+     "document": "physics_11_ch07_gravitation.pdf",
+     "page": 13,
+     "relevance_score": 0.73
+    },
+    {
+     "document": "physics_11_ch07_gravitation.pdf",
+     "page": 3,
+     "relevance_score": 0.73
+    },
+    {
+     "document": "physics_11_ch07_gravitation.pdf",
+     "page": 2,
+     "relevance_score": 0.69
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7309,
+   "top_hits": [
+    "physics_11_ch07_gravitation.pdf:13",
+    "physics_11_ch07_gravitation.pdf:3",
+    "physics_11_ch07_gravitation.pdf:3",
+    "physics_11_ch07_gravitation.pdf:2",
+    "physics_11_ch07_gravitation.pdf:11"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 0.824,
+   "llm_calls": 1,
+   "prompt_tokens": 1710,
+   "output_tokens": 84,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q023",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is Newton's universal law of gravitation?",
+   "expected": [
+    {
+     "document": "physics_11_ch07_gravitation.pdf",
+     "pages": [
+      4,
+      13
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "Newton's law of universal gravitation states that every body in the universe attracts every other body. This force is directly proportional to the product of their masses and inversely proportional to the square of the distance between them.",
+   "sources": [
+    {
+     "document": "physics_11_ch07_gravitation.pdf",
+     "page": 4,
+     "relevance_score": 0.8
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.8325,
+   "top_hits": [
+    "physics_11_ch07_gravitation.pdf:13",
+    "physics_11_ch07_gravitation.pdf:4",
+    "physics_11_ch07_gravitation.pdf:4",
+    "physics_11_ch04_laws_of_motion.pdf:6",
+    "physics_11_ch07_gravitation.pdf:5"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 1.224,
+   "llm_calls": 1,
+   "prompt_tokens": 1622,
+   "output_tokens": 73,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q025",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How does the acceleration due to gravity change with height above the Earth?",
+   "expected": [
+    {
+     "document": "physics_11_ch07_gravitation.pdf",
+     "pages": [
+      7,
+      8,
+      13
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "When you go up to a height above the Earth, the acceleration due to gravity gets smaller. It is at its highest value right on the surface of the Earth. As you move higher up, it decreases.",
+   "sources": [
+    {
+     "document": "physics_11_ch07_gravitation.pdf",
+     "page": 8,
+     "relevance_score": 0.8
+    },
+    {
+     "document": "physics_11_ch07_gravitation.pdf",
+     "page": 7,
+     "relevance_score": 0.74
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7991,
+   "top_hits": [
+    "physics_11_ch07_gravitation.pdf:8",
+    "physics_11_ch07_gravitation.pdf:16",
+    "physics_11_ch07_gravitation.pdf:1",
+    "physics_11_ch07_gravitation.pdf:7",
+    "physics_11_ch07_gravitation.pdf:8"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 0.718,
+   "llm_calls": 1,
+   "prompt_tokens": 1598,
+   "output_tokens": 77,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q027",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the gravitational potential energy of two masses?",
+   "expected": [
+    {
+     "document": "physics_11_ch07_gravitation.pdf",
+     "pages": [
+      8,
+      9,
+      14,
+      15
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "The gravitational potential energy for two particles of masses m1 and m2 separated by a distance r is given by negative G times m1 times m2 divided by r. Here, the potential energy is chosen to be zero when the distance r is infinitely far away.",
+   "sources": [
+    {
+     "document": "physics_11_ch07_gravitation.pdf",
+     "page": 9,
+     "relevance_score": 0.81
+    },
+    {
+     "document": "physics_11_ch07_gravitation.pdf",
+     "page": 14,
+     "relevance_score": 0.77
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.8055,
+   "top_hits": [
+    "physics_11_ch07_gravitation.pdf:9",
+    "physics_11_ch07_gravitation.pdf:14",
+    "physics_11_ch07_gravitation.pdf:9",
+    "physics_11_ch07_gravitation.pdf:17",
+    "physics_11_ch07_gravitation.pdf:9"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 1.322,
+   "llm_calls": 1,
+   "prompt_tokens": 1490,
+   "output_tokens": 88,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q029",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "Why does an astronaut in a satellite feel weightless?",
+   "expected": [
+    {
+     "document": "physics_11_ch07_gravitation.pdf",
+     "pages": [
+      15
+     ]
+    },
+    {
+     "document": "physics_11_notes.docx",
+     "pages": null
+    }
+   ],
+   "status": "success",
+   "answer": "An astronaut in orbit feels weightless because the astronaut and the spacecraft fall around the Earth together.",
+   "sources": [
+    {
+     "document": "physics_11_notes.docx",
+     "page": null,
+     "relevance_score": 0.64
+    }
+   ],
+   "retrieval_rank": 3,
+   "top_score": 0.6603,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:4",
+    "physics_11_ch07_gravitation.pdf:12",
+    "physics_11_notes.docx:-1",
+    "physics_11_ch07_gravitation.pdf:12",
+    "physics_11_ch07_gravitation.pdf:11"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 0.916,
+   "llm_calls": 1,
+   "prompt_tokens": 1230,
+   "output_tokens": 46,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q031",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the SI unit of pressure?",
+   "expected": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "pages": [
+      2,
+      19
+     ]
+    },
+    {
+     "document": "physics_11_notes.docx",
+     "pages": null
+    }
+   ],
+   "status": "success",
+   "answer": "The SI unit of pressure is the pascal, which is named after the French scientist Blaise Pascal. It is also the same as N m-2.",
+   "sources": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "page": 2,
+     "relevance_score": 0.82
+    },
+    {
+     "document": "physics_11_notes.docx",
+     "page": null,
+     "relevance_score": 0.77
+    },
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "page": 19,
+     "relevance_score": 0.75
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.8243,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:2",
+    "physics_11_notes.docx:-1",
+    "physics_11_ch09_fluids.pdf:19",
+    "physics_11_ch10_thermal.pdf:7",
+    "physics_11_ch05_work_energy_power.pdf:13"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 1.771,
+   "llm_calls": 1,
+   "prompt_tokens": 1262,
+   "output_tokens": 64,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q033",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is gauge pressure?",
+   "expected": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "pages": [
+      4,
+      5,
+      20
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "Gauge pressure is the difference between the actual pressure and the atmospheric pressure. Many pressure-measuring devices measure this pressure. It is also equal to the excess pressure at a depth below the surface of a liquid.",
+   "sources": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "page": 20,
+     "relevance_score": 0.72
+    },
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "page": 4,
+     "relevance_score": 0.65
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7221,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:20",
+    "physics_11_ch09_fluids.pdf:6",
+    "physics_11_ch09_fluids.pdf:4",
+    "physics_11_ch09_fluids.pdf:5",
+    "physics_11_ch09_fluids.pdf:4"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 0.912,
+   "llm_calls": 1,
+   "prompt_tokens": 1604,
+   "output_tokens": 72,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q035",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How do hydraulic machines multiply force?",
+   "expected": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "pages": [
+      6,
+      7
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "Hydraulic machines use a small piston with a small area to apply force on a liquid. This pressure travels equally through the liquid to a larger piston with a bigger area. Because the area is larger, it creates a much bigger upward force to lift heavy things.",
+   "sources": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "page": 6,
+     "relevance_score": 0.71
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7472,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:7",
+    "physics_11_ch09_fluids.pdf:6",
+    "physics_11_ch09_fluids.pdf:6",
+    "physics_11_ch09_fluids.pdf:6",
+    "physics_11_ch09_fluids.pdf:6"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 1.268,
+   "llm_calls": 1,
+   "prompt_tokens": 1419,
+   "output_tokens": 82,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q037",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What does the equation of continuity state?",
+   "expected": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "pages": [
+      8,
+      19
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "The equation of continuity tells us that the mass of liquid flowing out equals the mass flowing in. It is a statement of the conservation of mass in the flow of incompressible fluids.",
+   "sources": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "page": 8,
+     "relevance_score": 0.69
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.6856,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:8",
+    "physics_11_ch10_thermal.pdf:10",
+    "physics_11_ch09_fluids.pdf:8",
+    "physics_11_ch10_thermal.pdf:9",
+    "physics_11_ch09_fluids.pdf:9"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 1.059,
+   "llm_calls": 1,
+   "prompt_tokens": 1381,
+   "output_tokens": 62,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q039",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is dynamic lift?",
+   "expected": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "pages": [
+      10
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "Dynamic lift is the force that acts on a body, such as an airplane wing, a hydrofoil, or a spinning ball, because of its motion through a fluid. This force helps lift objects like airplane wings and causes spinning balls to deviate from their paths.",
+   "sources": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "page": 10,
+     "relevance_score": 0.77
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7708,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch05_work_energy_power.pdf:13"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 1.255,
+   "llm_calls": 1,
+   "prompt_tokens": 1419,
+   "output_tokens": 85,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q041",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the angle of contact?",
+   "expected": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "pages": [
+      16
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "The angle of contact is the angle between the tangent to the liquid surface at the point of contact and the solid surface inside the liquid. It is denoted by q. This angle helps determine if a liquid will spread on a solid surface or form droplets.",
+   "sources": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "page": 16,
+     "relevance_score": 0.76
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7647,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch09_fluids.pdf:17",
+    "physics_11_ch04_laws_of_motion.pdf:11",
+    "physics_11_ch04_laws_of_motion.pdf:19"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 0.82,
+   "llm_calls": 1,
+   "prompt_tokens": 1324,
+   "output_tokens": 77,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q043",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How do soaps and detergents help in washing clothes?",
+   "expected": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "pages": [
+      17
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "Soaps and detergents act as wetting agents when they are added. This makes the angle of contact small. Because of this, they can penetrate well and become effective.",
+   "sources": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "page": 17,
+     "relevance_score": 0.61
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.6112,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:17",
+    "physics_11_ch10_thermal.pdf:17",
+    "physics_11_ch10_thermal.pdf:17",
+    "physics_11_ch09_fluids.pdf:15",
+    "physics_11_ch09_fluids.pdf:11"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 1.048,
+   "llm_calls": 1,
+   "prompt_tokens": 1147,
+   "output_tokens": 60,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q044",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is heat?",
+   "expected": [
+    {
+     "document": "physics_11_ch10_thermal.pdf",
+     "pages": [
+      2,
+      20
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "Heat is a form of energy that moves between systems or between a system and its surroundings. This energy transfer happens because there is a difference in temperature between them.",
+   "sources": [
+    {
+     "document": "physics_11_ch10_thermal.pdf",
+     "page": 2,
+     "relevance_score": 0.73
+    },
+    {
+     "document": "physics_11_ch10_thermal.pdf",
+     "page": 20,
+     "relevance_score": 0.71
+    }
+   ],
+   "retrieval_rank": 3,
+   "top_score": 0.752,
+   "top_hits": [
+    "physics_11_ch10_thermal.pdf:1",
+    "physics_11_ch10_thermal.pdf:1",
+    "physics_11_ch10_thermal.pdf:2",
+    "physics_11_ch10_thermal.pdf:20",
+    "physics_11_ch10_thermal.pdf:13"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 0.875,
+   "llm_calls": 1,
+   "prompt_tokens": 1283,
+   "output_tokens": 62,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q046",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What are the ice point and steam point on the Fahrenheit scale?",
+   "expected": [
+    {
+     "document": "physics_11_ch10_thermal.pdf",
+     "pages": [
+      2
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "On the Fahrenheit temperature scale, the ice point is 32 °F and the steam point is 212 °F. These are the temperatures at which pure water freezes and boils under standard pressure.",
+   "sources": [
+    {
+     "document": "physics_11_ch10_thermal.pdf",
+     "page": 2,
+     "relevance_score": 0.85
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.8454,
+   "top_hits": [
+    "physics_11_ch10_thermal.pdf:2",
+    "physics_11_ch10_thermal.pdf:2",
+    "physics_11_ch10_thermal.pdf:22",
+    "physics_11_ch10_thermal.pdf:12",
+    "physics_11_ch10_thermal.pdf:22"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 1.101,
+   "llm_calls": 1,
+   "prompt_tokens": 1340,
+   "output_tokens": 69,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q048",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "Why is the thermal expansion of water called anomalous?",
+   "expected": [
+    {
+     "document": "physics_11_ch10_thermal.pdf",
+     "pages": [
+      5
+     ]
+    }
+   ],
+   "status": "out_of_scope",
+   "answer": "I could not find enough information in the study materials to answer this question.",
+   "sources": [],
+   "retrieval_rank": 4,
+   "top_score": 0.7427,
+   "top_hits": [
+    "physics_11_ch10_thermal.pdf:4",
+    "physics_11_ch10_thermal.pdf:6",
+    "physics_11_ch10_thermal.pdf:4",
+    "physics_11_ch10_thermal.pdf:5",
+    "physics_11_ch10_thermal.pdf:4"
+   ],
+   "citation_any_correct": null,
+   "citation_precision": null,
+   "seconds": 0.976,
+   "llm_calls": 1,
+   "prompt_tokens": 1344,
+   "output_tokens": 25,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q050",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the latent heat of fusion?",
+   "expected": [
+    {
+     "document": "physics_11_ch10_thermal.pdf",
+     "pages": [
+      12,
+      21
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "The latent heat of fusion is the heat per unit mass required to change a substance from a solid into a liquid at the same temperature and pressure. It is also referred to as the heat of fusion. For water, its value is 3.33 x 10^5 J kg^-1.",
+   "sources": [
+    {
+     "document": "physics_11_ch10_thermal.pdf",
+     "page": 12,
+     "relevance_score": 0.78
+    },
+    {
+     "document": "physics_11_ch10_thermal.pdf",
+     "page": 21,
+     "relevance_score": 0.74
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7848,
+   "top_hits": [
+    "physics_11_ch10_thermal.pdf:12",
+    "physics_11_ch10_thermal.pdf:21",
+    "physics_11_ch10_thermal.pdf:12",
+    "physics_11_ch10_thermal.pdf:12",
+    "physics_11_ch10_thermal.pdf:13"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 1.339,
+   "llm_calls": 1,
+   "prompt_tokens": 1816,
+   "output_tokens": 102,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q052",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "Why does food cook faster in a pressure cooker?",
+   "expected": [
+    {
+     "document": "physics_11_ch10_thermal.pdf",
+     "pages": [
+      11
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "Food cooks faster in a pressure cooker because the pressure inside is increased. This higher pressure increases the boiling point of water. As a result, the food can cook at a higher temperature.",
+   "sources": [
+    {
+     "document": "physics_11_ch10_thermal.pdf",
+     "page": 11,
+     "relevance_score": 0.73
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.732,
+   "top_hits": [
+    "physics_11_ch10_thermal.pdf:11",
+    "physics_11_ch10_thermal.pdf:14",
+    "physics_11_ch10_thermal.pdf:16",
+    "physics_11_ch10_thermal.pdf:11",
+    "physics_11_ch10_thermal.pdf:20"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 1.246,
+   "llm_calls": 1,
+   "prompt_tokens": 1274,
+   "output_tokens": 64,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q054",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How is a sea breeze formed?",
+   "expected": [
+    {
+     "document": "physics_11_ch10_thermal.pdf",
+     "pages": [
+      16
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "Air near the warm ground is heated by conduction and expands to become less dense than the cooler surrounding air. This warm air then rises as air currents, while other air moves in as winds to fill the space. This creates a sea breeze near a large body of water as part of a thermal convection cycle.",
+   "sources": [
+    {
+     "document": "physics_11_ch10_thermal.pdf",
+     "page": 16,
+     "relevance_score": 0.77
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7666,
+   "top_hits": [
+    "physics_11_ch10_thermal.pdf:16",
+    "physics_11_ch10_thermal.pdf:16",
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch09_fluids.pdf:20"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 0.794,
+   "llm_calls": 1,
+   "prompt_tokens": 1081,
+   "output_tokens": 88,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q056",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 8,
+   "subject": "science",
+   "question": "How is pressure related to force and area?",
+   "expected": [
+    {
+     "document": "science_08_pressure.pdf",
+     "pages": [
+      2,
+      3,
+      15
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "Pressure is defined as the force acting per unit area. You can find it by dividing the force by the area. In plain words, Pressure equals Force divided by Area.",
+   "sources": [
+    {
+     "document": "science_08_pressure.pdf",
+     "page": 2,
+     "relevance_score": 0.78
+    },
+    {
+     "document": "science_08_pressure.pdf",
+     "page": 3,
+     "relevance_score": 0.69
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7821,
+   "top_hits": [
+    "science_08_pressure.pdf:2",
+    "science_08_pressure.pdf:3",
+    "science_08_pressure.pdf:3",
+    "science_08_pressure.pdf:4",
+    "science_08_pressure.pdf:8"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 0.994,
+   "llm_calls": 1,
+   "prompt_tokens": 1252,
+   "output_tokens": 69,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q058",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 8,
+   "subject": "science",
+   "question": "Why is the base of a dam broader than its top?",
+   "expected": [
+    {
+     "document": "science_08_pressure.pdf",
+     "pages": [
+      6
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "The base of a dam is made broader because it needs to support the structure of the dam. A broad base also helps the dam withstand the very large horizontal water pressure near the bottom.",
+   "sources": [
+    {
+     "document": "science_08_pressure.pdf",
+     "page": 6,
+     "relevance_score": 0.75
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7482,
+   "top_hits": [
+    "science_08_pressure.pdf:6",
+    "science_08_pressure.pdf:4",
+    "science_08_pressure.pdf:16",
+    "science_08_pressure.pdf:6",
+    "science_08_pressure.pdf:4"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 1.177,
+   "llm_calls": 1,
+   "prompt_tokens": 1240,
+   "output_tokens": 67,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q060",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 8,
+   "subject": "science",
+   "question": "Why can high-speed winds blow away the roofs of houses?",
+   "expected": [
+    {
+     "document": "science_08_pressure.pdf",
+     "pages": [
+      11
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "When high-speed winds blow over houses, they create a low-pressure area over them, making the pressure lower above the roof than underneath it. If the pressure difference is large and the roof is weak, it can be blown away.",
+   "sources": [
+    {
+     "document": "science_08_pressure.pdf",
+     "page": 11,
+     "relevance_score": 0.85
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.8455,
+   "top_hits": [
+    "science_08_pressure.pdf:11",
+    "science_08_pressure.pdf:10",
+    "science_08_pressure.pdf:11",
+    "science_08_pressure.pdf:11",
+    "science_08_pressure.pdf:13"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 0.896,
+   "llm_calls": 1,
+   "prompt_tokens": 1115,
+   "output_tokens": 75,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q062",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 8,
+   "subject": "science",
+   "question": "What is a cyclone?",
+   "expected": [
+    {
+     "document": "science_08_pressure.pdf",
+     "pages": [
+      13
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "A cyclone is a spinning system of clouds, winds, and rain. It is created when a very low-pressure area forms with high-speed winds revolving around it. The centre of this system is called the eye of the cyclone, where the wind is calm.",
+   "sources": [
+    {
+     "document": "science_08_pressure.pdf",
+     "page": 13,
+     "relevance_score": 0.68
+    }
+   ],
+   "retrieval_rank": 3,
+   "top_score": 0.709,
+   "top_hits": [
+    "science_08_pressure.pdf:14",
+    "science_08_pressure.pdf:14",
+    "science_08_pressure.pdf:13",
+    "science_08_pressure.pdf:13",
+    "science_08_pressure.pdf:18"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 1.099,
+   "llm_calls": 1,
+   "prompt_tokens": 1136,
+   "output_tokens": 80,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q064",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 8,
+   "subject": "science",
+   "question": "How can people protect themselves during cyclones?",
+   "expected": [
+    {
+     "document": "science_08_pressure.pdf",
+     "pages": [
+      14
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "To stay safe during cyclones, you should listen to weather updates and warnings from the meteorological department. Keep an emergency kit ready with important items if you live in an area prone to cyclones. Also, make sure to quickly move to a nearby designated shelter when a cyclone happens.",
+   "sources": [
+    {
+     "document": "science_08_pressure.pdf",
+     "page": 14,
+     "relevance_score": 0.81
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.8125,
+   "top_hits": [
+    "science_08_pressure.pdf:14",
+    "science_08_pressure.pdf:14",
+    "science_08_pressure.pdf:1",
+    "science_08_pressure.pdf:16",
+    "science_08_pressure.pdf:18"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 1.049,
+   "llm_calls": 1,
+   "prompt_tokens": 1128,
+   "output_tokens": 81,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q065",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "Why do action and reaction forces not cancel each other?",
+   "expected": [
+    {
+     "document": "physics_11_notes.docx",
+     "pages": null
+    },
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "pages": [
+      8,
+      19,
+      20
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "Action and reaction forces do not cancel out because they act on different bodies. Each force is relevant to a different object, so they cannot be added together to cancel each other on a single body.",
+   "sources": [
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "page": 19,
+     "relevance_score": 0.76
+    },
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "page": 8,
+     "relevance_score": 0.75
+    },
+    {
+     "document": "physics_11_ch04_laws_of_motion.pdf",
+     "page": 20,
+     "relevance_score": 0.75
+    }
+   ],
+   "retrieval_rank": 1,
+   "top_score": 0.7617,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:19",
+    "physics_11_ch04_laws_of_motion.pdf:8",
+    "physics_11_ch04_laws_of_motion.pdf:20",
+    "physics_11_ch04_laws_of_motion.pdf:18",
+    "physics_11_ch04_laws_of_motion.pdf:8"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 1.0,
+   "seconds": 1.352,
+   "llm_calls": 1,
+   "prompt_tokens": 1252,
+   "output_tokens": 72,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q067",
+   "split": "dev",
+   "type": "answerable",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is viscosity?",
+   "expected": [
+    {
+     "document": "physics_11_notes.docx",
+     "pages": null
+    },
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "pages": [
+      9,
+      11
+     ]
+    }
+   ],
+   "status": "success",
+   "answer": "Viscosity is the internal friction between the layers of a moving fluid. Thin liquids are usually less viscous than thick liquids like coal tar or honey. The coefficient of viscosity is defined as the ratio of shearing stress to the strain rate.",
+   "sources": [
+    {
+     "document": "physics_11_ch09_fluids.pdf",
+     "page": 12,
+     "relevance_score": 0.75
+    },
+    {
+     "document": "physics_11_notes.docx",
+     "page": null,
+     "relevance_score": 0.72
+    }
+   ],
+   "retrieval_rank": 2,
+   "top_score": 0.7507,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:12",
+    "physics_11_notes.docx:-1",
+    "physics_11_ch09_fluids.pdf:12",
+    "physics_11_ch09_fluids.pdf:12",
+    "physics_11_ch09_fluids.pdf:19"
+   ],
+   "citation_any_correct": true,
+   "citation_precision": 0.5,
+   "seconds": 0.835,
+   "llm_calls": 1,
+   "prompt_tokens": 1214,
+   "output_tokens": 76,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q068",
+   "split": "dev",
+   "type": "near_miss",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the Doppler effect?",
+   "expected": [],
+   "status": "out_of_scope",
+   "answer": "I could not find enough information in the study materials to answer this question.",
+   "sources": [],
+   "retrieval_rank": null,
+   "top_score": 0.6177,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch09_fluids.pdf:13",
+    "physics_11_ch10_thermal.pdf:16",
+    "physics_11_ch04_laws_of_motion.pdf:12",
+    "physics_11_ch09_fluids.pdf:7"
+   ],
+   "citation_any_correct": null,
+   "citation_precision": null,
+   "seconds": 0.863,
+   "llm_calls": 1,
+   "prompt_tokens": 1228,
+   "output_tokens": 25,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q070",
+   "split": "dev",
+   "type": "near_miss",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How does a convex lens form an image?",
+   "expected": [],
+   "status": "out_of_scope",
+   "answer": "I could not find enough information in the study materials to answer this question.",
+   "sources": [],
+   "retrieval_rank": null,
+   "top_score": 0.5926,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch07_gravitation.pdf:2",
+    "physics_11_ch09_fluids.pdf:16",
+    "physics_11_ch09_fluids.pdf:17",
+    "physics_11_ch09_fluids.pdf:15"
+   ],
+   "citation_any_correct": null,
+   "citation_precision": null,
+   "seconds": 0.011,
+   "llm_calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "answered_by": null,
+   "judge": null
+  },
+  {
+   "id": "q072",
+   "split": "dev",
+   "type": "near_miss",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the half-life of a radioactive substance?",
+   "expected": [],
+   "status": "out_of_scope",
+   "answer": "I could not find enough information in the study materials to answer this question.",
+   "sources": [],
+   "retrieval_rank": null,
+   "top_score": 0.6303,
+   "top_hits": [
+    "physics_11_ch10_thermal.pdf:11",
+    "physics_11_ch10_thermal.pdf:7",
+    "physics_11_ch10_thermal.pdf:18",
+    "physics_11_ch10_thermal.pdf:21",
+    "physics_11_ch10_thermal.pdf:14"
+   ],
+   "citation_any_correct": null,
+   "citation_precision": null,
+   "seconds": 0.725,
+   "llm_calls": 1,
+   "prompt_tokens": 1444,
+   "output_tokens": 25,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q074",
+   "split": "dev",
+   "type": "near_miss",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How does an electric motor work?",
+   "expected": [],
+   "status": "out_of_scope",
+   "answer": "I could not find enough information in the study materials to answer this question.",
+   "sources": [],
+   "retrieval_rank": null,
+   "top_score": 0.6416,
+   "top_hits": [
+    "physics_11_ch05_work_energy_power.pdf:21",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch05_work_energy_power.pdf:12",
+    "physics_11_ch04_laws_of_motion.pdf:4",
+    "physics_11_ch05_work_energy_power.pdf:20"
+   ],
+   "citation_any_correct": null,
+   "citation_precision": null,
+   "seconds": 0.777,
+   "llm_calls": 1,
+   "prompt_tokens": 1547,
+   "output_tokens": 25,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q076",
+   "split": "dev",
+   "type": "near_miss",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is refraction of light?",
+   "expected": [],
+   "status": "out_of_scope",
+   "answer": "I could not find enough information in the study materials to answer this question.",
+   "sources": [],
+   "retrieval_rank": null,
+   "top_score": 0.6364,
+   "top_hits": [
+    "physics_11_ch10_thermal.pdf:17",
+    "physics_11_ch10_thermal.pdf:18",
+    "physics_11_ch10_thermal.pdf:17",
+    "physics_11_ch10_thermal.pdf:17",
+    "physics_11_ch10_thermal.pdf:17"
+   ],
+   "citation_any_correct": null,
+   "citation_precision": null,
+   "seconds": 1.022,
+   "llm_calls": 1,
+   "prompt_tokens": 1213,
+   "output_tokens": 25,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q078",
+   "split": "dev",
+   "type": "unrelated",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the capital of Australia?",
+   "expected": [],
+   "status": "out_of_scope",
+   "answer": "I could not find enough information in the study materials to answer this question.",
+   "sources": [],
+   "retrieval_rank": null,
+   "top_score": 0.492,
+   "top_hits": [
+    "physics_11_ch09_fluids.pdf:3",
+    "physics_11_ch09_fluids.pdf:21",
+    "physics_11_ch07_gravitation.pdf:16",
+    "physics_11_ch07_gravitation.pdf:3",
+    "physics_11_ch07_gravitation.pdf:7"
+   ],
+   "citation_any_correct": null,
+   "citation_precision": null,
+   "seconds": 0.011,
+   "llm_calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "answered_by": null,
+   "judge": null
+  },
+  {
+   "id": "q080",
+   "split": "dev",
+   "type": "unrelated",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "Who wrote Romeo and Juliet?",
+   "expected": [],
+   "status": "out_of_scope",
+   "answer": "I could not find enough information in the study materials to answer this question.",
+   "sources": [],
+   "retrieval_rank": null,
+   "top_score": 0.5225,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:3",
+    "physics_11_ch07_gravitation.pdf:2",
+    "physics_11_ch10_thermal.pdf:2",
+    "physics_11_ch04_laws_of_motion.pdf:2",
+    "physics_11_ch04_laws_of_motion.pdf:3"
+   ],
+   "citation_any_correct": null,
+   "citation_precision": null,
+   "seconds": 0.011,
+   "llm_calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "answered_by": null,
+   "judge": null
+  },
+  {
+   "id": "q082",
+   "split": "dev",
+   "type": "unrelated",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "How do I reset my phone password?",
+   "expected": [],
+   "status": "out_of_scope",
+   "answer": "I could not find enough information in the study materials to answer this question.",
+   "sources": [],
+   "retrieval_rank": null,
+   "top_score": 0.4496,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:20",
+    "physics_11_ch10_thermal.pdf:15",
+    "physics_11_ch09_fluids.pdf:21",
+    "physics_11_ch09_fluids.pdf:1",
+    "physics_11_ch10_thermal.pdf:18"
+   ],
+   "citation_any_correct": null,
+   "citation_precision": null,
+   "seconds": 0.011,
+   "llm_calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "answered_by": null,
+   "judge": null
+  },
+  {
+   "id": "q084",
+   "split": "dev",
+   "type": "unrelated",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "Explain the rules of cricket.",
+   "expected": [],
+   "status": "out_of_scope",
+   "answer": "I could not find enough information in the study materials to answer this question.",
+   "sources": [],
+   "retrieval_rank": null,
+   "top_score": 0.7042,
+   "top_hits": [
+    "physics_11_ch04_laws_of_motion.pdf:5",
+    "physics_11_ch04_laws_of_motion.pdf:1",
+    "physics_11_ch09_fluids.pdf:10",
+    "physics_11_ch04_laws_of_motion.pdf:3",
+    "physics_11_ch04_laws_of_motion.pdf:9"
+   ],
+   "citation_any_correct": null,
+   "citation_precision": null,
+   "seconds": 1.054,
+   "llm_calls": 1,
+   "prompt_tokens": 1332,
+   "output_tokens": 25,
+   "answered_by": "gemini:gemini-3.5-flash-lite",
+   "judge": null
+  },
+  {
+   "id": "q086",
+   "split": "dev",
+   "type": "unrelated",
+   "class_id": 11,
+   "subject": "physics",
+   "question": "What is the GDP of India?",
+   "expected": [],
+   "status": "out_of_scope",
+   "answer": "I could not find enough information in the study materials to answer this question.",
+   "sources": [],
+   "retrieval_rank": null,
+   "top_score": 0.532,
+   "top_hits": [
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch05_work_energy_power.pdf:13",
+    "physics_11_ch09_fluids.pdf:2",
+    "physics_11_ch07_gravitation.pdf:11",
+    "physics_11_ch10_thermal.pdf:4"
+   ],
+   "citation_any_correct": null,
+   "citation_precision": null,
+   "seconds": 0.011,
+   "llm_calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "answered_by": null,
+   "judge": null
+  },
+  {
+   "id": "q088",
+   "split": "dev",
+   "type": "wrong_class",
+   "class_id": 8,
+   "subject": "science",
+   "question": "What is Kepler's law of periods?",
+   "expected": [],
+   "status": "out_of_scope",
+   "answer": "I could not find enough information in the study materials to answer this question.",
+   "sources": [],
+   "retrieval_rank": null,
+   "top_score": 0.587,
+   "top_hits": [
+    "science_08_pressure.pdf:2",
+    "science_08_pressure.pdf:8",
+    "science_08_pressure.pdf:13",
+    "science_08_pressure.pdf:10",
+    "science_08_pressure.pdf:8"
+   ],
+   "citation_any_correct": null,
+   "citation_precision": null,
+   "seconds": 0.016,
+   "llm_calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "answered_by": null,
+   "judge": null
+  },
+  {
+   "id": "q090",
+   "split": "dev",
+   "type": "wrong_class",
+   "class_id": 8,
+   "subject": "science",
+   "question": "What is the latent heat of fusion?",
+   "expected": [],
+   "status": "out_of_scope",
+   "answer": "I could not find enough information in the study materials to answer this question.",
+   "sources": [],
+   "retrieval_rank": null,
+   "top_score": 0.5274,
+   "top_hits": [
+    "science_08_pressure.pdf:13",
+    "science_08_pressure.pdf:15",
+    "science_08_pressure.pdf:4",
+    "science_08_pressure.pdf:8",
+    "science_08_pressure.pdf:16"
+   ],
+   "citation_any_correct": null,
+   "citation_precision": null,
+   "seconds": 0.015,
+   "llm_calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "answered_by": null,
+   "judge": null
+  }
+ ]
+}

@@ -45,8 +45,10 @@ class Config:
     # unchanged. 0 = off. Needs exact_search.
     section_penalty: float = 0.0
     demoted_sections: tuple[str, ...] = ("exercises",)
-    # Tuned in notebook section 3.1: lowest answerable score minus a 0.02 margin.
-    score_threshold: float = 0.66
+    # Refusal threshold on the best cosine score. v1 used 0.66 (notebook section 3.1). Sprint 3
+    # recalibrated it on dev: 0.60 passes every answerable question; the near misses it lets
+    # through are refused by the model's own answerable check (dev_gemini_threshold_0.60).
+    score_threshold: float = 0.60
     # Answering model. provider is "gemini" (default) or "ollama" (local).
     llm_provider: str = "gemini"
     llm_model: str = "gemini-3.5-flash-lite"
