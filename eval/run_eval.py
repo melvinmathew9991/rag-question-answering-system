@@ -125,7 +125,7 @@ def evaluate(pipeline: RAGPipeline, throttle: Throttle, question: dict,
         "answer": response["answer"],
         "sources": sources,
         "retrieval_rank": rank,
-        "top_score": round(candidates[0].score, 4) if candidates else None,
+        "top_score": round(max(h.score for h in candidates), 4) if candidates else None,
         "top_hits": [f"{h.document}:{h.page}" for h in hits[:5]],
         "citation_any_correct": bool(correct) if sources else None,
         "citation_precision": round(len(correct) / len(sources), 3) if sources else None,
@@ -234,7 +234,7 @@ def retrieval_row(pipeline: RAGPipeline, question: dict) -> dict:
     seconds = time.perf_counter() - started
     rank = next((n for n, hit in enumerate(hits, start=1)
                  if matches(hit.document, hit.page, question["expected"])), None)
-    top = candidates[0].score if candidates else None   # the score the threshold uses
+    top = max(h.score for h in candidates) if candidates else None   # what the threshold uses
     return {
         **{k: question[k] for k in ("id", "split", "type", "class_id", "subject", "question")},
         "expected": question["expected"],
@@ -345,6 +345,11 @@ def main() -> None:
     parser.add_argument("--neighbours", type=int,
                         help="top hits that bring their neighbouring chunks (default 0 = off)")
     parser.add_argument("--neighbour-chars", type=int, help="characters per neighbour (400)")
+    parser.add_argument("--section-penalty", type=float,
+                        help="rank exercise chunks this much lower (default 0 = off)")
+    parser.add_argument("--demote", nargs="+",
+                        choices=["summary", "points_to_ponder", "exercises"],
+                        help="sections the penalty applies to (default: exercises)")
     parser.add_argument("--min-interval", type=float,
                         help="seconds between answer calls (default 4.5 for gemini, 0 for ollama)")
     args = parser.parse_args()
@@ -357,7 +362,9 @@ def main() -> None:
                              rerank_max_length=args.rerank_max_length,
                              hybrid_search=args.hybrid or None, hybrid_pool=args.hybrid_pool,
                              rrf_k=args.rrf_k, neighbour_hits=args.neighbours,
-                             neighbour_chars=args.neighbour_chars)
+                             neighbour_chars=args.neighbour_chars,
+                             section_penalty=args.section_penalty,
+                             demoted_sections=tuple(args.demote) if args.demote else None)
     judge_name = args.judge_provider or "gemini"
     judge_model = args.judge_model or DEFAULT_MODELS[judge_name]
     judge_provider = None
@@ -382,6 +389,9 @@ def main() -> None:
                 "rrf_k": config.rrf_k if config.hybrid_search else None,
                 "neighbour_hits": config.neighbour_hits,
                 "neighbour_chars": config.neighbour_chars if config.neighbour_hits else None,
+                "section_penalty": config.section_penalty,
+                "demoted_sections": (list(config.demoted_sections) if config.section_penalty
+                                     else None),
                 "embedding_model": config.embedding_model, "chunk_size": config.chunk_size,
                 "chunk_overlap": config.chunk_overlap, "top_k": config.top_k,
                 "score_threshold": config.score_threshold,

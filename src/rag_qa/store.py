@@ -194,6 +194,7 @@ class VectorStore:
                             "chapter": meta.chapter,
                             "page": c.page,
                             "chunk_index": c.index,
+                            "section": c.section,
                         }
                         for c in batch
                     ],

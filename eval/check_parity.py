@@ -116,10 +116,15 @@ def exact_search(records: dict, query: list[float], class_id, subject, k: int) -
             for n in order]
 
 
+# Metadata the package adds and the notebook never stored. It changes no id, text or vector.
+PACKAGE_ONLY_METADATA = {"section"}   # Sprint 3 end-of-chapter labels
+
+
 def stored(collection) -> dict:
     records = collection.get(include=["documents", "metadatas"])
-    return {i: (d, m) for i, d, m in zip(records["ids"], records["documents"],
-                                         records["metadatas"], strict=True)}
+    return {i: (d, {k: v for k, v in m.items() if k not in PACKAGE_ONLY_METADATA})
+            for i, d, m in zip(records["ids"], records["documents"], records["metadatas"],
+                               strict=True)}
 
 
 def main() -> int:

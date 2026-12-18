@@ -110,7 +110,8 @@ class RAGPipeline:
         if not hits:
             raise OutOfScopeError("No study material for this class and subject")
         threshold = self.config.score_threshold
-        best = candidates[0].score   # best vector score, whatever the reranker's order
+        # The best cosine score, whatever the reranker's order or the section penalty.
+        best = max(hit.score for hit in candidates)
         if best < threshold:
             raise OutOfScopeError(f"Best score {best:.2f} is below {threshold}")
 

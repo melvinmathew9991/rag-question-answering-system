@@ -27,6 +27,7 @@ class Hit:
     fusion_score: float | None = None   # set by hybrid search (reciprocal rank fusion)
     key: str = ""                       # the chunk's stored id
     neighbour: bool = False             # True: part of a chunk next to a retrieved hit
+    section: str = "body"               # body, summary, points_to_ponder or exercises
 
 
 def build_filter(class_id: int | None, subject: str | None, document: str | None) -> dict | None:
@@ -66,8 +67,19 @@ def exact_candidates(store: VectorStore, query: list[float], class_id: int | Non
     q = np.asarray(query, dtype=np.float32)
     q = q / (np.linalg.norm(q) or 1.0)
     scores = snap.vectors[rows] @ q
-    best = np.argsort(-scores, kind="stable")[:n]
+    ranking = scores
+    config = store.config
+    if config.section_penalty:
+        demoted = np.array([section_of(snap.metadatas[r]) in config.demoted_sections
+                            for r in rows])
+        ranking = scores - config.section_penalty * demoted
+    best = np.argsort(-ranking, kind="stable")[:n]
     return [(snap.texts[rows[b]], snap.metadatas[rows[b]], float(scores[b])) for b in best]
+
+
+def section_of(meta: dict) -> str:
+    """The chunk's end-of-chapter section; chunks indexed before Sprint 3 count as body."""
+    return meta.get("section", "body")
 
 
 def chunk_key(meta: dict) -> str:
@@ -125,7 +137,7 @@ def drop_near_copies(candidates: list[tuple[str, dict, float]],
         if not is_near_copy(text, hits):
             hits.append(Hit(text, meta["document"], meta["page"], meta["chapter"], score,
                             fusion_score=fused[chunk_key(meta)] if fused else None,
-                            key=chunk_key(meta)))
+                            key=chunk_key(meta), section=section_of(meta)))
     return hits
 
 
@@ -143,6 +155,8 @@ def search(store: VectorStore, question: str, class_id: int | None = None,
         return [], []
     if config.hybrid_search and not config.exact_search:
         raise ValueError("hybrid_search needs exact_search")
+    if config.section_penalty and not config.exact_search:
+        raise ValueError("section_penalty needs exact_search")
     query = store.embedder.embed_query(question)
     find = exact_candidates if config.exact_search else approximate_candidates
     pool = max(k * 2, config.hybrid_pool) if config.hybrid_search else k * 2   # spare results,
@@ -198,7 +212,7 @@ def add_neighbours(store: VectorStore, hits: list[Hit], question: str, n_hits: i
         meta = snap.metadatas[row]
         return Hit(cut_text(snap.texts[row], chars, keep_end), meta["document"], meta["page"],
                    meta["chapter"], float(snap.vectors[row] @ q), key=snap.ids[row],
-                   neighbour=True)
+                   neighbour=True, section=section_of(meta))
 
     for n, hit in enumerate(hits):
         before, after = rows.get(hit.key, (None, None)) if n < n_hits else (None, None)

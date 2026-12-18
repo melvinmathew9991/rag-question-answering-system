@@ -36,6 +36,12 @@ class Config:
     # each cut to neighbour_chars characters. 0 = off. Needs exact_search.
     neighbour_hits: int = 0
     neighbour_chars: int = 400
+    # End-of-chapter sections (Sprint 3): chunks are labelled body, summary, points_to_ponder or
+    # exercises when indexed. Chunks in demoted_sections rank as if their cosine score were
+    # section_penalty lower; the score itself, which the threshold and sources use, is
+    # unchanged. 0 = off. Needs exact_search.
+    section_penalty: float = 0.0
+    demoted_sections: tuple[str, ...] = ("exercises",)
     # Tuned in notebook section 3.1: lowest answerable score minus a 0.02 margin.
     score_threshold: float = 0.66
     # Answering model. provider is "gemini" (default) or "ollama" (local).
