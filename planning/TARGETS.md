@@ -52,7 +52,7 @@ No target value has changed. One change to the measurement:
 - **Effect:** the baseline rises as well (citation accuracy on `test` 20/25 → 24/25), so this is not an improvement in the system. The targets were set against the original labels and are easier to reach with the new ones, so both scores are reported.
 - **Not blind:** the recheck was done after the results were known.
 
-## Where the targets stand (2026-12-18, end of Sprint 3, faithfulness not yet judged)
+## Where the targets stand (2026-12-18, end of Sprint 3)
 
 Measured once on `test` (`eval/results/test_sprint3.json`, commit `a6f7c42`, Gemini, no service errors): exact search, private-use text decoded, threshold 0.60; reranking, hybrid search, neighbouring chunks and the exercise penalty off. Scored with the rechecked labels. No target changed.
 
@@ -67,7 +67,7 @@ Measured once on `test` (`eval/results/test_sprint3.json`, commit `a6f7c42`, Gem
 | Correct refusals | 12/12 | **12/12** | stays 12/12 | met |
 | Mean prompt tokens | 972 | 1,098 | ≤ 1,400 | met |
 | Service errors | 0 | 0 | ≤ 1% | met |
-| Faithfulness | 27/28 (0.96) | pending (`--rejudge`) | ≥ 0.95 | |
+| Faithfulness | 27/28 (0.96) | **28/29 (0.966)**, judged afterwards (`judge_test_sprint3.json`) | ≥ 0.95 | met; manual check of 20 pending |
 
 - **Specific cases:** q022 (Kepler's law of periods) answered from Gravitation pp. 3 and 13: met. q013 and q059 now rank 1 and 3 and cite labelled pages: met. q043 answered on `dev`: met. q066 not met: its answer is only in the revision notes, whose chunk is not in the top 10 (top score 0.71 passes the threshold, so the threshold is no longer the cause).
 - **The two false refusals are not threshold refusals.** q051 (three modes of heat transfer) has its answer page at rank 4 and Gemini judges the context insufficient, as before Sprint 3; q048 on `dev` is the same pattern. q066 is a retrieval miss in the notes DOCX (two 1,000-character chunks covering four chapters). Levers: Sprint 4 section-aware chunking (notes by topic), and the reranker if a GPU is available.

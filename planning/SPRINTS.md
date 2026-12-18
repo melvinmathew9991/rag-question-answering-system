@@ -2,7 +2,7 @@
 
 From an assignment notebook (v1.0) to a tutoring service that is measured, tested and usable (v2.0).
 
-> **Status (2026-12-18):** Sprints 0–2 done. Sprint 3 partly done (exact search; reranking, hybrid search and neighbouring chunks measured and off; end-of-chapter sections labelled; second-judge report done). Sprint 5 brought forward as a proof of concept for the submission and merged (PR #7). The rest of Sprint 3 and Sprints 4, 6, 7 and 8 remain. Live record: `docs/SPRINT_LOG.md`.
+> **Status (2026-12-18):** Sprints 0–2 done. Sprint 3 nearly done: font fix and threshold 0.60 on; `test` run met recall, MRR, citations, refusals and faithfulness, not answer rate; the manual check of 20 answers and the PR into `develop` remain. Sprint 5 brought forward as a proof of concept for the submission and merged (PR #7). The rest of Sprint 3 and Sprints 4, 6, 7 and 8 remain. Live record: `docs/SPRINT_LOG.md`.
 
 ## Working rules
 
@@ -78,7 +78,7 @@ Estimates are in working days for one person.
 **Done when:** recall@5 and answer rate meet the Sprint 1 targets on `test` without lowering correct refusals; the Class 8 question that ranked 7th is answered.
 **Progress (2026-12-17):** exact search done and merged (PR #5). Reranking, hybrid search and neighbouring chunks built, tested and measured on `dev`, all off by default (results in the sprint log). Not done: exercise labelling, threshold recalibration, the combined `test` evaluation, and the second-judge report (the `dev` runs were judged by Gemini only). Sprint 5 was brought forward before these, for the submission.
 **Progress (2026-12-18):** exercise labelling done: chunks carry an end-of-chapter `section`; ranking exercises lower changed nothing on `dev`, so the penalty is off. Second-judge report done (`eval/results/second_judge_sprint3.md`): Gemini stays the metric. Next, in the agreed order: the Sprint 4 font fix (brought forward), then threshold recalibration and the combined `test` evaluation.
-**Progress (2026-12-18, later):** font fix done and on (dev recall@5 1.000, MRR 0.868; q023 found). Threshold: one value of 0.60 for both subjects, applied after Gemini refused every near miss on `dev` (answer rate 35/36, correct refusals 12/12). Gemini runs now answer and judge on separate days because of the free-tier quota. Combined `test` run done (`test_sprint3.json`): recall@5 0.968, MRR 0.866, citation accuracy 1.00, correct refusals 12/12 met; answer rate 0.935 not met (q051, q066). Remaining: judge the new `dev` and `test` answers (`--rejudge`) and the manual check of 20.
+**Progress (2026-12-18, later):** font fix done and on (dev recall@5 1.000, MRR 0.868; q023 found). Threshold: one value of 0.60 for both subjects, applied after Gemini refused every near miss on `dev` (answer rate 35/36, correct refusals 12/12). Gemini runs now answer and judge on separate days because of the free-tier quota. Combined `test` run done (`test_sprint3.json`): recall@5 0.968, MRR 0.866, citation accuracy 1.00, correct refusals 12/12 met; answer rate 0.935 not met (q051, q066). Faithfulness judged afterwards: `test` 28/29 (0.966, met), `dev` 34/35. Remaining: the manual check of 20 answers, then the PR into `develop`.
 
 ## Sprint 4: Ingestion quality and scale
 **Tasks:**

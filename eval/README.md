@@ -19,7 +19,7 @@ python eval/run_eval.py --name retrieval_exact --retrieval-only   # no LLM calls
 
 `run_eval.py` uses the `rag_qa` package. `check_parity.py` shows that the package gives the same stored chunks, retrieval results, prompts and responses as the submitted notebook, so results are comparable with the v1 baseline. (The Sprint 1 baseline itself was produced by loading the notebook's code cells; that version of the script is in commit `8083728`.) The script indexes all seven data files, including the chapter the notebook holds back for its upload demo.
 
-One answering model and one judge model per run: `--provider`/`--model` choose the answering model and `--judge-provider`/`--judge-model` the judge (default Gemini), and both are recorded in the results. Gemini calls are spaced out (`--min-interval`, default 4.5 s for Gemini and 0 for Ollama) to stay inside the free tier; that waiting time is excluded from latency. `--rejudge` judges the answers in an earlier results file again with a different judge and reports how often the two judges agree.
+One answering model and one judge model per run: `--provider`/`--model` choose the answering model and `--judge-provider`/`--judge-model` the judge (default Gemini), and both are recorded in the results. Gemini calls are spaced out (`--min-interval`, default 4.5 s for Gemini and 0 for Ollama) to stay inside the free tier; that waiting time is excluded from latency. `--rejudge` judges the answers in an earlier results file again with a different judge and reports how often the two judges agree. On a run made with `--no-judge` it is simply the judging step, done later: the free-tier quota does not cover answering and judging a full split on one day, so since Sprint 3 the two are run separately.
 
 Retrieval uses exact search by default since Sprint 3; `--approximate` switches back to Chroma's approximate index (v1). `--retrieval-only` makes no LLM calls: it records the top 10 and the score gate for every question, and reports recall, MRR, the share of answerable questions that pass the threshold and the share of the others it blocks. The fallback model is always off in evaluation runs. `--reranker MODEL` reranks the vector candidates with a cross-encoder (`--rerank-candidates`, `--rerank-max-length`), `--hybrid` merges BM25 keyword ranking with the vector ranking (`--hybrid-pool`, `--rrf-k`), and `--neighbours N` gives the top N hits their neighbouring chunks (`--neighbour-chars`). `--score-threshold T` overrides the refusal threshold (0.60 since Sprint 3; 0.66 in v1). `--section-penalty P` ranks chunks in the demoted end-of-chapter sections as if their cosine score were P lower (`--demote`, default `exercises`). All four are off by default, and the threshold always uses the best vector score. The faithfulness judge sees exactly the context the answering model saw.
 
@@ -41,6 +41,9 @@ Results go to `eval/results/<name>.json` (settings, git commit, summary per spli
 | `dev_gemini_sections_0.05.json` | Sprint 3: `dev` with Gemini, exercise penalty 0.05 |
 | `rejudge_package_gemini_*`, `rejudge_dev_gemini_*` | Sprint 3: Gemini answers judged again by `llama3.1:8b` |
 | `second_judge_sprint3.md` | Sprint 3: both judges compared, with every disagreement checked by hand |
+| `dev_decoded.json` | Sprint 3: `dev` retrieval with private-use font characters decoded |
+| `dev_gemini_threshold_0.60.json`, `judge_dev_gemini_threshold_0.60.json` | Sprint 3: `dev` with Gemini at threshold 0.60, answered and later judged |
+| `test_sprint3.json`, `judge_test_sprint3.json` | Sprint 3: the one `test` run with the final settings, answered and later judged |
 
 ## The question set: `questions.jsonl`
 

@@ -1,6 +1,6 @@
 # Sprint log
 
-> **Current status (2026-12-18):** Submitted (GitHub link; `main` frozen at tag `v1.0-submitted-link`, work continues on `develop`). Sprints 0 to 2 are complete. Sprint 3 is partly done: exact search is on by default; reranking, hybrid search and neighbouring chunks are built and measured, all off by default; end-of-chapter sections are labelled (penalty off), the second-judge report is done, and private-use font characters are decoded (Gravitation readable); the refusal threshold is now 0.60 (checked with Gemini on `dev`); the combined `test` evaluation is done (recall, MRR, citations and refusals met; answer rate 0.935 not met); faithfulness of the new answers is still to be judged. Sprint 5 was brought forward as a proof of concept (FastAPI and Streamlit, PR #7). The local-model fallback (PR #4) is built, off by default. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
+> **Current status (2026-12-18):** Submitted (GitHub link; `main` frozen at tag `v1.0-submitted-link`, work continues on `develop`). Sprints 0 to 2 are complete. Sprint 3 is partly done: exact search is on by default; reranking, hybrid search and neighbouring chunks are built and measured, all off by default; end-of-chapter sections are labelled (penalty off), the second-judge report is done, and private-use font characters are decoded (Gravitation readable); the refusal threshold is now 0.60 (checked with Gemini on `dev`); the combined `test` evaluation is done (recall, MRR, citations, refusals and faithfulness 0.966 met; answer rate 0.935 not met). Left in Sprint 3: the manual check of 20 answers, then a PR from `sprint-3-retrieval` into `develop`. Sprint 5 was brought forward as a proof of concept (FastAPI and Streamlit, PR #7). The local-model fallback (PR #4) is built, off by default. Plan: `planning/SPRINTS.md`. Entries are kept as written at the time.
 
 ## Answer-page label recheck (2026-12-17)
 
@@ -80,13 +80,22 @@ The last open step of Sprint 2: all 91 questions through the package with Gemini
 
 **Branching from 2026-12-18:** the assignment was submitted as a GitHub link, which shows `main`. `main` (`81e9efb`) is tagged `v1.0-submitted-link` and stays unchanged until grading is over; work continues on `develop`, with sprint branches cut from it. **Order agreed with the owner:** exercise labelling and the second judge first, then the private-use font fix brought forward from Sprint 4, then threshold recalibration and the combined `test` evaluation, so that the threshold and the one-time `test` run see the repaired Gravitation pages.
 
+### End of day 2026-12-18: where to pick up
+
+- Branch `sprint-3-retrieval`, pushed; no PR yet. `main` untouched (tag `v1.0-submitted-link`), `develop` = `main` so far.
+- **Next:** (1) manual faithfulness check of 20 answers from `test_sprint3.json` and `dev_gemini_threshold_0.60.json`, including q022 and q067; (2) PR from `sprint-3-retrieval` into `develop`, recording answer rate as not met; (3) Sprint 4, starting with section-aware chunking (the notes DOCX by topic, for q066).
+- **Gemini quota:** about 150 calls a day on the free tier, reset at midnight Pacific time (13:30 India time). Answer with `--no-judge` and judge later with `--rejudge`.
+- **Local index:** delete `chroma_db/` before running the web app, so it re-indexes with decoded text.
+
 ### Combined `test` evaluation (2026-12-18)
 
 One run on `test` with the final Sprint 3 settings (`test_sprint3.json`, commit `a6f7c42`, clean tree, Gemini, `--no-judge` to stay within the quota; complete, no service errors). Full table in `planning/TARGETS.md`.
 
 - **Met:** recall@5 30/31 (0.968), MRR@10 0.866, citation accuracy 29/29, citation precision 0.966, correct refusals 12/12, prompt tokens 1,098, service errors 0.
 - **Not met:** answer rate 29/31 (0.935, target 0.95) and false refusals 2 (target ≤ 1): q051 (answer at rank 4, refused by Gemini) and q066 (answer only in the notes DOCX, not in the top 10).
-- **Pending:** faithfulness, judged from the stored answers with `--rejudge` when quota allows, with the manual check of 20 answers the target asks for.
+- **Faithfulness (judged afterwards by Gemini from the stored answers, `judge_test_sprint3.json`): 28/29 (0.966), target ≥ 0.95, met.** The one flag is q022: the answer states Kepler's law of periods correctly, then adds "planets farther from the Sun take much longer to complete one orbit", which follows from the law and Table 7.1 but is not said in words. To settle in the manual check.
+- `dev` answers at threshold 0.60, judged the same way (`judge_dev_gemini_threshold_0.60.json`): 34/35 (0.971). The one flag, q067, is a real small addition: it names honey as a thick liquid, where the page names coal tar, blood and glycerine.
+- **Still open:** the manual check of 20 answers that the faithfulness target asks for.
 - Sprint 3's "Done when" (recall@5 and answer rate meet the targets on `test` without lowering correct refusals; the Class 8 question that ranked 7th is answered) is **met for recall and refusals, not for answer rate.** The Class 8 pressure question (q059) now ranks 3rd and is answered with a labelled citation.
 
 ### Change 7: refusal threshold recalibration (2026-12-18, 0.66 → 0.60, applied)

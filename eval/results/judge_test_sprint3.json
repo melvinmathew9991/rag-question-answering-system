@@ -1,0 +1,282 @@
+{
+ "name": "judge_test_sprint3",
+ "created": "2026-12-18T08:42:09+00:00",
+ "git": {
+  "commit": "c70a0d7",
+  "branch": "sprint-3-retrieval",
+  "uncommitted_changes": false
+ },
+ "rejudged": "eval/results/test_sprint3.json",
+ "settings": {
+  "llm_provider": null,
+  "llm_model": null,
+  "judge_provider": "gemini",
+  "judge_model": "gemini-3.5-flash-lite",
+  "exact_search": true,
+  "reranker_model": null,
+  "rerank_candidates": null,
+  "rerank_max_length": null,
+  "hybrid_search": false,
+  "hybrid_pool": null,
+  "rrf_k": null,
+  "neighbour_hits": 0,
+  "neighbour_chars": null,
+  "section_penalty": 0.0,
+  "demoted_sections": null,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "chunk_size": 1000,
+  "chunk_overlap": 150,
+  "top_k": 5,
+  "score_threshold": 0.6,
+  "chunks_indexed": 446,
+  "split": "all",
+  "limit": null,
+  "judge": true
+ },
+ "comparison": {
+  "first_judge": null,
+  "answers": 29,
+  "scored_by_both": 0,
+  "agreement": null,
+  "first_judge_faithfulness": null,
+  "second_judge_faithfulness": 0.966,
+  "second_judge_errors": 0,
+  "disagreements": [],
+  "answers_compared": [
+   {
+    "id": "q002",
+    "answer": "Newton's first law of motion says that every body keeps on moving in a straight line or stays at rest unless an outside force makes it change. In simple words, if the net external force on an object is zero, then its acceleration is also zero.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q004",
+    "answer": "A cricketer pulls his hands backward to allow a longer time for the ball to stop. This gives a smaller rate of change of momentum, which requires a smaller force so that it does not hurt.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q006",
+    "answer": "Newton's third law of motion says that forces always occur in pairs. To every action, there is always an equal and opposite reaction, meaning the mutual forces between two bodies are equal and opposite. The terms action and reaction simply mean force, and these forces act on different bodies at the same time.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q008",
+    "answer": "A particle is in equilibrium when the net external force acting on it is zero. This means the particle is either staying at rest or moving at a uniform speed in a straight line.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q010",
+    "answer": "When a car takes a circular turn on a horizontal road, the force of friction provides the needed centripetal force. This frictional force is the component of the contact force between the road and the car tyres along the surface.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q013",
+    "answer": "Kinetic energy is the energy an object has because of its motion. We can find it by taking half the mass of the object times the square of its speed. It is denoted by the letter K.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q015",
+    "answer": "A force is conservative if it can be derived from a scalar potential energy quantity. Also, the work done by a conservative force depends only on the end points.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q017",
+    "answer": "The spring constant is a value represented by the letter k. Its unit is N m-1. A spring is called stiff if this constant is large, and soft if it is small.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q019",
+    "answer": "One kilowatt hour is equal to 3.6 multiplied by 10 to the power of 6 joules. This is found by multiplying 103 watts by 3600 seconds.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q022",
+    "answer": "Kepler's law of periods says that the square of the time period of revolution of a planet is proportional to the cube of the semi-major axis of its elliptical orbit. This means that planets farther from the Sun take much longer to complete one orbit than planets closer to it.",
+    "first_judge": null,
+    "second_judge": false,
+    "second_unsupported_claims": [
+     "planets farther from the Sun take much longer to complete one orbit than planets closer to it"
+    ],
+    "error": null
+   },
+   {
+    "id": "q024",
+    "answer": "The gravitational constant G was first determined experimentally by the English scientist Henry Cavendish in 1798.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q026",
+    "answer": "As you go down below the earth's surface, the acceleration due to gravity decreases. It is at its maximum right on the earth's surface and gets smaller as you go deeper.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q028",
+    "answer": "The escape speed from the surface of the earth is about 11.2 kilometers per second. This is the minimum speed required for an object to escape from the earth's gravity and reach infinity.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q030",
+    "answer": "Earth satellites are objects that revolve around the earth. Their motion is very similar to how planets move around the Sun. They can have circular or elliptic orbits.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q032",
+    "answer": "Pascal's law states that the pressure in a fluid at rest is the same at all points at the same height. Also, any change in pressure applied to an enclosed fluid is sent equally and without losing any strength to every point of the fluid and the walls of its container.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q034",
+    "answer": "A mercury barometer is made by filling a long glass tube with mercury and turning it upside down into a dish of mercury. The air pushes down on the mercury in the dish, which supports a column of mercury in the tube. By looking at how tall that mercury column is, we can find out the air pressure.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q036",
+    "answer": "In streamline flow, each fluid particle follows a smooth path and these paths do not cross each other. The path taken by a fluid particle under a steady flow is called a streamline, which is a curve where the tangent at any point shows the fluid velocity direction at that point.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q038",
+    "answer": "Torricelli's law tells us about the speed of fluid outflow, or efflux, from an open tank. It states that the speed of efflux is the same as that of a freely falling body. The formula for this speed is v1 = root of (2gh).",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q040",
+    "answer": "When a sphere like a raindrop falls through a fluid, it eventually descends with a constant speed called terminal velocity. This velocity depends on the square of the radius of the sphere and works inversely with the viscosity of the liquid. In equilibrium, it is given by vt equals 2 times a squared times (rho minus sigma) times g divided by 9 times eta.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q042",
+    "answer": "Water rises in a narrow tube because of surface tension. The curved liquid-air interface creates a pressure difference across it. This causes the water to move up the tube even against gravity.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q045",
+    "answer": "Absolute zero is the absolute minimum temperature for an ideal gas, found by extending the straight line of pressure and temperature to the axis. This temperature is equal to minus 273.15 degrees Celsius. It serves as the starting point for the Kelvin temperature scale.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q047",
+    "answer": "The coefficient of linear expansion is denoted as alpha 1. It is a characteristic of the material of a rod that shows how much it expands when the temperature changes. Normally, metals have relatively high values for this coefficient.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q049",
+    "answer": "The specific heat capacity is the property of a substance that tells us how much its temperature changes when it absorbs or gives off heat. It is the amount of heat per unit mass needed to change the temperature by one unit. This property depends on the type of substance and its temperature.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q053",
+    "answer": "Thermal conductivity is the constant of proportionality K used in measuring how heat flows through materials. The greater this value is for a material, the more rapidly it conducts heat.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q055",
+    "answer": "Newton's law of cooling says that the rate of cooling of a body is proportional to the excess temperature of the body over the surroundings. This means the rate of loss of heat depends on the difference in temperature between the body and its surroundings.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q057",
+    "answer": "A bag with broad straps spreads the weight over a larger area of your shoulders. This reduces the pressure exerted by the bag. Because the pressure is lower, it feels much more comfortable to carry.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q059",
+    "answer": "The pressure exerted by the air around us is known as atmospheric pressure. The envelope of air surrounding the Earth is called the atmosphere, which extends up to many kilometres above the Earth.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q061",
+    "answer": "When strong winds blow upwards and downwards, ice particles rub against water droplets to create electric charges in the clouds. When these charges build up and collide within a cloud, between clouds, or between a cloud and the ground, they cause a bright flash of light called lightning.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   },
+   {
+    "id": "q063",
+    "answer": "The eye of a cyclone is the region of lowest pressure located right at its centre. In this area, the wind is calm.",
+    "first_judge": null,
+    "second_judge": true,
+    "second_unsupported_claims": [],
+    "error": null
+   }
+  ]
+ }
+}

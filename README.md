@@ -50,6 +50,22 @@ The higher scores come from better labels, not a better system: the baseline ris
 
 The system is reliable at refusing what it cannot answer. The misses are mostly in retrieval. Known causes: some Gravitation pages store their text in an unreadable font encoding, and a few answers rank just outside the top five. `planning/TARGETS.md` lists every case and the planned fix.
 
+### After Sprint 3 (2026-12-18, development branch)
+
+One run on the 43 `test` questions with the Sprint 3 settings (`eval/results/test_sprint3.json`, judged in `judge_test_sprint3.json`), scored with the rechecked labels. Changes: the unreadable font encoding is decoded, and the refusal threshold is 0.60 instead of 0.66.
+
+| Metric (`test`) | Submitted | After Sprint 3 | Target | Met |
+|---|---|---|---|---|
+| Retrieval recall@5 | 29/31 (0.94) | 30/31 (0.97) | ≥ 0.94 | Yes |
+| Retrieval MRR@10 | 0.83 | 0.87 | ≥ 0.85 | Yes |
+| Citation accuracy | 27/28 (0.96) | 29/29 (1.00) | ≥ 0.92 | Yes |
+| Citation precision | 0.89 | 0.97 | ≥ 0.85 | Yes |
+| Faithfulness (LLM judge) | 27/28 (0.96) | 28/29 (0.97) | ≥ 0.95 | Yes, manual check pending |
+| Correct refusals | 12/12 | 12/12 | all | Yes |
+| Answer rate | 28/31 (0.90) | 29/31 (0.94) | ≥ 0.95 | No (q051, q066) |
+
+The submitted version on `main` (tag `v1.0-submitted-link`) is unchanged; this work is on the `develop` branch.
+
 ## Run it
 
 1. Use Python 3.11 or later.
@@ -123,11 +139,11 @@ print(pipeline.ask_question("What is the law of conservation of momentum?", 11, 
 
 ## Project status
 
-The assignment notebook is complete and tagged `v1.0-submission`. Work since then follows `planning/SPRINTS.md`:
+The assignment notebook is complete and tagged `v1.0-submission`; the repository as submitted is tagged `v1.0-submitted-link`. Work since then is on the `develop` branch and follows `planning/SPRINTS.md`:
 - **Sprint 1 (done):** an evaluation set of 91 labelled questions, a measured baseline and locked targets.
 - **Sprint 2 (done):** the `rag_qa` package, offline tests and CI, a local-model option that was evaluated (`eval/results/local_models_dev.md`), and a full Gemini run confirming the package matches the notebook.
 - **Local-model fallback (built early, off by default):** answers from `llama3.1:8b` when Gemini is unavailable.
-- **Sprint 3 (partly done):** exact search (default); reranking, hybrid search and neighbouring chunks built and measured, all off by default because none improved the `dev` results enough for its cost.
+- **Sprint 3 (nearly done):** exact search (default); private-use font text decoded, so all Gravitation pages are readable (brought forward from Sprint 4); refusal threshold recalibrated to 0.60; chunks labelled by end-of-chapter section; reranking, hybrid search, neighbouring chunks and an exercise penalty built and measured, all off by default because none improved the `dev` results enough for its cost; a second judge (`llama3.1:8b`) compared with Gemini. Left: the manual check of 20 answers.
 - **Sprint 5 (proof of concept):** the FastAPI backend and Streamlit page described above.
 
 Where the quality targets stand is in `planning/TARGETS.md`; progress is recorded in `docs/SPRINT_LOG.md`.
